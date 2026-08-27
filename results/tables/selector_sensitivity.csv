@@ -1,0 +1,7 @@
+selector,acc,auc,fold_auc_mean
+rank-sum(f),0.6127,0.6749,0.6712
+mutual-info,0.6155,0.6437,0.6518
+lasso,0.6887,0.7716,0.7787
+elasticnet,0.6944,0.7606,0.7762
+variance,0.6493,0.7076,0.7056
+none,0.738,0.7661,0.7728

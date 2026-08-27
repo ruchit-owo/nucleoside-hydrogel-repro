@@ -1,0 +1,10 @@
+selector          acc    auc  fold_auc
+----------------------------------------
+rank-sum(f)     0.613  0.675     0.671
+mutual-info     0.615  0.644     0.652
+lasso           0.689  0.772     0.779
+elasticnet      0.694  0.761     0.776
+variance        0.649  0.708     0.706
+none            0.738  0.766     0.773
+----------------------------------------
+spread across selectors: acc 0.125, auc 0.128

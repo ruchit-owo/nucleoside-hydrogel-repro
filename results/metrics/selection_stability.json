@@ -1,0 +1,9 @@
+{
+  "n_bootstrap": 200,
+  "full_data_overlap_paper24": 23,
+  "mean_pairwise_jaccard": 0.19671534428073992,
+  "kuncheva_index": 0.3182711971888673,
+  "paper24_median_frequency": 0.43,
+  "paper24_ge50pct": 9,
+  "paper24_ge80pct": 2
+}

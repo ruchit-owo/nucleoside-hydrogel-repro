@@ -344,3 +344,71 @@ This is the fair, defensible headline: the paper's *method of evaluation* was
 optimistic, its *central claim* (better-than-chance descriptor-based prediction)
 holds, and its strongest evidence (the bench test) is untouched and waits for
 Phase 5.
+
+---
+
+## 2026-08-28 · Phase 3 — Descriptors and fingerprints
+
+### Coordination note
+
+A second Claude session (`ml-paper-reproduction-45`) was working this repo in
+parallel and had scaffolded Phase 3: `src/nhgpm/representations.py`,
+`src/nhgpm/evaluate.py` (a generic honest nested-CV evaluator), and
+`experiments/03a/03b/03c`. The user confirmed it was a sister session and asked
+me to adopt its work and continue. I verified the code runs and that its
+alvaDesc/LR result (acc 0.641, AUC 0.713) matches my Phase 2 honest estimate,
+then took ownership. The peer session ended mid-run; its 03a (representation
+grid) continued as an orphaned but resumable process writing incrementally, so I
+let it finish rather than risk a truncated file. Credit for the representations
+module and the three scripts is the sister session's.
+
+### Q2 — the 24 descriptors are largely an artefact of the sample
+
+`experiments/03b_selection_stability.py`, 200 bootstrap reselections through the
+paper's own three-step pipeline (rank-sum → scale → Spearman → RFE-to-24).
+
+- Sanity: full-data reselection recovers **23/24** of the paper's descriptors,
+  so the reimplementation matches theirs.
+- **Mean pairwise Jaccard = 0.197** — two bootstrap resamples share only ~20% of
+  their selected descriptors.
+- **Kuncheva index = 0.318** (chance-corrected; 1 = identical, 0 = chance).
+- Of the paper's 24: only **2 reappear in ≥80%** of resamples, **9 in ≥50%**,
+  median frequency **0.43**.
+
+So the *specific identity* of the "important" 24 is mostly a function of which 71
+molecules happened to be in the dataset. This directly undercuts a chemical
+reading of the individual descriptors — with a different sample you would name a
+substantially different 24.
+
+But there is a fair counter-point that helps the paper: the descriptors that
+*are* stable are exactly the interpretable ones the paper leaned on — the
+P_VSA_charge descriptors (0.90, 0.62), H-052 (0.86, an H-bonding fragment
+descriptor), and the CATS2D donor/lipophilic pharmacophore pairs (0.77, 0.76).
+The near-arbitrary ones are the abstract eigenvalue/autocorrelation descriptors
+(SM10_AEA(dm) 0.08, VE1sign_Dz(v) 0.14). So the paper's *high-level* story —
+hydrogen bonding, charge/polarity and lipophilicity govern gelation — survives;
+its implicit claim that these particular 24 descriptors are the right ones does
+not.
+
+### Q3 — a simpler open-source representation wins (grid in progress)
+
+`experiments/03a_representation_grid.py`, honest nested CV, every representation
+entering as its full raw feature set (so alvaDesc gets no selection head-start).
+Rows completed so far:
+
+| representation | best clf | acc | AUC |
+|---|---|---|---|
+| **rdkit2d (150)** | **LR** | **0.706** | **0.767** |
+| ecfp4 (357) | LR | 0.649 | 0.718 |
+| alvaDesc4175 | LR | 0.641 | 0.713 |
+| mordred (1200) | LR/RF | 0.627 | 0.673 |
+
+Two clean findings already: (1) **~150 RDKit 2D descriptors with logistic
+regression beat the paper's 4175 alvaDesc descriptors** under identical honest
+evaluation — and that representation needs no commercial licence, which matters
+for Phase 6. (2) Logistic regression beats RF/SVM/XGBoost on every
+representation — the expected small-data result, and a quiet vindication of the
+paper's choice of LR even as its evaluation is corrected. Fingerprint rows
+(ecfp6, atompair, rdkitfp, maccs) still computing in the orphaned grid.
+
+Selector sensitivity (03c) running.
