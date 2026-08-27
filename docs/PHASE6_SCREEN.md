@@ -1,0 +1,82 @@
+# Phase 6 — New predictions: an uncertainty-aware screen
+
+The paper produced one ranking of its 7,257 PubChem candidates: predicted
+probability, descending. Phase 6 re-scores the same pool with the honest,
+recalibrated model and, crucially, attaches an applicability-domain judgement to
+every candidate — so the output states where it should and should not be
+believed. (`06_screen.py`, deposited data only; no alvaDesc licence needed.)
+
+---
+
+## The systemic finding: the whole screen is extrapolation
+
+By the Williams leverage criterion (h\* = 3p/n = 1.01 for 24 descriptors, 71
+training molecules), **0.0% of the 7,257 candidates are formally in-domain**;
+median leverage is 178, median structural novelty 0.45. Every molecule the model
+is asked to score is far outside the region its training data covers.
+
+This is not a defect of the screen — it is the true situation, and Phase 5 showed
+it has teeth: the model's four prospective errors were among its furthest
+extrapolations. The honest consequence is that a ranking by probability alone is
+not decision-ready; it must be read together with how far each candidate sits
+from the training set.
+
+## Re-ranking moves the paper's list substantially
+
+Recalibrating on honest out-of-fold data and re-scoring, our top-10% overlaps the
+paper's top-10% by only **35.6%**. Two-thirds of the molecules the paper would
+prioritise are displaced once the probability is recalibrated — and **0% of our
+top-10% is formally in-domain**, so even the re-ranked leaders are extrapolations.
+
+## Two deliverables, not one
+
+**1. Ranked shortlist (`screen_shortlist.csv`, 50 molecules).** Ranked by a
+composite of recalibrated probability and *relative* domain proximity (how close
+each candidate is to the training set compared with the rest of the pool), among
+predicted gelators in the closer half of the pool. These are the
+least-extrapolated confident gelators — the safest bench bets. They are
+guanosine, cytidine and thymidine derivatives with low novelty (0.0–0.3) and raw
+probability 0.63–0.89. Being close to known gelators is exactly why the model can
+be trusted more here — and also why several are near-analogues of molecules
+already known to gel, so the novelty payoff is modest.
+
+**2. Do-not-trust list (`screen_do_not_trust.csv`, 50 molecules).** High
+predicted probability (0.68–0.93) but the *most* extrapolated (novelty 0.67–0.85).
+These are the molecules the model is most confident about and, per Phase 5's
+prospective evidence, most likely wrong about. Shipping this list alongside the
+shortlist is the point: a screen that names its own blind spots is more useful,
+and more credible, than one that does not.
+
+The genuinely interesting candidates for discovery sit between these poles —
+plausible probability with *moderate* novelty — and are where the Phase 6 wet-lab
+"uncertain middle" and "out-of-domain" arms would be drawn from.
+
+## Limitations
+
+- **Calibration is coarse.** Isotonic regression fit on 71 out-of-fold points
+  saturates: 17.5% of candidates receive `p_gel_cal = 1.0`, which reflects
+  falling in the top isotonic bin, not literal certainty. The raw probability
+  (max 0.963) is more granular; the composite score breaks ties within the
+  saturated group by domain proximity, so the ranking remains meaningful, but the
+  calibrated probabilities should be read as ordinal, not absolute.
+- **This is the paper's descriptor space.** The screen runs in the 24 alvaDesc
+  descriptors, so it is limited to the 7,257 molecules with deposited
+  descriptors. A larger, fresh PubChem pull scored with the open rdkit2d model
+  from Phase 3 (which matches alvaDesc, no licence) is the natural extension and
+  is ready to run once the alvaDesc trial is active for a like-for-like arm, or
+  immediately on the open representation.
+- **No prospective validation yet.** These are predictions. Their value is
+  realised only at the bench, which is what the Phase 6 wet-lab design targets.
+
+## What Phase 6 delivers
+
+A ranked candidate list in the shape a lab can act on: per-molecule recalibrated
+probability, structural novelty, leverage, a composite score, and an explicit
+in-/out-of-domain flag — plus a companion do-not-trust list. The headline for a
+collaborator is not any single molecule but the framing: **this model, used to
+screen PubChem, is extrapolating on every candidate, so its predictions are
+hypotheses ranked by plausibility, and the ones to test first are the ones where
+plausibility and domain proximity agree.**
+
+Artefacts: `results/tables/screen_shortlist.csv`, `screen_do_not_trust.csv`,
+`screen_full.csv`.

@@ -1,0 +1,23 @@
+  n= 20: honest acc 0.564±0.060 auc 0.635 | leaky acc 0.664 auc 0.927  (882s)
+  n= 30: honest acc 0.591±0.080 auc 0.662 | leaky acc 0.731 auc 0.892  (1092s)
+  n= 40: honest acc 0.593±0.096 auc 0.656 | leaky acc 0.721 auc 0.859  (1306s)
+  n= 50: honest acc 0.609±0.057 auc 0.702 | leaky acc 0.714 auc 0.857  (1666s)
+  n= 60: honest acc 0.632±0.045 auc 0.727 | leaky acc 0.715 auc 0.848  (1765s)
+  n= 71: honest acc 0.641±0.027 auc 0.738 | leaky acc 0.717 auc 0.856  (1816s)
+
+================================================================
+LEARNING CURVE (honest)
+================================================================
+  n= 20  acc 0.564 ± 0.060   auc 0.635
+  n= 30  acc 0.591 ± 0.080   auc 0.662
+  n= 40  acc 0.593 ± 0.096   auc 0.656
+  n= 50  acc 0.609 ± 0.057   auc 0.702
+  n= 60  acc 0.632 ± 0.045   auc 0.727
+  n= 71  acc 0.641 ± 0.027   auc 0.738
+
+power-law fit: acc(n) = 1.000 - 0.68·n^(-0.15)
+  asymptotic accuracy ceiling: 1.000
+  molecules needed for 0.80: 4329
+  molecules needed for 0.90: 497541
+
+runtime 1816s

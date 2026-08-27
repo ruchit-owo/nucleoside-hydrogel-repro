@@ -100,23 +100,40 @@ def main() -> int:
         tr_loo.append(1 - max(DataStructs.BulkTanimotoSimilarity(f, others)))
     novelty_cut = float(np.quantile(tr_loo, 0.90))
 
-    in_domain = (lev <= lev_star) & (novelty <= novelty_cut)
+    # Formal (strict) applicability domain: essentially nothing over PubChem
+    # passes both criteria, which is itself the AD finding for this model.
+    in_domain_strict = (lev <= lev_star) & (novelty <= novelty_cut)
+
+    # Relative domain proximity: rank each molecule by how close it is to the
+    # training set compared with the rest of the pool. This gives a usable,
+    # graded notion ("least-extrapolated") even though all are formally OOD.
+    nov_pct = pd.Series(novelty, index=Xpc.index).rank(pct=True)      # 0 = closest
+    lev_pct = pd.Series(lev, index=Xpc.index).rank(pct=True)
+    domain_proximity = 1 - 0.5 * (nov_pct.values + lev_pct.values)     # 1 = closest
 
     scr = pd.DataFrame({
         "cid": Xpc.index, "p_gel": np.round(p_raw, 3), "p_gel_cal": np.round(p_cal, 3),
         "novelty": np.round(novelty, 3), "leverage": np.round(lev, 1),
-        "in_domain": in_domain,
+        "domain_proximity": np.round(domain_proximity, 3),
+        "in_domain_strict": in_domain_strict,
     })
     scr["iso_smiles"] = pc.loc[scr["cid"], "Iso_smiles"].values
     scr["nucleoside_type"] = pc.loc[scr["cid"], "Type"].values
 
-    # deliverable 1: ranked shortlist -- confident AND in-domain
-    shortlist = (scr[scr["in_domain"]]
-                 .sort_values("p_gel_cal", ascending=False).head(50))
+    # Composite screening score: calibrated probability tempered by how far the
+    # molecule is being extrapolated. Both terms in [0,1]; equal weight.
+    scr["screen_score"] = np.round(0.5 * scr["p_gel_cal"] + 0.5 * scr["domain_proximity"], 3)
+
+    # deliverable 1: ranked shortlist -- best probability x domain-proximity
+    # trade-off, restricted to the relatively-closest half of the pool and to
+    # predicted gelators.
+    med_prox = np.median(domain_proximity)
+    shortlist = (scr[(scr["p_gel_cal"] >= 0.5) & (scr["domain_proximity"] >= med_prox)]
+                 .sort_values("screen_score", ascending=False).head(50))
     shortlist.to_csv(OUT_T / "screen_shortlist.csv", index=False)
 
-    # deliverable 2: do-not-trust -- high p but out of domain
-    dnt = (scr[(scr["p_gel"] >= scr["p_gel"].quantile(0.90)) & (~scr["in_domain"])]
+    # deliverable 2: do-not-trust -- high probability but most-extrapolated
+    dnt = (scr[scr["p_gel"] >= scr["p_gel"].quantile(0.90)]
            .sort_values("novelty", ascending=False).head(50))
     dnt.to_csv(OUT_T / "screen_do_not_trust.csv", index=False)
 
@@ -130,18 +147,19 @@ def main() -> int:
     paper_top = set(merged.nlargest(int(0.1 * len(merged)), "paper_p_gel")["cid"])
     our_top = set(merged.nlargest(int(0.1 * len(merged)), "p_gel_cal")["cid"])
     overlap = len(paper_top & our_top) / len(paper_top)
-    our_top_indomain = merged[merged["cid"].isin(our_top)]["in_domain"].mean()
+    our_top_indomain = merged[merged["cid"].isin(our_top)]["in_domain_strict"].mean()
 
     print(f"\nAD summary of the full pool:")
-    print(f"  in-domain: {in_domain.mean():.1%}   (leverage<= {lev_star:.2f} and novelty<= {novelty_cut:.2f})")
+    print(f"  formally in-domain: {in_domain_strict.mean():.1%}   "
+          f"(leverage<= {lev_star:.2f} AND novelty<= {novelty_cut:.2f})")
     print(f"  median novelty {np.nanmedian(novelty):.2f}   median leverage {np.median(lev):.0f}")
-    print(f"\nranked shortlist (confident AND in-domain): {len(shortlist)} molecules")
-    print(shortlist[["cid", "nucleoside_type", "p_gel_cal", "novelty", "leverage"]].head(12).to_string(index=False))
-    print(f"\ndo-not-trust (high p, out of domain): {len(dnt)} molecules; "
-          f"top novelty {dnt['novelty'].max():.2f}")
+    print(f"  -> essentially the entire PubChem screen is extrapolation.")
+    print(f"\nranked shortlist (best p_gel x domain-proximity trade-off): {len(shortlist)}")
+    print(shortlist[["cid", "nucleoside_type", "p_gel_cal", "novelty", "leverage", "screen_score"]].head(12).to_string(index=False))
+    print(f"\ndo-not-trust (high p, most-extrapolated): {len(dnt)}; top novelty {dnt['novelty'].max():.2f}")
     print(f"\nvs paper Supplementary Data 7:")
     print(f"  top-10% overlap with paper: {overlap:.1%}")
-    print(f"  of OUR top-10%, fraction in-domain: {our_top_indomain:.1%}")
+    print(f"  of OUR top-10%, fraction formally in-domain: {our_top_indomain:.1%}")
     print("\nwrote screen_shortlist.csv, screen_do_not_trust.csv, screen_full.csv")
     return 0
 
