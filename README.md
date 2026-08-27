@@ -36,7 +36,7 @@ uncertainty measure can be scored against a genuine prospective outcome.
 |---|---|---|
 | 00 | Foundation | **complete** |
 | 01 | Faithful reproduction | **complete** — optimal model reproduced to 3 decimals; see `docs/REPRODUCTION_REPORT.md` |
-| 02 | Nested cross-validation | not started |
+| 02 | Nested cross-validation | **complete** — honest acc 0.645 (paper 0.71); model still beats chance p=0.014; see `docs/PHASE2_REANALYSIS.md` |
 | 03 | Descriptors and fingerprints | not started |
 | 04 | Learning curves | not started |
 | 05 | Uncertainty quantification | not started |

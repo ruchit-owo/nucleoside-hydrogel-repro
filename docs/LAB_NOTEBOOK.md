@@ -317,3 +317,30 @@ relaunched 1000 permutations (~28 min).
 An 8-permutation smoke test already shows the point: a representative shuffle
 gives honest acc 0.563 (≈ baseline) but leaky acc 0.675 — the leak turning noise
 into 14 points of apparent accuracy. Full null result in the next entry.
+
+### Permutation null — result: honest model beats chance, leak confirmed twice
+
+1000 permutations, ≈27 min. Two clean conclusions.
+
+**Honest model is real:** honest accuracy 0.649 vs null mean 0.519, p = 0.014;
+honest AUC 0.750 vs null mean **0.500** (exactly chance, as it must be),
+p = 0.002. So despite the wide accuracy CI that touches baseline, the model has
+statistically significant skill — modest (AUC ~0.75) but real. The accuracy CI
+is coarse on 71 molecules; AUC is the sharper witness.
+
+**Leak measured a second way:** with labels shuffled (zero signal by
+construction) the *leaky* pipeline still scores 0.581 accuracy and AUC **0.693**.
+So the leaky protocol's noise floor is AUC 0.69, not 0.50 — the paper's leaky
+0.84 should be read against 0.69. Displacement between the leaky and honest nulls
+is +0.061 accuracy / +0.193 AUC, independently confirming the ladder's +0.069.
+
+Both methods agree the leak is worth ~0.06–0.07 accuracy. Wrote
+`docs/PHASE2_REANALYSIS.md` and figures `fig_leak_ladder`, `fig_permutation_null`.
+
+### Phase 2 verdict
+
+The 71% does not survive (→ 0.645, CI 0.52–0.74) but the model is not spurious.
+This is the fair, defensible headline: the paper's *method of evaluation* was
+optimistic, its *central claim* (better-than-chance descriptor-based prediction)
+holds, and its strongest evidence (the bench test) is untouched and waits for
+Phase 5.

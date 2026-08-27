@@ -1,0 +1,36 @@
+observed (lean protocol):  honest acc=0.649 auc=0.750 | leaky acc=0.747 auc=0.849
+baseline=0.535   running 1000 permutations...
+
+    50/1000  (152s, 3.04s/perm)  honest-null acc so far mean=0.509  leaky-null acc mean=0.578
+   100/1000  (452s, 4.52s/perm)  honest-null acc so far mean=0.513  leaky-null acc mean=0.579
+   150/1000  (727s, 4.85s/perm)  honest-null acc so far mean=0.514  leaky-null acc mean=0.581
+   200/1000  (811s, 4.05s/perm)  honest-null acc so far mean=0.517  leaky-null acc mean=0.581
+   250/1000  (898s, 3.59s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.582
+   300/1000  (984s, 3.28s/perm)  honest-null acc so far mean=0.518  leaky-null acc mean=0.581
+   350/1000  (1204s, 3.44s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.582
+   400/1000  (1568s, 3.92s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   450/1000  (1943s, 4.32s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   500/1000  (2299s, 4.60s/perm)  honest-null acc so far mean=0.520  leaky-null acc mean=0.582
+   550/1000  (2648s, 4.81s/perm)  honest-null acc so far mean=0.520  leaky-null acc mean=0.581
+   600/1000  (3001s, 5.00s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   650/1000  (3349s, 5.15s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.580
+   700/1000  (3702s, 5.29s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   750/1000  (4056s, 5.41s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   800/1000  (4406s, 5.51s/perm)  honest-null acc so far mean=0.520  leaky-null acc mean=0.581
+   850/1000  (4758s, 5.60s/perm)  honest-null acc so far mean=0.520  leaky-null acc mean=0.581
+   900/1000  (5107s, 5.67s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+   950/1000  (5470s, 5.76s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+  1000/1000  (5825s, 5.83s/perm)  honest-null acc so far mean=0.519  leaky-null acc mean=0.581
+
+====================================================================
+PERMUTATION NULL
+====================================================================
+  honest_acc   obs=0.649  null=0.519±0.048  q95=0.607  p=0.0140
+  honest_auc   obs=0.750  null=0.500±0.096  q95=0.658  p=0.0020
+  leaky_acc    obs=0.747  null=0.581±0.055  q95=0.677  p=0.0030
+  leaky_auc    obs=0.849  null=0.693±0.054  q95=0.775  p=0.0020
+--------------------------------------------------------------------
+leak bias under the null (leaky_acc - honest_acc null means): +0.061
+honest null accuracy mean 0.519 vs baseline 0.535
+
+runtime 5825s
