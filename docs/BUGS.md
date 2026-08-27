@@ -192,3 +192,16 @@ Verified by joining against `Pubchem_data_clearn.csv`.
 README: "Three potential gelators were selected based on the optimal model
 external application". The paper selects and tests 24 (12 high-probability, 12
 low-probability). The README appears to predate the final manuscript.
+
+### B-11 · DT-REF accuracy (0.59) does not reproduce — confirmed
+
+Table 1 reports decision-tree-after-RFE accuracy of 0.59, *below* the same
+algorithm's 40-descriptor accuracy of 0.66 — i.e. RFE reportedly harming the
+model. Under a faithful re-run (`experiments/01b_reproduce_table1.py`) DT-REF
+gives 0.686, slightly *above* DT-40 (0.662), which is the expected direction.
+
+The most likely cause is that the paper's 0.59 reflects one particular RFE/Optuna
+seed that selected a poor 30-descriptor subset; RFE is highly unstable on 71
+molecules (this is the object of Phase 3). Immaterial to the paper's conclusions
+— DT was never the chosen algorithm — but it means one published Table 1 cell is
+not reproducible, and it is an early concrete symptom of selection instability.

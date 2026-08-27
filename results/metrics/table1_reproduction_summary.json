@@ -1,0 +1,27 @@
+{
+  "mad_acc": 0.019312500000000003,
+  "mad_auc": 0.01525,
+  "frac_acc_within_0.02": 0.75,
+  "frac_auc_within_0.03": 0.875,
+  "rfe_counts": {
+    "DT": 26,
+    "LR": 24,
+    "RF": 25,
+    "XGBoost": 28
+  },
+  "rfe_counts_paper": {
+    "DT": 30,
+    "LR": 24,
+    "RF": 37,
+    "XGBoost": 16
+  },
+  "optimal_lr_ref": {
+    "acc": 0.71,
+    "auc": 0.84,
+    "n_features": 24,
+    "acc_sem": 0.012,
+    "f1": 0.78,
+    "recall": 0.953,
+    "precision": 0.664
+  }
+}

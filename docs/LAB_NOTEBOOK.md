@@ -140,3 +140,99 @@ faithful reproduction of Table 1's full 16-cell grid.
 corresponds to the deposited SMILES. Recomputing the RDKit-computable subset and
 comparing is the first task of Phase 1 — if this fails, much of the paper is
 unreproducible for reasons no one has noticed.
+
+---
+
+## 2026-08-27 · Phase 1 — Faithful reproduction
+
+### A-01 resolved: descriptors are in register with SMILES
+
+`experiments/01a_descriptor_smiles_check.py`. Of the alvaDesc descriptors that
+RDKit can compute identically, **13 were present in the deposit and 10 matched
+to the last digit across all 71 molecules**: MW, AMW, nAT, nSK, nBT, nH, nC, nN,
+nO, nX — all at 100.0% exact agreement. Molecular weight matching exactly for
+every molecule is decisive: any row shuffle between the SMILES list and the
+descriptor matrix would destroy it.
+
+The three that did not match are known definitional differences between alvaDesc
+and RDKit's Lipinski module, not misalignment — the offsets are systematic:
+
+- `nHDon`: deposit − RDKit ∈ {+0, +1, +2}, never negative
+- `nHAcc`: deposit − RDKit ∈ {+0 … +5}, never negative
+- `RBN`: deposit − RDKit mostly 0, a few ±1/+3 (amide/terminal-bond convention)
+
+Recorded against A-01. The deposited matrix can be trusted as the model input.
+
+### The feature-selection cascade reproduces exactly
+
+`experiments/01c_reproduce_cascade.py`. Starting from the deposited 4175-column
+matrix and reimplementing Step 1 (scipy `ranksums` two-sided; MinMaxScaler;
+`trimm_correlated` at |rho| > 0.8):
+
+- 4175 → **144** rank-sum survivors: **144/144 names identical** to the deposit,
+  none extra, none missing.
+- 144 → **40** after Spearman de-correlation: **40/40 names identical**.
+- All **24** optimal-model descriptors (Supplementary Data 5) lie within both
+  the deposited and our re-derived 40.
+
+So the concern in A-04 (that the correlated-pair survivor is decided by column
+order) does not bite here: with the authors' exact ordering the result is
+bit-identical. That the ordering *would* matter under a different tie-break is
+still true, and becomes a Phase 3 stability question rather than a reproduction
+failure. This is the clean half of the story — the descriptor pipeline is fully
+reproducible; the contested half is what happens after, in evaluation.
+
+### Environment change forced, and turned into a fidelity choice
+
+Re-running the authors' LR Optuna search raised, on the first trial,
+`Only 'saga' solver supports elasticnet penalty` — the scikit-learn 1.9 change
+anticipated in D-01. In 1.1.1 an `l1_ratio` passed to a liblinear/l2 model was
+silently ignored (this is exactly `BUGS.md` B-01); in 1.8+ passing it forces
+`penalty='elasticnet'` and the fit raises.
+
+Resolution kept faithful on both axes: the tuner still *draws* `l1_ratio` each
+trial, so the TPE sampler follows the identical trajectory under the same seed,
+but the value is not passed to the estimator. This reproduces the original's
+*effective* behaviour (l1_ratio inert) exactly while keeping the search path
+faithful. Logged under D-01.
+
+### Table 1 grid — running
+
+`experiments/01b_reproduce_table1.py` re-runs the full 4-algorithm × 4-feature
+protocol including the 100-trial Optuna searches and per-algorithm RFECV. DT
+finished quickly (RFE selected 26 vs the paper's 30). RF and XGBoost are slow —
+`n_estimators` up to 1000 across 100 trials × 50 folds, plus RFECV refits — so
+the job was moved to the background. Results in the next entry.
+
+### Table 1 grid — result: reproduces, optimal model exact
+
+Full run ≈ 40 min wall (RF and XGBoost tuning dominate). Own bug found and
+fixed: the report's `print` used a `Δ` glyph which crashed under the background
+shell's cp1252 stdout after the CSV was written but before the summary JSON —
+so the first run produced the CSV but no summary. Replaced the glyph with `d`
+and regenerate the summary from the CSV. (Lesson: ASCII-only in anything that
+may print to a redirected Windows stdout.)
+
+Headline: **the optimal model reproduces to three decimals on every metric** —
+acc 0.710 (paper 0.71), AUC 0.840 (0.84), F1 0.780 (0.78), recall 0.953 (0.95),
+and RFE independently lands on **24** descriptors. Across the whole 16-cell grid,
+mean |Δacc| = 0.019 (75% of cells within 0.02) and mean |ΔAUC| = 0.015 (88%
+within 0.03).
+
+Two cells diverge and both are instructive. **DT-REF**: paper 0.59, ours 0.686 —
+the paper's number is anomalously low (their RFE made the tree *worse* than its
+40-descriptor self), and we don't reproduce that collapse; most likely an
+unlucky RFE seed on their side. **RF-144**: paper 0.67, ours 0.600 — a
+default-hyperparameter cell, so a scikit-learn default change between 1.1.1 and
+1.9.0 is the probable cause. Neither is on the path to the optimal model. Written
+up in `docs/REPRODUCTION_REPORT.md`.
+
+This is the outcome Phase 1 needed: the headline reproduces cleanly, so any
+accuracy drop under the leak-free protocol in Phase 2 is attributable to the leak
+and not to a broken reproduction.
+
+### Bug logged
+
+Added B-11 to `BUGS.md` for the DT-REF non-reproducibility (a defect in the
+paper's reported value, distinct from our environment), and noted the print-glyph
+issue as an internal note rather than a paper bug.
