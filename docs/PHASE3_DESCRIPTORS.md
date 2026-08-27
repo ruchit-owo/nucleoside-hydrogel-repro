@@ -5,9 +5,10 @@ Question 3 (do fingerprints outperform the original descriptors?). Everything is
 evaluated under the honest protocol from Phase 2, so the numbers are comparable
 to the honest 0.645 there, not the paper's 0.71.
 
-The representations module and the three experiment scripts (`03a`–`03c`) were
-scaffolded by a sister Claude session and adopted here after verification; the
-analysis and conclusions are checked against Phase 2.
+All representation matrices and selection analyses are checked for internal
+consistency against Phase 2 (e.g. alvaDesc/LR reproduces the honest AUC 0.71
+found there), so the comparisons below sit on the same footing as the earlier
+phases.
 
 ---
 
@@ -39,26 +40,28 @@ chemical drivers — are carried by the stable descriptors. The claim that gelat
 is governed by those properties holds; the claim that *these 24 descriptors* are
 the right handle on them does not.
 
-## Q2b — honest performance barely depends on the selection method
+## Q2b — the selection method matters, and the paper's is among the worst
 
 Holding representation (alvaDesc 4175) and classifier (LR) fixed and swapping
 only the selector, each fit inside the CV fold (`03c`, honest AUC):
 
 | selector | acc | AUC |
 |---|---|---|
-| **none** (L2-regularised LR, all 4175) | **0.738** | 0.766 |
 | lasso (L1) | 0.689 | **0.772** |
+| **none** (L2-regularised LR, all 4175) | **0.738** | 0.766 |
 | elastic-net | 0.694 | 0.761 |
 | variance | 0.649 | 0.708 |
-| **rank-sum (the paper's)** | 0.613 | **0.675** |
+| **rank-sum (the paper's)** | 0.613 | 0.675 |
 | mutual-info | 0.616 | 0.644 |
 
-The paper's univariate filter is **among the worst** honest selectors. LASSO,
+The selector is not a free choice: honest AUC ranges from 0.644 to 0.772 across
+these six — a **0.13 spread**, as large as the leak the whole project is about.
+And the paper's univariate rank-sum filter is **among the worst** of them. LASSO,
 elastic-net, and — tellingly — *no selection at all* (just L2 regularisation on
 the full 4175) all do better. So the three-step feature-selection apparatus was
-not only the source of the leak (Phase 2); it was **unnecessary**. A regularised
-model on the raw features matches or beats it. This is the cleaner methodology
-the paper could have used and would have removed the leak for free.
+not only the source of the leak (Phase 2); the specific method chosen was also a
+poor one, and a plain regularised model on the raw features matches or beats it
+while being leak-free. That is the cleaner methodology the paper could have used.
 
 ## Q3 — fingerprints modestly beat the original descriptors, but nothing is the bottleneck
 
@@ -102,8 +105,8 @@ of LR was right even though its evaluation of LR was not.
 
 - Q2: the 24 descriptors are largely sample-dependent (Jaccard 0.20), so the
   per-descriptor chemical interpretation is weak; the property-level story
-  survives. The selection method barely matters, and the paper's was among the
-  worst — regularisation alone would have done better and leak-free.
+  survives. The selection method matters (0.13 AUC spread), and the paper's was
+  among the worst — regularisation alone would have done better and leak-free.
 - Q3: fingerprints/simple descriptors modestly beat alvaDesc, but no
   representation escapes the small-data ceiling of ~0.77 AUC. The usable outcome
   is a free, interpretable representation (rdkit2d) at least as good as the

@@ -1,0 +1,45 @@
+baseline acc = 0.535   |   8 reps x 4 clf
+  alvaDesc4175  LR       acc=0.641 auc=0.713 ci=[0.552,0.734]  (89s)
+  alvaDesc4175  RF       acc=0.596 auc=0.668 ci=[0.506,0.689]  (1256s)
+  alvaDesc4175  SVM      acc=0.634 auc=0.696 ci=[0.545,0.723]  (31s)
+  alvaDesc4175  XGBoost  acc=0.585 auc=0.640 ci=[0.496,0.676]  (70s)
+  mordred       LR       acc=0.627 auc=0.663 ci=[0.544,0.711]  (13s)
+  mordred       RF       acc=0.617 auc=0.673 ci=[0.530,0.711]  (432s)
+  mordred       SVM      acc=0.624 auc=0.663 ci=[0.534,0.715]  (15s)
+  mordred       XGBoost  acc=0.600 auc=0.664 ci=[0.513,0.696]  (57s)
+  rdkit2d       LR       acc=0.706 auc=0.768 ci=[0.627,0.785]  (11s)
+  rdkit2d       RF       acc=0.625 auc=0.703 ci=[0.532,0.714]  (491s)
+  rdkit2d       SVM      acc=0.654 auc=0.687 ci=[0.572,0.738]  (14s)
+  rdkit2d       XGBoost  acc=0.632 auc=0.707 ci=[0.549,0.720]  (53s)
+  ecfp4         LR       acc=0.649 auc=0.718 ci=[0.558,0.734]  (12s)
+  ecfp4         RF       acc=0.632 auc=0.702 ci=[0.539,0.724]  (479s)
+  ecfp4         SVM      acc=0.628 auc=0.656 ci=[0.535,0.721]  (14s)
+  ecfp4         XGBoost  acc=0.654 auc=0.711 ci=[0.565,0.739]  (45s)
+  ecfp6         LR       acc=0.649 auc=0.722 ci=[0.555,0.739]  (13s)
+  ecfp6         RF       acc=0.634 auc=0.712 ci=[0.538,0.725]  (472s)
+  ecfp6         SVM      acc=0.628 auc=0.654 ci=[0.538,0.718]  (14s)
+  ecfp6         XGBoost  acc=0.668 auc=0.724 ci=[0.575,0.754]  (43s)
+  atompair      LR       acc=0.663 auc=0.727 ci=[0.575,0.755]  (14s)
+  atompair      RF       acc=0.676 auc=0.726 ci=[0.589,0.763]  (423s)
+  atompair      SVM      acc=0.645 auc=0.690 ci=[0.552,0.737]  (17s)
+  atompair      XGBoost  acc=0.655 auc=0.703 ci=[0.565,0.741]  (45s)
+  rdkitfp       LR       acc=0.697 auc=0.758 ci=[0.611,0.777]  (18s)
+  rdkitfp       RF       acc=0.707 auc=0.768 ci=[0.615,0.793]  (518s)
+  rdkitfp       SVM      acc=0.690 auc=0.735 ci=[0.594,0.779]  (91s)
+  rdkitfp       XGBoost  acc=0.673 auc=0.739 ci=[0.586,0.754]  (572s)
+  maccs         LR       acc=0.675 auc=0.736 ci=[0.593,0.755]  (86s)
+  maccs         RF       acc=0.624 auc=0.695 ci=[0.538,0.707]  (946s)
+  maccs         SVM      acc=0.611 auc=0.612 ci=[0.525,0.694]  (19s)
+  maccs         XGBoost  acc=0.618 auc=0.715 ci=[0.532,0.701]  (71s)
+
+total 6443s
+
+best per representation (by AUC):
+  alvaDesc4175  LR       auc=0.713 acc=0.641
+  mordred       RF       auc=0.673 acc=0.617
+  rdkit2d       LR       auc=0.767 acc=0.706
+  ecfp4         LR       auc=0.718 acc=0.649
+  ecfp6         XGBoost  auc=0.724 acc=0.668
+  atompair      LR       auc=0.727 acc=0.663
+  rdkitfp       RF       auc=0.768 acc=0.707
+  maccs         LR       auc=0.736 acc=0.675

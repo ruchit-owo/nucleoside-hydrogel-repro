@@ -82,18 +82,21 @@ def fig_stability():
 
 def fig_selector():
     df = pd.read_csv(T / "selector_sensitivity.csv")
-    fig, ax = plt.subplots(figsize=(7, 3.8))
+    fig, ax = plt.subplots(figsize=(7.4, 4.0))
     x = range(len(df))
-    ax.bar(x, df["auc"], color=ACCENT, width=0.6, zorder=3)
+    colors = [FLAG if s == "rank-sum(f)" else ACCENT for s in df["selector"]]
+    ax.bar(x, df["auc"], color=colors, width=0.6, zorder=3)
     ax.axhline(0.5, ls="--", lw=1, color=MUTE)
     for i, r in df.iterrows():
-        ax.text(i, r["auc"] + 0.006, f"{r['auc']:.2f}", ha="center", fontsize=8)
+        ax.text(i, r["auc"] + 0.006, f"{r['auc']:.3f}", ha="center", fontsize=8)
     ax.set_xticks(list(x))
     ax.set_xticklabels(df["selector"], rotation=20, ha="right", fontsize=8.5)
     ax.set_ylabel("honest AUC")
-    ax.set_ylim(0.5, max(0.8, df["auc"].max() + 0.05))
-    ax.set_title("Q2 · Honest performance is insensitive to the selection method",
-                 fontsize=10.5, loc="left")
+    ax.set_ylim(0.5, max(0.82, df["auc"].max() + 0.06))
+    spread = df["auc"].max() - df["auc"].min()
+    ax.set_title(f"Q2 · The selector matters ({spread:.2f} AUC spread) — "
+                 f"the paper's rank-sum filter is among the worst",
+                 fontsize=10, loc="left")
     fig.tight_layout()
     for e in ("pdf", "png"):
         fig.savefig(F / f"fig_selector_sensitivity.{e}", dpi=200, bbox_inches="tight")

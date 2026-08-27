@@ -50,13 +50,17 @@ def main() -> int:
     ax2.set_ylabel("honest AUC")
     ax2.set_title("Honest AUC rises slowly with n", fontsize=10.5, loc="left")
 
-    txt = []
-    if "asymptotic_accuracy" in fit:
-        txt.append(f"accuracy ceiling ≈ {fit['asymptotic_accuracy']:.2f}")
-        for k, lab in [("n_for_0.80", "80%"), ("n_for_0.90", "90%")]:
-            v = fit.get(k)
-            txt.append(f"n for {lab}: " + ("unreachable" if v is None else f"≈{v:.0f}"))
-    ax2.text(0.02, 0.02, "\n".join(txt), transform=ax2.transAxes, fontsize=8.5,
+    # The power-law asymptote is unidentifiable from 6 still-rising points (it
+    # pins to the a<=1 bound), so the extrapolated sizes are order-of-magnitude
+    # only. State that on the figure rather than printing false precision.
+    txt = ["curve still rising at n = 71"]
+    v80 = fit.get("n_for_0.80")
+    if v80 is not None:
+        txt.append("power-law fit → ~80% accuracy")
+        txt.append("needs of order 10^3–10^4 molecules")
+        txt.append("(extrapolation from 6 points;")
+        txt.append(" order of magnitude only)")
+    ax2.text(0.02, 0.02, "\n".join(txt), transform=ax2.transAxes, fontsize=8,
              va="bottom", ha="left", color=INK,
              bbox=dict(boxstyle="round,pad=0.4", fc="#EEF2F6", ec="#C9D3DD"))
 

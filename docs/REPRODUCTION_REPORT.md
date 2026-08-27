@@ -71,14 +71,18 @@ than 0.02 or AUC by more than 0.03.
 
 ## 3. The optimal model (LR + REF) — exact on all five metrics
 
-| metric | ours | paper (Table 1) |
-|---|---|---|
-| accuracy | 0.710 ± 0.012 | 0.71 ± 0.01 |
-| AUC | 0.840 | 0.84 ± 0.02 |
-| F1 | 0.780 | 0.78 ± 0.01 |
-| recall | 0.953 | 0.95 ± 0.01 |
-| precision | 0.664 | *(Table 1)* |
-| n descriptors | 24 | 24 |
+| metric | ours | paper | paper source |
+|---|---|---|---|
+| accuracy | 0.710 ± 0.012 | 0.71 ± 0.01 | Table 1 |
+| AUC | 0.840 | 0.84 ± 0.02 | Table 1 |
+| F1 | 0.780 | 0.78 ± 0.01 | Results main text |
+| recall | 0.953 | 0.95 ± 0.01 | Results main text |
+| precision | 0.664 | — | not reported by the paper |
+| n descriptors | 24 | 24 | Table 1 footnote / Suppl. Data 5 |
+
+(The paper's Table 1 tabulates only test accuracy and AUC; recall and F1 are
+stated in the Results text; precision is not reported, so the 0.664 is ours with
+no paper value to check against.)
 
 The single most-cited result in the paper is reproduced to three decimals, with
 the RFE independently arriving at 24 descriptors. This is the strongest possible

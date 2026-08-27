@@ -27,6 +27,16 @@ rung-to-rung increment is a clean estimate of each leak's contribution.
 | 4 · + RFE identities | 0.723 | +0.016 | 0.852 | RFE on all labels (= paper) |
 | 5 · + winner's curse | 0.735 | +0.013 | — | tuned == reported CV (M-02) |
 
+*The ladder uses one simplified, uniform machinery across all rungs — fixed
+RFE-to-24, a small C grid, plain `StratifiedKFold` — so that the rungs are
+directly comparable and the increment at each step is attributable to the one
+leak it adds. Its fully-leaked endpoint (rung 4, 0.723) is therefore close to but
+not identical to the paper's exact protocol, which Phase 1 reproduced at 0.710
+using RFECV, Optuna and repeated stratified CV. The ladder's value is the
+increments, which are robust to these implementation choices; the absolute
+endpoint agreeing with Phase 1 to ~0.01 is a consistency check, not a second
+reproduction.*
+
 **The leakage has a single dominant source.** Choosing which of the 4175
 descriptors to keep, using the labels of the molecules that will later be tested,
 is worth +0.069 accuracy on its own — essentially the whole 0.645 → 0.71 gap.
@@ -76,6 +86,15 @@ come out of it.
 |---|---|---|---|---|
 | honest accuracy | 0.649 | 0.519 | 0.607 | **0.014** |
 | honest AUC | 0.750 | **0.500** | 0.658 | **0.002** |
+
+*The honest accuracy appears here as 0.649, versus 0.645 in §1 and 0.641 in the
+Phase 4 learning curve at n = 71. These are the same quantity under three CV
+protocols of differing cost: §1 is the full 5×10 repeated nested CV with inner
+tuning (the headline estimate); the permutation observed value uses the lean
+single-repeat, fixed-C protocol shared with the 1000 shuffles so the observed
+statistic and the null are directly comparable; Phase 4 averages 25 stratified
+subsamples at each size. All three agree to within 0.008, which is itself a
+useful check that the honest estimate is protocol-stable at ≈ 0.64.*
 
 The honest AUC null centres on 0.500 to four decimals — exactly as it must when
 there is no leak and no signal — and the observed 0.750 sits far in its tail.

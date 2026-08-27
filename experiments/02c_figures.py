@@ -33,16 +33,19 @@ def fig_ladder():
     ax.bar(x, df["acc"], color=colors, width=0.66, zorder=3)
     ax.axhline(base, ls="--", lw=1.2, color=MUTE, zorder=2)
     ax.axhline(0.71, ls=":", lw=1.2, color=FLAG, zorder=2)
-    ax.text(len(df) - 0.5, base + 0.004, f"baseline {base:.3f}", ha="right", va="bottom", color=MUTE, fontsize=8.5)
-    ax.text(len(df) - 0.5, 0.712, "paper 0.71", ha="right", va="bottom", color=FLAG, fontsize=8.5)
+    # labels anchored to the left, in clear space above each reference line
+    ax.text(-0.45, 0.712, "paper 0.71", ha="left", va="bottom", color=FLAG, fontsize=8.5)
+    ax.text(-0.45, base + 0.004, f"baseline {base:.3f}", ha="left", va="bottom", color=MUTE, fontsize=8.5)
     for i, (a, inc) in enumerate(zip(df["acc"], df["increment"])):
         ax.text(i, a + 0.006, f"{a:.3f}", ha="center", fontsize=8.5, fontweight="bold")
+        # increment printed low inside the bar (bars span from 0.50 upward)
         if not pd.isna(inc) and i > 0:
-            ax.text(i, a / 2, f"{inc:+.3f}", ha="center", color="white", fontsize=8.5)
+            ax.text(i, 0.515, f"{inc:+.3f}", ha="center", va="bottom", color="white", fontsize=8)
     ax.set_xticks(list(x))
     ax.set_xticklabels(["honest", "+filter", "+scaler", "+decorr", "+RFE\n(=paper)", "+winner's\ncurse"], fontsize=8.5)
     ax.set_ylabel("cross-validated accuracy")
-    ax.set_ylim(0.5, 0.77)
+    ax.set_ylim(0.5, 0.775)
+    ax.margins(x=0.02)
     ax.set_title("Leak-ablation ladder: each rung adds one leak back", fontsize=11, loc="left")
     fig.tight_layout()
     for ext in ("pdf", "png"):

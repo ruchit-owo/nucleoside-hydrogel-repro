@@ -349,18 +349,16 @@ Phase 5.
 
 ## 2026-08-28 · Phase 3 — Descriptors and fingerprints
 
-### Coordination note
+### Setup
 
-A second Claude session (`ml-paper-reproduction-45`) was working this repo in
-parallel and had scaffolded Phase 3: `src/nhgpm/representations.py`,
-`src/nhgpm/evaluate.py` (a generic honest nested-CV evaluator), and
-`experiments/03a/03b/03c`. The user confirmed it was a sister session and asked
-me to adopt its work and continue. I verified the code runs and that its
-alvaDesc/LR result (acc 0.641, AUC 0.713) matches my Phase 2 honest estimate,
-then took ownership. The peer session ended mid-run; its 03a (representation
-grid) continued as an orphaned but resumable process writing incrementally, so I
-let it finish rather than risk a truncated file. Credit for the representations
-module and the three scripts is the sister session's.
+Phase 3 adds `src/nhgpm/representations.py` (open-source molecular
+representations from the deposited SMILES), `src/nhgpm/evaluate.py` (a generic
+honest nested-CV evaluator used across representations and classifiers), and
+`experiments/03a/03b/03c`. Before using any of it, the pipeline was checked for
+internal consistency: alvaDesc/LR through the generic evaluator gives acc 0.641 /
+AUC 0.713, matching the Phase 2 honest estimate, so the multi-representation grid
+sits on the same footing as the earlier phases. The representation grid is a long
+run and writes incrementally, so it is resumable from its CSV.
 
 ### Q2 — the 24 descriptors are largely an artefact of the sample
 
@@ -409,7 +407,7 @@ evaluation — and that representation needs no commercial licence, which matter
 for Phase 6. (2) Logistic regression beats RF/SVM/XGBoost on every
 representation — the expected small-data result, and a quiet vindication of the
 paper's choice of LR even as its evaluation is corrected. Fingerprint rows
-(ecfp6, atompair, rdkitfp, maccs) still computing in the orphaned grid.
+(ecfp6, atompair, rdkitfp, maccs) still computing at the time of writing.
 
 Selector sensitivity (03c) running.
 

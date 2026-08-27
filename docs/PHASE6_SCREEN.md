@@ -33,7 +33,15 @@ top-10% is formally in-domain**, so even the re-ranked leaders are extrapolation
 **1. Ranked shortlist (`screen_shortlist.csv`, 50 molecules).** Ranked by a
 composite of recalibrated probability and *relative* domain proximity (how close
 each candidate is to the training set compared with the rest of the pool), among
-predicted gelators in the closer half of the pool. These are the
+predicted gelators in the closer half of the pool. The composite weights the two
+terms **equally (0.5/0.5)** — a deliberately neutral default, not an optimised
+value: there is no ground truth on this pool to tune a weight against, so any
+non-equal split would be an unjustified preference for probability over domain
+proximity or vice versa. The list should therefore be read as "high on both",
+not as a calibrated score; the `screen_full.csv` output carries both raw columns
+so a user can re-weight explicitly. The k in the k-NN distance (k=5) and the 90th
+percentile novelty cutoff are likewise conventional defaults, stated so they can
+be varied. These are the
 least-extrapolated confident gelators — the safest bench bets. They are
 guanosine, cytidine and thymidine derivatives with low novelty (0.0–0.3) and raw
 probability 0.63–0.89. Being close to known gelators is exactly why the model can

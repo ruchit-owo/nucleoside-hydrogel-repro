@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -110,16 +111,12 @@ def main() -> int:
     print("-" * 60)
     for sig, (meaning, high_is_uncertain) in signals.items():
         e, o = err[sig].values, ok[sig].values
-        # AUROC of the signal as an error-detector (higher signal -> error?)
-        s = keep[sig].values
+        # AUROC of the signal as an error-detector (higher signal -> error?).
+        # Use sklearn's roc_auc_score, which averages tied ranks correctly; a
+        # hand-rolled argsort-based version mis-scores ties (novelty has some).
+        s = keep[sig].values.astype(float)
         lab = keep["is_error"].astype(int).values
-        if not high_is_uncertain:
-            s = -s
-        # rank-based AUROC
-        order = np.argsort(s)
-        ranks = np.empty_like(order, float); ranks[order] = np.arange(len(s))
-        pos = ranks[lab == 1].sum() - (lab.sum() * (lab.sum() - 1) / 2)
-        auroc = pos / (lab.sum() * (len(lab) - lab.sum()))
+        auroc = roc_auc_score(lab, s if high_is_uncertain else -s)
         try:
             pval = mannwhitneyu(e, o, alternative="greater" if high_is_uncertain else "less").pvalue
         except ValueError:

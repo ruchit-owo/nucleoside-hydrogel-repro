@@ -12,7 +12,7 @@ molecules (25 subsamples per size, `04_learning_curves.py`).
 | 20 | 0.564 ± 0.060 | 0.635 | 0.664 | 0.927 |
 | 30 | 0.591 ± 0.080 | 0.662 | 0.731 | 0.892 |
 | 40 | 0.593 ± 0.096 | 0.656 | 0.721 | 0.859 |
-| 50 | 0.609 ± 0.057 | 0.702 | 0.714 | 0.857 |
+| 50 | 0.609 ± 0.057 | 0.702 | 0.714 | 0.858 |
 | 60 | 0.632 ± 0.045 | 0.727 | 0.715 | 0.848 |
 | 71 | 0.641 ± 0.027 | 0.738 | 0.717 | 0.856 |
 
@@ -52,9 +52,9 @@ the data is unreliable by nature. What is robust is the *direction and scale*:
 the curve is still climbing, and closing the gap to a genuinely useful accuracy
 would require not a handful more molecules but a large multiple of the current
 dataset — hundreds to thousands. For an experimental group this reframes the
-problem: the bottleneck is labelled data, not model choice (Phase 3 showed the
-representation barely matters), and incremental additions of a few molecules will
-move the honest number very little.
+problem: the bottleneck is labelled data, not model choice (Phase 3 showed every
+representation caps out around 0.77 AUC), and incremental additions of a few
+molecules will move the honest number very little.
 
 ## What Phase 4 concludes
 

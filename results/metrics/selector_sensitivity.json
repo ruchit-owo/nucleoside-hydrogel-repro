@@ -1,0 +1,42 @@
+{
+  "spread_acc": 0.12529999999999997,
+  "spread_auc": 0.1278999999999999,
+  "rows": [
+    {
+      "selector": "rank-sum(f)",
+      "acc": 0.6127,
+      "auc": 0.6749,
+      "fold_auc_mean": 0.6712
+    },
+    {
+      "selector": "mutual-info",
+      "acc": 0.6155,
+      "auc": 0.6437,
+      "fold_auc_mean": 0.6518
+    },
+    {
+      "selector": "lasso",
+      "acc": 0.6887,
+      "auc": 0.7716,
+      "fold_auc_mean": 0.7787
+    },
+    {
+      "selector": "elasticnet",
+      "acc": 0.6944,
+      "auc": 0.7606,
+      "fold_auc_mean": 0.7762
+    },
+    {
+      "selector": "variance",
+      "acc": 0.6493,
+      "auc": 0.7076,
+      "fold_auc_mean": 0.7056
+    },
+    {
+      "selector": "none",
+      "acc": 0.738,
+      "auc": 0.7661,
+      "fold_auc_mean": 0.7728
+    }
+  ]
+}

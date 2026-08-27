@@ -29,9 +29,9 @@ def main() -> int:
     ax = axes[0]
     ok = ext[~ext["is_error"]]; err = ext[ext["is_error"]]
     ax.scatter(ok["p_gel_model"], ok["novelty"], s=48, color=ACC, alpha=0.7,
-               edgecolor="white", label="correct (20)", zorder=3)
+               edgecolor="white", label=f"correct ({len(ok)})", zorder=3)
     ax.scatter(err["p_gel_model"], err["novelty"], s=120, color=FLAG, marker="D",
-               edgecolor="white", label="model error (4)", zorder=4)
+               edgecolor="white", label=f"model error ({len(err)})", zorder=4)
     for _, r in err.iterrows():
         ax.annotate(r["name"], (r["p_gel_model"], r["novelty"]),
                     textcoords="offset points", xytext=(6, 4), fontsize=8, color=FLAG)
