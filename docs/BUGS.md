@@ -1,0 +1,194 @@
+# Defects and discrepancies
+
+Everything logged here was found by reading the paper, its supplementary files,
+and the authors' code, and verified against the acquired data. Each entry gives
+the evidence and an assessment of whether it changes the science.
+
+Entries are `B-nn` for documentation/code defects, `M-nn` for methodological
+issues. Status: **confirmed** = reproduced directly; **open** = suspected, not
+yet tested.
+
+---
+
+## Methodological issues
+
+### M-01 · Feature selection is performed outside cross-validation — confirmed
+
+`Codes/Step 1. Feature selection.ipynb`, cells 10-14, and
+`Codes/Step 2. Model construction.ipynb`, cell 13.
+
+The pipeline runs, in order:
+
+| step | operation | data used |
+|---|---|---|
+| 1 | rank-sum test, 4175 → 144 | **all 71 molecules, with labels** |
+| 2 | `MinMaxScaler().fit(...)` | **all 71 molecules** |
+| 3 | Spearman de-correlation, 144 → 40 | **all 71 molecules** |
+| 4 | `RFECV(...).fit(X_test_ML, y)`, 40 → 24 | **all 71 molecules, with labels** |
+| 5 | `cross_validate(...)` → reported accuracy | the same 71 molecules |
+
+Steps 1 and 4 consult the labels of every molecule, including the ones that will
+later serve as held-out test folds in step 5. The reported accuracy is therefore
+an optimistically biased estimate of generalisation, not an unbiased one.
+
+Step 4 deserves separate note: `RFECV` does use internal cross-validation to
+*choose how many* features to keep, but it is fitted on the full dataset, so the
+24 surviving descriptor identities are a function of all 71 labels.
+
+Assessment: **material.** Quantifying the size of this bias is the object of
+Phase 2.
+
+### M-02 · The reported metric is the quantity that was maximised — confirmed
+
+`Codes/Step 2. Model construction.ipynb`, cells 5, 21, 26.
+
+Optuna runs 100 trials whose objective is
+`cross_val_score(..., scoring="accuracy", cv=Cv_optuna)` where `Cv_optuna` is
+`RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=0)`.
+The accuracy reported in Table 1 is computed by `cross_validate` under
+`Cv_model`, declared as `RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=0)`
+— identical splits, identical seed.
+
+So the published 0.71 is the maximum of 100 draws of the statistic it is
+reported as. Even with no signal whatever, the maximum of 100 noisy estimates
+sits above their common mean.
+
+Assessment: **material**, and compounds M-01.
+
+### M-03 · The 95% confidence interval is computed from correlated folds — confirmed
+
+The abstract reports "71% (95% Confidence Interval, 0.69−0.73)". `Model_results`
+in Step 2 computes `std / sqrt(n)` across the 50 fold scores of a 5×10 repeated
+CV. Those 50 scores re-use the same 71 molecules ten times over and are strongly
+dependent, so their standard error understates sampling uncertainty severely.
+
+A binomial standard error on 71 molecules at p = 0.71 is `sqrt(.71*.29/71)` =
+0.054, giving roughly 0.60–0.82 — about five times wider than reported.
+
+Assessment: **material** for how confidently the result can be stated.
+
+### M-04 · No multiple-comparison correction on the univariate filter — confirmed
+
+4175 descriptors were tested at α = 0.05 with no correction. Under the global
+null roughly 209 would be expected to pass by chance; 144 were retained. The
+filter's yield is consistent with there being no univariate signal at all.
+
+This does not show the model has no skill — a multivariate model can work where
+univariate tests fail — but it does mean step 1 of the three-step selection
+supplies no evidence that it does.
+
+Assessment: **material** for the paper's claims about which descriptors matter
+chemically.
+
+### M-05 · The external validation set was drawn from the distribution's extremes — confirmed
+
+The 24 bench-tested molecules come from the top 10% and bottom 10% of predicted
+probability (Supplementary Data 8: ranks 2–680 of 7257, and 6400–7188 of 7257).
+These are the easiest molecules to classify. The resulting 83.3% is an upper
+bound on prospective accuracy in the deployment regime, not an unbiased estimate.
+
+Assessment: **material but not fatal.** The prospective experiment is still the
+paper's strongest evidence and its direction of effect stands. Phase 5 turns
+this observation into a measurement rather than a complaint.
+
+### M-06 · Predicted probabilities are compressed into a narrow band — confirmed
+
+Across all 7257 screened molecules (Supplementary Data 7) the predicted
+probability of gelation spans 0.236 to 0.683, median 0.516, 1st–99th percentile
+0.382–0.618. The "top 10%" cutoff sits at ≈ 0.582 and the "bottom 10%" at ≈ 0.452
+— a separation of 0.13 either side of the 0.5 decision threshold.
+
+The model ranks; it does not express confidence. Any claim about an individual
+molecule rests on a probability barely distinguishable from a coin flip.
+
+Assessment: **material for Phase 5**, and the strongest single argument that
+calibration and applicability-domain analysis are needed.
+
+---
+
+## Documentation and code defects
+
+### B-01 · `l1_ratio` is a no-op in the published optimal model — confirmed
+
+`Codes/Step 2. Model construction.ipynb`, cell 21. The Optuna objective tunes
+`l1_ratio` over [0.1, 1.0] on
+`LogisticRegression(C=..., max_iter=..., l1_ratio=..., solver='liblinear')`.
+
+`l1_ratio` applies only when `penalty='elasticnet'`, which only the `saga`
+solver supports. With `liblinear` and the default `l2` penalty it is ignored.
+scikit-learn emits exactly this warning —
+
+> `l1_ratio parameter is only used when penalty is 'elasticnet'. Got (penalty=l2)`
+
+— but cell 3 of Step 1 sets `warnings.filterwarnings('ignore')`, so it was never
+seen. Verified directly: coefficients are bit-identical for `l1_ratio` 0.10 and
+0.99.
+
+Assessment: **not material to the result**, but it means the hyperparameter
+search was smaller than described.
+
+### B-02 · `max_iter` is also a no-op here — confirmed
+
+The same objective tunes `max_iter` over [100, 2000]. liblinear converges on
+this problem in 6 iterations (`n_iter_ = [6]`), so every value in the range gives
+identical coefficients.
+
+Combined with B-01, the published optimal model is determined by `C` alone; two
+of its three searched dimensions are inert.
+
+### B-03 · Table 1 and Table 2 give contradictory RFE feature counts — confirmed
+
+Table 1 footnote: LR 24, XGBoost 16, DT 30, RF 37.
+Table 2 footnote: LR 34, XGBoost 33, DT 23, RF 26.
+Both are labelled as the optimal descriptor counts after RFE. Table 1's values
+agree with Supplementary Data 5 (24 descriptors for LR) and with the main text.
+
+### B-04 · Supplementary Data 4 heads its LR column `LR (n=16)` — confirmed
+
+The paper, the main text and Supplementary Data 5 all give 24 for LR. The column
+in Supplementary Data 4 contains 24 non-empty entries; only the header is wrong.
+It appears to be copied from the adjacent XGBoost column, which is genuinely 16.
+
+### B-05 · Test-set size given as both 14 and 15 — confirmed
+
+Table 2's caption reads "test set of 14 nucleoside derivatives". The Results
+text and the Methods "Sensitivity analysis" section both say 15 (56 train / 15
+test, an 80/20 split of 71). 15 is consistent with the split described.
+
+### B-06 · Descriptor count given as both 5666 and 5566 — confirmed
+
+Methods: "A total of 5666 molecular descriptors were calculated".
+Supplementary Data 3 title: "The details of 5566 molecular descriptors".
+`X_original_data.csv` has **5666** columns, so the Methods figure is correct.
+
+### B-07 · Dead code in the feature-selection notebook — confirmed
+
+`Step 1`, cell 8 computes `Thresh = int(0.00001 * len(X_original_data))`, which
+evaluates to 0 for n = 71, and calls `dropna(thresh=0, axis=1)`. Cell 9 then
+recomputes with `thresh` commented out, i.e. `dropna(axis=1)` — drop any column
+with any NA — and that is the result carried forward. Cell 8 has no effect.
+
+The 4175 figure in the paper corresponds to cell 9's behaviour, so the published
+number is right; the notebook is just misleading to read.
+
+### B-08 · The cleaned PubChem file has 7260 rows, not 7257 — confirmed
+
+`data/Original data/Pubchem_data_clearn.csv` contains 7260 unique CIDs.
+Supplementary Data 7 scores 7257. Three CIDs are present in the cleaned file but
+never scored: **73353418, 131858473, 137195841**. No step in the notebooks
+accounts for their removal; the likely cause is descriptor-calculation failure.
+
+Assessment: **immaterial** (0.04% of the screening set) but it means "7257" is
+not reproducible from the deposited files without this note.
+
+### B-09 · Supplementary Data 8's `PMID` column contains PubChem CIDs — confirmed
+
+The column headed "PMID" holds values such as 9427 (5-fluorouridine) and
+135398631 (GMP), which are PubChem compound identifiers, not PubMed IDs.
+Verified by joining against `Pubchem_data_clearn.csv`.
+
+### B-10 · The repository README contradicts the paper on molecules tested — confirmed
+
+README: "Three potential gelators were selected based on the optimal model
+external application". The paper selects and tests 24 (12 high-probability, 12
+low-probability). The README appears to predate the final manuscript.

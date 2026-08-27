@@ -1,0 +1,923 @@
+{
+  "retrieved_utc": "2026-08-27T11:40:45+00:00",
+  "article": {
+    "title": "Developing a machine learning model for accurate nucleoside hydrogels prediction based on descriptors",
+    "authors": "Li, W. et al.",
+    "journal": "Nature Communications 15, 2603 (2024)",
+    "doi": "10.1038/s41467-024-46866-9",
+    "licence": "CC BY 4.0"
+  },
+  "upstream_repo": {
+    "url": "https://github.com/leescu/NHGPM",
+    "ref": "main",
+    "tree_sha": "95465b77eb8852555374f0de98a4f9596be79078",
+    "licence": "Apache-2.0",
+    "zenodo_code": "10.5281/zenodo.10723747",
+    "zenodo_data": "10.5281/zenodo.10723552"
+  },
+  "files": [
+    {
+      "path": "paper/s41467-024-46866-9.pdf",
+      "bytes": 6655781,
+      "sha256": "a06b0a27100abdd90d558354b8313f88b07b8e436c0d1f076fce6e53c6e968a0",
+      "source": "https://doi.org/10.1038/s41467-024-46866-9",
+      "note": "article PDF (open access, CC BY 4.0)"
+    },
+    {
+      "path": "supplementary/MOESM10_ESM.xlsx",
+      "bytes": 266755,
+      "sha256": "8427b184d073d64c09525ba3b96905a1f484fcbd5ae742181f90fcf9d9c6e5e5",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM10_ESM.xlsx",
+      "note": "Supplementary Data 7 - optimal-model predictions for 7257 PubChem structures"
+    },
+    {
+      "path": "supplementary/MOESM11_ESM.docx",
+      "bytes": 302222,
+      "sha256": "5acb2f6ed7f56f67b7c8c0258e5516cd773c77bedd3b4123f4004cf293d5a97c",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM11_ESM.docx",
+      "note": "Supplementary Data 8 - experimental results for the 24 tested molecules"
+    },
+    {
+      "path": "supplementary/MOESM12_ESM.docx",
+      "bytes": 40621,
+      "sha256": "3ac44044be8bbb4bcb018aaf6631d57e213bb5df0ee0ebe011ff00e9512cf49e",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM12_ESM.docx",
+      "note": "Supplementary Data 9 - literature search strategy"
+    },
+    {
+      "path": "supplementary/MOESM1_ESM.pdf",
+      "bytes": 5955923,
+      "sha256": "fac6b9256ac6643d81ec38fa44f915e6fb4a9bdb9760b31eae08b538acda0d6e",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM1_ESM.pdf",
+      "note": "Supplementary Information (Figs S1-S23, Tables S1-S8, Methods)"
+    },
+    {
+      "path": "supplementary/MOESM2_ESM.pdf",
+      "bytes": 4956020,
+      "sha256": "9e686360de5eea0b4eefcc862557b9c0cbd4a8f48402a3663a5c15d878e7831d",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM2_ESM.pdf",
+      "note": "Peer review file"
+    },
+    {
+      "path": "supplementary/MOESM3_ESM.pdf",
+      "bytes": 85325,
+      "sha256": "f76a6f57bfc757f062cd847e9bc33b1159b959efd02c30ce8cdfd6cf4e465fda",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM3_ESM.pdf",
+      "note": "Reporting summary"
+    },
+    {
+      "path": "supplementary/MOESM4_ESM.pdf",
+      "bytes": 784586,
+      "sha256": "c3a5e071690daef9768b18d62a0592284e2e717dcffaa2f472c177990d36ab90",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM4_ESM.pdf",
+      "note": "Supplementary Data 1 - structures of the 71 nucleoside derivatives"
+    },
+    {
+      "path": "supplementary/MOESM5_ESM.xlsx",
+      "bytes": 12445,
+      "sha256": "a1cb3fa01f7a4d9b55936c2f1ff9b7e6707972be8248cd609201a2982a4105e3",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM5_ESM.xlsx",
+      "note": "Supplementary Data 2 - SMILES + source DOI for the 71 molecules"
+    },
+    {
+      "path": "supplementary/MOESM6_ESM.xlsx",
+      "bytes": 156611,
+      "sha256": "58c270bb4984d47ac3c7df39ca52f0f08b6c1cdecf7d1c529816483ff726c834",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM6_ESM.xlsx",
+      "note": "Supplementary Data 3 - descriptor dictionary (name/description/class)"
+    },
+    {
+      "path": "supplementary/MOESM7_ESM.xlsx",
+      "bytes": 10570,
+      "sha256": "16ab20f4d9efb20457c035b58cae9922c62289caeec3fc44d1b709dff0769b78",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM7_ESM.xlsx",
+      "note": "Supplementary Data 4 - optimal descriptor set per algorithm after RFE"
+    },
+    {
+      "path": "supplementary/MOESM8_ESM.xlsx",
+      "bytes": 11371,
+      "sha256": "aaaec6f2a788f0b8f227de1de3467169325d5acd73c766e381a767b47d29e407",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM8_ESM.xlsx",
+      "note": "Supplementary Data 5 - the 24 optimal-model descriptors + importances"
+    },
+    {
+      "path": "supplementary/MOESM9_ESM.xlsx",
+      "bytes": 141972,
+      "sha256": "0f1d70f14bfdb6bd248ccc99afedbfbfea63c300ae37c9988c1bf5dcf3bf8a89",
+      "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-46866-9/MediaObjects/41467_2024_46866_MOESM9_ESM.xlsx",
+      "note": "Supplementary Data 6 - LASSO coefficients for 70 descriptors"
+    },
+    {
+      "path": "upstream_repo/CONTRIBUTING.md",
+      "bytes": 1591,
+      "sha256": "5e44e320f5b80e210866cc799803f623fdcc2d381320ee42b33eb96b42f0bd6e",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/CONTRIBUTING.md",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 1. Feature selection.ipynb",
+      "bytes": 62682,
+      "sha256": "7c21d8e99f9ecbb2149ae5823996a2bc5a720cfaa00f8915d3610fad7ffa5e94",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%201.%20Feature%20selection.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 2. Model construction.ipynb",
+      "bytes": 226851,
+      "sha256": "b6eb76fc1749577ffc9366ba0ec8efcb6cb570ca2f39710ae421d562e258ef00",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%202.%20Model%20construction.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 3. Comparison of feature selection.ipynb",
+      "bytes": 1129069,
+      "sha256": "46f05a3aceae1b56a3e05bce62630383ce53c513fc061b818e7c465f21ede498",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%203.%20Comparison%20of%20feature%20selection.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 4. Sensitivity analysis.ipynb",
+      "bytes": 3605845,
+      "sha256": "07cca2ab3aa05642abb4217e7c78fcf0aa0a29ff8c4e36aea2f44ab621e8ce08",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%204.%20Sensitivity%20analysis.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 5. Optimal model external validation.ipynb",
+      "bytes": 73401,
+      "sha256": "9113093d4820c060adcb8827485759e71dc4c421c9cee03dc3549777aae9c55a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%205.%20Optimal%20model%20external%20validation.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Codes/Step 6. Figures.ipynb",
+      "bytes": 2328596,
+      "sha256": "4f04c4eb75b1e9409769536f0bfed9de263803a61922baae40efaacd232e2262",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Codes/Step%206.%20Figures.ipynb",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Figures/GA.png",
+      "bytes": 360803,
+      "sha256": "48b908773060eebb74973faf43e6f812c17b105c9cace67c379a1c642220f360",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Figures/GA.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/Figures/GA.tif",
+      "bytes": 7560208,
+      "sha256": "7b90c29998fd03b1b81c81515bf9f93bc39acf9cf8e0caaf897e747e55d4d991",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/Figures/GA.tif",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/LICENCE.md",
+      "bytes": 11361,
+      "sha256": "18a4cadb59a491bfbf0a5eb0d0b040688deac105b2ec68135bc78c86d17b80bc",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/LICENCE.md",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/README.md",
+      "bytes": 5497,
+      "sha256": "0c41d7989156256c615fa9616416dd80ed5c891d0686d0566ffc242f0f733d44",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/README.md",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/DT.pkl",
+      "bytes": 1660,
+      "sha256": "35d1087a82bae77cbbc44f57dee0a9127aeedfe0ba8ccf395a827ca3de2f79c3",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/DT.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/LogReg.pkl",
+      "bytes": 979,
+      "sha256": "d98b546956cbc94a524113acf62b0efe52c629cf29a03ebd96336043d9313413",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/LogReg.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/RF.pkl",
+      "bytes": 1431356,
+      "sha256": "bdec942e70b0b71e280886ba061346775fde254f9d1530cc41fd08ddf40df03b",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/RF.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/Scaler_transformer.pkl",
+      "bytes": 9054,
+      "sha256": "4ffb62ce49884d719712937a6efcdd50b9dc452bead6fb45ea551eff974373f5",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/Scaler_transformer.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/Scaler_transformer_Train&Test.pkl",
+      "bytes": 7623,
+      "sha256": "1590ce37ee3c21359c6bb1222eb84d9b344ef1978cf222c4875c68d8aab7e6aa",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/Scaler_transformer_Train%26Test.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Models/XGB.pkl",
+      "bytes": 259799,
+      "sha256": "0ba30a38476913b2c23cd35145601b1c2d625733f97dfd4d2bcce1b7d6e5e5b6",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Models/XGB.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/ML_data.csv",
+      "bytes": 42610,
+      "sha256": "8ec41d27025b5db6faa3b0d30e00e7443f290a4b9ac5413a2f07eabb933e3f98",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/ML_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/Pubchem_data.csv",
+      "bytes": 835532,
+      "sha256": "b013d9fe6a84323bf4d3dad41bd37f1395e9327515aa8f5f7e4af85b9c1f534e",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/Pubchem_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/Pubchem_data_clearn.csv",
+      "bytes": 897797,
+      "sha256": "a9ab6e1c6d6ca79ba488c6a57d85eb959f49978a1f2a34a6cbb49e6fe3f81068",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/Pubchem_data_clearn.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/Raw_data.csv",
+      "bytes": 6386,
+      "sha256": "2347c1f26ac9d8413208175b95924feab14a169679b41e9645ca57a21ed55b52",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/Raw_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/Smiles_data.csv",
+      "bytes": 10206,
+      "sha256": "4ba35a40d731bda40c3aa36b757f5f58e9b0f56544e395464f0feb46d3dae372",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/Smiles_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/X_NAomit_data.csv",
+      "bytes": 2740610,
+      "sha256": "b84bb2118169e9f7b43bb94ff0e9166eddd3d4b7c09d92e5dc1721fd862044e8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/X_NAomit_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/X_original_data.csv",
+      "bytes": 2863807,
+      "sha256": "9e4ea90ff3c36593526b333eee07b2ac21a9fb27be69f49cbc0c5fb51162bb27",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/X_original_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/X_scaled_data.csv",
+      "bytes": 173737,
+      "sha256": "16ca5df45f589b8535ebfe017e31376053f65e78e1190c6192ee668a450d4177",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/X_scaled_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/X_test_data.csv",
+      "bytes": 17857123,
+      "sha256": "e10adbe9313ed570b795da8fd5e6c490c4d6bc27845e7f863368a8b11e564631",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/X_test_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original data/X_test_original_data.csv",
+      "bytes": 15490267,
+      "sha256": "f64c2ef939109dfaa3b9ef7665b14c905c171be1b87dc9e8c514731398841b96",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20data/X_test_original_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 1b.png",
+      "bytes": 118715,
+      "sha256": "8e3103c1fb16508e6b977f6d6b18c08e8f28f117dbb0dba4cfc3709bb291f4ca",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%201b.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 1c.png",
+      "bytes": 352413,
+      "sha256": "fd45611aaaf69e42ffd65293f1710a95a4e852582df115bda699639927b9a4f0",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%201c.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 1d.png",
+      "bytes": 320976,
+      "sha256": "f672188e3e03a89a577ab80b159ab56b633d2c2f7983fa9845425285124080c1",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%201d.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 1e.png",
+      "bytes": 306810,
+      "sha256": "6b871fc0b7b281fe6868be280634d005cd71eb55ae0cb198862f68ac0d2f3705",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%201e.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 2a.svg",
+      "bytes": 64317,
+      "sha256": "f3230d444debc905cc343ec3c08caff4a93317f3bd596d737ab53747250552f4",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%202a.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 2b.svg",
+      "bytes": 43938,
+      "sha256": "10eef4f3d619b57331d231627cc22a75a5e2ff381e5b705dfe1e9e3bc18091e6",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%202b.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 2c.svg",
+      "bytes": 44633,
+      "sha256": "613d6ca38f25f810658e2b000286011dda00a7e6079b91ccac75d1612b37efd4",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%202c.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 2d.svg",
+      "bytes": 47149,
+      "sha256": "a734b87824fd0980997c21b6ee9b0fd58346948419c6d31d8c1ebe45da9c4f94",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%202d.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 2e.svg",
+      "bytes": 52620,
+      "sha256": "ca1ede84a154a299a88cc2e19ff4e054cbd9092a3fc1046704c0a754467dca8f",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%202e.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. 3a.svg",
+      "bytes": 72860,
+      "sha256": "f57c0a45bc796f0e4cf59c2387a7f0016be2cffe6ef8707750d88a1b45572c7c",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%203a.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S1.png",
+      "bytes": 1238546,
+      "sha256": "1a5574bf8a478ce71f526f20908a6d2b6448104eda8690ce2b2df52ccc7c4d22",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S1.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S10.svg",
+      "bytes": 6782694,
+      "sha256": "0e6823eee30bcf960dba444f21c313143d6c9e20e8e65f5eff284d1f3251d7c8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S10.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S11.svg",
+      "bytes": 1109096,
+      "sha256": "787e9de1faa5ab14f351adfab00fcc3c6f8b54b29541d23e96b82b426d8c26f8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S11.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S2.png",
+      "bytes": 544175,
+      "sha256": "3e23f252b7455d5af288308b8e9a4f2c3c53807824c7ad30bc7e70c459c9155a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S2.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S3.png",
+      "bytes": 251302,
+      "sha256": "21598a7db95fcefc3d6acd3b38bbd9e6c1c7808a9fd3614703713f6c58b4bcb1",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S3.png",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S5.svg",
+      "bytes": 27651,
+      "sha256": "d7d445b7f7c381e9ceb035de10dd9ab0ee9fa60cd5e7544906dd8af7554ede3a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S5.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S6a.svg",
+      "bytes": 23166,
+      "sha256": "a77a9c7e2f63f7d511f77661cb076731de01689c4c45032c3cc384e8ae3b21a9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S6a.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S6b.svg",
+      "bytes": 23167,
+      "sha256": "7ac1542cfcec0ead0c1c64a4630b6c0beacff74460566b59ffd3c30c74fbe01b",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S6b.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S6c.svg",
+      "bytes": 31275,
+      "sha256": "e2d2d869d836edd4579e0d9b60435e270c930bfd2eca5b9324c4c13a99e628c7",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S6c.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S7.svg",
+      "bytes": 32518,
+      "sha256": "b8e0fa69d04ab5f06d884bacfcb4d053bf8934fa7883058b8cbfdc2f063a865f",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S7.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S8.svg",
+      "bytes": 57478,
+      "sha256": "864d1ac984225f6b5e9840bae4ab765c42189f50cb54426ed125fd72397856fa",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S8.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Original figure/Fig. S9.svg",
+      "bytes": 34932,
+      "sha256": "7ecf23ddcca68309853e7c9afe2b3b5555fa06f800214175316d9efe520044c9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Original%20figure/Fig.%20S9.svg",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/DT_model_data.csv",
+      "bytes": 1234,
+      "sha256": "cefb9775d31fc98891935d02662c589817ee6c5648464b1e4ff4d415f6264e5a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/DT_model_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Fig.s6.csv",
+      "bytes": 413925,
+      "sha256": "0d11acc89e2692c8ffb47d4a5185b680243d39b1fdec09f6b7fa054621d634ff",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Fig.s6.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 1b.csv",
+      "bytes": 228048,
+      "sha256": "9c848fab6344c10ed7584fe1d892c5c52f4f9589817bd6e0c6bc369ad21bd3bb",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%201b.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 1c.csv",
+      "bytes": 32189,
+      "sha256": "3e00cdcc79ce8b5d92b889f5d9a833e948387c2d1c80771f3eb9d47646d00e69",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%201c.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 1d.csv",
+      "bytes": 5730,
+      "sha256": "5aeeb79b10326f64ad19fda56a4e6e0b5d90d99e0bb11e44ad5fcc443a290681",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%201d.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 1e.csv",
+      "bytes": 5954,
+      "sha256": "11cfe00ee9083480ec518c59d41fd0095dbbde0fab11f2377905a27bd36992bc",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%201e.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 2a.csv",
+      "bytes": 953,
+      "sha256": "60e21335a0f0a45ef85e951810825bfa2f3660d3f71c2617626cf9884bbed7be",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%202a.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 2b.csv",
+      "bytes": 1419,
+      "sha256": "5361e75667a1b5be33a60e379e2bbbd4e1674bc88355df3a4a7761623f555891",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%202b.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 2c.csv",
+      "bytes": 9548,
+      "sha256": "0c256850e35b62915e99bf655e4362943919f2416ec1d3cce547ae0aa83b9358",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%202c.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 2d.csv",
+      "bytes": 1573,
+      "sha256": "afc12c4279240c21ab86694c0c3157e83759ae85ef6b2ab23e60cc9e26605759",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%202d.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 2e.csv",
+      "bytes": 1039,
+      "sha256": "0ef4e55c25b8e172db05b2b8e8f3c679b914f155ecf29e03e82f055dcf558101",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%202e.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 3a.csv",
+      "bytes": 3059,
+      "sha256": "1eecbaaeb8d6dee9625cb4109f91d9a913ade37acdbd66f8544dd01935799a55",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%203a.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Fig. 3a2.csv",
+      "bytes": 546,
+      "sha256": "07fda01a984242f52274617a6bbd2ff73519fb994a42afdb876fde08dfca07c8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Fig.%203a2.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 10.csv",
+      "bytes": 2448721,
+      "sha256": "0035516c41ae1f6c2beece0bbaa2177f4267b38d9e7ef5273dcf248b97b36b81",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%2010.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 11.csv",
+      "bytes": 420721,
+      "sha256": "ec7d4bd5c8173abe3238f721e272e7f9ebfc418a8fefaa962b20b914309b0eb7",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%2011.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 12.csv",
+      "bytes": 413925,
+      "sha256": "0d11acc89e2692c8ffb47d4a5185b680243d39b1fdec09f6b7fa054621d634ff",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%2012.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 3.csv",
+      "bytes": 5904,
+      "sha256": "abece5bbc6d4af147c922d8d84229d88d1af9ca0b2feaf6a1320600438a50eae",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%203.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 5.csv",
+      "bytes": 4503,
+      "sha256": "4bceb3be32ed6a790133bb5cf196bd48299c9547a6a5e2ee75b443cccbe8f21b",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%205.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 6.csv",
+      "bytes": 4652,
+      "sha256": "528c0cf3f1957d71c407828f5767476126e4b138b3c877ca75770815b204091b",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%206.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 7.csv",
+      "bytes": 10795,
+      "sha256": "9126b9c09fd2a47cc6e26b9df25fb0379bfc4fd448c8faa802d298eabe2ced59",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%207.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 8.csv",
+      "bytes": 2156,
+      "sha256": "04975130de005a1a76d69e99e5242c8711173a0ad7ca4cac4b346ab5f326e65d",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%208.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. 9.csv",
+      "bytes": 18022,
+      "sha256": "1a6e18e433649078e9c5727ab8d52184716258d51662ed6662e93926823b59b9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%209.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Figs/Supplementary Fig. S2.csv",
+      "bytes": 411093,
+      "sha256": "4f90d7e04b2d2e08ceaf028ac5df40ef173b11a95347a6eaaa2ada8092ee4db3",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Figs/Supplementary%20Fig.%20S2.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/LR_feature_importance.csv",
+      "bytes": 1862,
+      "sha256": "971c0041e04f086a62d1ea8571cedb32efc3cdba11eb5c718af238b46a6f6d12",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/LR_feature_importance.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/LR_model_data.csv",
+      "bytes": 1286,
+      "sha256": "af5359720c14f81ec1d878ec3ade4b424b6418546cd6f4c93b8d6eebb7c0bf60",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/LR_model_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/MLREM_col.csv",
+      "bytes": 598,
+      "sha256": "555be2ee4aff0483af1b0135bb4775df082b8f16fb0ee04adc351f6c8e78d017",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/MLREM_col.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/RF_model_data.csv",
+      "bytes": 1241,
+      "sha256": "ca62b914d1c84aa8309c439022c32120e5979cdd1d53dfd8eb84182b5a4f55cf",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/RF_model_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Supplementary Data S5.csv",
+      "bytes": 1862,
+      "sha256": "971c0041e04f086a62d1ea8571cedb32efc3cdba11eb5c718af238b46a6f6d12",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Supplementary%20Data%20S5.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Supplementary Data S7.csv",
+      "bytes": 339571,
+      "sha256": "0a8c6c674e9c949dda0205372f18f7fe8eb3dc9f4caa45ad04f5e8bb4c12873d",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Supplementary%20Data%20S7.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/DT_Train&Test.pkl",
+      "bytes": 2236,
+      "sha256": "00d921a29049632b5e5a4c9763158dee9e93aa62b91135d4d5388102f84ba186",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/DT_Train%26Test.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/DT_model_data_Train&Test.csv",
+      "bytes": 1222,
+      "sha256": "71fd9d7d39da997292b4bf7df47305aeb577d31987571febe866f9826dd9cdb1",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/DT_model_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/LR_model_data_Train&Test.csv",
+      "bytes": 1271,
+      "sha256": "0b4447e22ede7588fb01aa2e2427470e39d063676462b1d81310e38a29641e3f",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/LR_model_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/LogReg_Train&Test.pkl",
+      "bytes": 1059,
+      "sha256": "853fab0b34110437b9b18981ff8be912669a5b70f7daca39cb549bdb5ad804b5",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/LogReg_Train%26Test.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/ML_data_Train&Test.csv",
+      "bytes": 27692,
+      "sha256": "af71c4d14fc027862cf6a638099ef7c72d215ef4484df4db9d1478a1e0874b76",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/ML_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Predicted_data_dt_Train&Test.csv",
+      "bytes": 1222,
+      "sha256": "71fd9d7d39da997292b4bf7df47305aeb577d31987571febe866f9826dd9cdb1",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Predicted_data_dt_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Predicted_data_lr_Train&Test.csv",
+      "bytes": 1271,
+      "sha256": "0b4447e22ede7588fb01aa2e2427470e39d063676462b1d81310e38a29641e3f",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Predicted_data_lr_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Predicted_data_rf_Train&Test.csv",
+      "bytes": 930,
+      "sha256": "6c43e917aa9700b2ff045c7bb637d58a1c2faf2d0eeba19331d4c00540d9ce95",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Predicted_data_rf_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Predicted_data_xgb_Train&Test.csv",
+      "bytes": 697,
+      "sha256": "8c194715b061dcf99342eec8f0bc8cc604d38ed25c433363e4e155dc979c0b22",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Predicted_data_xgb_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/RF_Train&Test.pkl",
+      "bytes": 1325924,
+      "sha256": "1211f58b8db12921cfd020a17cdf0d23727a328b5836fcf70255fd573d778c72",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/RF_Train%26Test.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/RF_model_data_Train&Test.csv",
+      "bytes": 1233,
+      "sha256": "92aaa2e164a31a1102f6fb73f310a5a7b35abba6e01836070570712c6a76121d",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/RF_model_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Ranksums_results_Train&Test.csv",
+      "bytes": 143992,
+      "sha256": "94a1adf7451cd917761858f3f3ecd8ac9f27ef088b7558540612d615f3108d2f",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Ranksums_results_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Table 2.csv",
+      "bytes": 324,
+      "sha256": "76a858e5aea97161c4e231056b44befd1024343a7b1b26244107e4859bd128c8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Table%202.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/Train&Test_data.csv",
+      "bytes": 10443,
+      "sha256": "cde102327db6469415572a0ffed850dd90967108f4ce4cbae8688c454134cc84",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/Train%26Test_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/XGB_Train&Test.pkl",
+      "bytes": 387250,
+      "sha256": "139eff87a6514bc44c77574a248717a958e6b912823116ae94eab45357326623",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/XGB_Train%26Test.pkl",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/XGB_model_data_Train&Test.csv",
+      "bytes": 1180,
+      "sha256": "75bbb8737a14508d26084a36f990b2471de676cf0c9ac2d6b974e996c5a436d9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/XGB_model_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/X_NAomit_data_Train&Test.csv",
+      "bytes": 2167173,
+      "sha256": "559419874f89ac773967063b8035164f1fc0a9f5fa53d79b46ee8143f58f87ca",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/X_NAomit_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/X_original_data_Train&Test.csv",
+      "bytes": 2266826,
+      "sha256": "5bd4c1484ef9e7e6b4afa573de94a50a20ea3bebf4a38749b5b9a79ed2692a6d",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/X_original_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/X_scaled_data_Train&Test.csv",
+      "bytes": 114627,
+      "sha256": "bf6f221f4b916a33f21a62add0e40c43990655eaa2a442cb892d46e9f6afcd9d",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/X_scaled_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/X_test_data_Train&Test.csv",
+      "bytes": 32391,
+      "sha256": "cf8e2eb6ac2759c4be36104d5d527b99b6305f7be3aabd793a3d9cb18a8d5ca7",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/X_test_data_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/data_dt_Train&Test.csv",
+      "bytes": 18013,
+      "sha256": "a69095f630c0d5825c2d8f22d126e57de0aaa917602e3e04dc4d237f067cc4df",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/data_dt_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/data_lr_Train&Test.csv",
+      "bytes": 27147,
+      "sha256": "824c947c7f52be41deb7bc68d76d5bd05cfbdfa543cc571bf39a249c5f6c75e9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/data_lr_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/data_rf_Train&Test.csv",
+      "bytes": 23060,
+      "sha256": "c630a2e5106270c62611907599fefe33a1ee76b06a5834f5024f844a0c9d24a9",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/data_rf_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/data_xgb_Train&Test.csv",
+      "bytes": 26993,
+      "sha256": "0610660d1d289847f5311de65b85397885eadddaaa9bc4406d312c12417bf208",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/data_xgb_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/filtered_X_test.csv",
+      "bytes": 29130,
+      "sha256": "fe4b41d4c6fe970d4e8491f98ed55626dc7d32b87570d4c32e46bd1284d90977",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/filtered_X_test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/filtered_test.csv",
+      "bytes": 2348,
+      "sha256": "abcdef8b38686e830a44627a61da3cb15c9d382ca21b029a43b58caa3f9dbd2a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/filtered_test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/filtered_test_clearn.csv",
+      "bytes": 3585,
+      "sha256": "f832429281b2ee8405efee7afe887dfb48b46ed7ad20fb9ba6f4ab633a0e4f49",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/filtered_test_clearn.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/filtered_train.csv",
+      "bytes": 8517,
+      "sha256": "a032d773f0b758e452f77ccbb8a73db97683bb0ee61ac5997509b1a2ec083db8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/filtered_train.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/model_score_XGB_Train&Test.csv",
+      "bytes": 124,
+      "sha256": "a1afeae1d732e5f3f3b169e72d8b1cba769b04f9aa2804fd542bc95ca6721938",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/model_score_XGB_Train%26Test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/Train&Test/train_Raw_data.csv",
+      "bytes": 12129,
+      "sha256": "ef64e930a8ffc67567743bc91da522c033f42f8e734886ddc55b499ffbae11b6",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/Train%26Test/train_Raw_data.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/data_dt.csv",
+      "bytes": 31055,
+      "sha256": "07b0d3d66c8406efaa19eefd05bedc873f695ff75ff12d98e4f762a511b25d02",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/data_dt.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/data_lr.csv",
+      "bytes": 21529,
+      "sha256": "19d12cb31e9b6800a8d896576a6773f5c168aea3e02c63540dbcd26c61a40371",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/data_lr.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/data_rf.csv",
+      "bytes": 32415,
+      "sha256": "3f2ae6c5be66d15bbff6e5b15ba126c28e836ae017f6e5b33fe03f3b9681da09",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/data_rf.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/data_xgb.csv",
+      "bytes": 22980,
+      "sha256": "45576410e011febedf334401d72f2d5ad639a10f19657b66256e4191690ac732",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/data_xgb.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/filtered_X_test.csv",
+      "bytes": 29130,
+      "sha256": "fe4b41d4c6fe970d4e8491f98ed55626dc7d32b87570d4c32e46bd1284d90977",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/filtered_X_test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/filtered_test.csv",
+      "bytes": 2348,
+      "sha256": "abcdef8b38686e830a44627a61da3cb15c9d382ca21b029a43b58caa3f9dbd2a",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/filtered_test.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/Results/filtered_train.csv",
+      "bytes": 8517,
+      "sha256": "a032d773f0b758e452f77ccbb8a73db97683bb0ee61ac5997509b1a2ec083db8",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/Results/filtered_train.csv",
+      "note": "upstream repo file"
+    },
+    {
+      "path": "upstream_repo/data/others/MLREM.R",
+      "bytes": 1898,
+      "sha256": "4f94138a32e0ec0405a8579e0a0bca6d3118df78ffb91ca195eaefee8f9d0e93",
+      "source": "https://raw.githubusercontent.com/leescu/NHGPM/main/data/others/MLREM.R",
+      "note": "upstream repo file"
+    }
+  ]
+}

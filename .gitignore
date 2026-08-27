@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw data is large (100 MB) and fully reconstructible from PROVENANCE.json
+# via experiments/00_acquire_data.py. The manifest itself is tracked.
+data/raw/upstream_repo/
+data/raw/supplementary/
+data/raw/paper/
+!data/raw/PROVENANCE.json
+
+data/interim/
+data/processed/

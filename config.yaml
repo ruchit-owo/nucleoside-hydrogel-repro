@@ -1,0 +1,31 @@
+# Global configuration. Every stage reads seeds and paths from here.
+
+seeds:
+  # Reused verbatim from the upstream notebooks for the Phase 1 faithful arm.
+  upstream_optuna_cv: 0
+  upstream_rfecv_cv: 1
+  upstream_estimator: 1
+  # Phase 2+ reports across many seeds rather than one; a single seed on n=71
+  # is not a stable estimate.
+  master: 20260827
+  n_seeds: 20
+
+cv:
+  outer_splits: 5
+  outer_repeats: 10
+  inner_splits: 5
+  min_features_to_select: 5
+
+stats:
+  ranksum_alpha: 0.05
+  spearman_threshold: 0.80
+  n_permutations: 1000
+  n_bootstrap: 2000
+  conformal_alpha: 0.10   # target 90% coverage
+
+data:
+  n_molecules: 71
+  n_gelators: 38
+  n_nongelators: 33
+  majority_baseline: 0.535211
+  unscored_pubchem_cids: [73353418, 131858473, 137195841]  # see BUGS.md B-08
