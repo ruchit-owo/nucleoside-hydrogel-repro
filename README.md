@@ -37,9 +37,9 @@ uncertainty measure can be scored against a genuine prospective outcome.
 | 00 | Foundation | **complete** |
 | 01 | Faithful reproduction | **complete** — optimal model reproduced to 3 decimals; see `docs/REPRODUCTION_REPORT.md` |
 | 02 | Nested cross-validation | **complete** — honest acc 0.645 (paper 0.71); model still beats chance p=0.014; see `docs/PHASE2_REANALYSIS.md` |
-| 03 | Descriptors and fingerprints | not started |
+| 03 | Descriptors and fingerprints | **complete** — 24 descriptors ~arbitrary (Jaccard 0.20); rdkit2d/LR (0.767) beats alvaDesc (0.713); see `docs/PHASE3_DESCRIPTORS.md` |
 | 04 | Learning curves | not started |
-| 05 | Uncertainty quantification | not started |
+| 05 | Uncertainty quantification | **complete** — confidence fails on errors (AUROC 0.47), novelty works (0.74); see `docs/PHASE5_UNCERTAINTY.md` |
 | 06 | New predictions | not started |
 | 07 | Manuscript and release | not started |
 
