@@ -1,0 +1,39 @@
+{
+  "n_external": 23,
+  "errors_present": [
+    "2'-MeC",
+    "5-FUR",
+    "DRB",
+    "XTS"
+  ],
+  "signals": {
+    "confidence": {
+      "errors_mean": 0.25775000000000003,
+      "correct_mean": 0.23042105263157894,
+      "auroc_error_detection": 0.47368421052631576,
+      "mwu_p": 0.5775268210050818,
+      "meaning": "low=uncertain"
+    },
+    "leverage": {
+      "errors_mean": 177.79725000000002,
+      "correct_mean": 154.87442105263156,
+      "auroc_error_detection": 0.6447368421052632,
+      "mwu_p": 0.2047430830039526,
+      "meaning": "high=out-of-domain"
+    },
+    "knn_dist": {
+      "errors_mean": 35.1265,
+      "correct_mean": 32.939315789473675,
+      "auroc_error_detection": 0.6447368421052632,
+      "mwu_p": 0.2047430830039526,
+      "meaning": "high=out-of-domain"
+    },
+    "novelty": {
+      "errors_mean": 0.47775,
+      "correct_mean": 0.37515789473684213,
+      "auroc_error_detection": 0.7368421052631579,
+      "mwu_p": 0.07209645983827233,
+      "meaning": "high=novel"
+    }
+  }
+}

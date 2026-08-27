@@ -1,0 +1,13 @@
+{
+  "brier": 0.22106014015808184,
+  "ece": 0.07830129829254898,
+  "mondrian_coverage_target": 0.9,
+  "mondrian_coverage": {
+    "0": 0.9090909090909091,
+    "1": 0.9210526315789473
+  },
+  "aurc_confidence": 0.1852154515007154,
+  "aurc_hybrid": 0.3358685879370906,
+  "acc_full": 0.6197183098591549,
+  "acc_keep_top60pct_confidence": 0.7441860465116279
+}

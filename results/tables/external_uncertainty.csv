@@ -1,0 +1,24 @@
+no,name,cid,prob_gelator,rank,rank_pct,experimental_gel,predicted_gel,correct,selection_arm,p_gel_model,confidence,leverage,knn_dist,tanimoto_nn,novelty,is_error,out_of_domain_leverage
+13,DRB,5894,0.452,6400,88.2,True,False,False,bottom 10%,0.047,0.453,288.607,46.806,0.49,0.51,True,True
+5,5-FUR,9427,0.591,409,5.6,False,True,False,top 10%,0.592,0.092,143.482,30.76,0.6,0.4,True,True
+2,XTS,77518952,0.621,57,0.7,False,True,False,top 10%,0.759,0.259,143.204,31.644,0.407,0.593,True,True
+24,2'-MeC,500902,0.379,7188,99.1,True,False,False,bottom 10%,0.273,0.227,135.896,31.296,0.592,0.408,True,True
+4,IMP,135398640,0.593,365,5.0,True,True,True,top 10%,0.475,0.025,89.314,24.247,0.712,0.288,False,True
+16,2-TC,3011746,0.447,6534,90.0,False,False,True,bottom 10%,0.228,0.272,285.598,45.782,0.721,0.279,False,True
+23,7-D-2'-MeA,3011893,0.391,7144,98.4,False,False,True,bottom 10%,0.132,0.368,117.392,28.907,0.407,0.593,False,True
+22,2-Cl-9-THPA,12777819,0.415,6980,96.2,False,False,True,bottom 10%,0.17,0.33,273.175,45.091,0.397,0.603,False,True
+21,2-ClA,14775452,0.418,6949,95.8,False,False,True,bottom 10%,0.134,0.366,104.837,28.908,0.378,0.622,False,True
+20,GCTB,60750,0.424,6872,94.7,False,False,True,bottom 10%,0.322,0.178,178.283,35.475,0.604,0.396,False,True
+19,2'-MeA,500900,0.43,6803,93.7,False,False,True,bottom 10%,0.12,0.38,143.946,33.572,0.608,0.392,False,True
+18,"2',5'-DA",65166,0.443,6592,90.8,False,False,True,bottom 10%,0.235,0.265,135.058,29.82,0.702,0.298,False,True
+17,"2',3'-DA",64975,0.444,6585,90.7,False,False,True,bottom 10%,0.138,0.362,191.787,38.978,0.571,0.429,False,True
+15,9-THFA,5270,0.448,6507,89.7,False,False,True,bottom 10%,0.118,0.382,202.149,40.785,0.52,0.48,False,True
+6,8-AG,135518164,0.59,454,6.3,True,True,True,top 10%,0.491,0.009,129.188,30.18,0.792,0.208,False,True
+14,9-THPA,1932,0.449,6473,89.2,False,False,True,bottom 10%,0.185,0.315,190.876,37.633,0.51,0.49,False,True
+3,GMP,135398631,0.61,118,1.6,True,True,True,top 10%,0.652,0.152,85.108,23.972,0.727,0.273,False,True
+12,2'-OMe-dG,136441961,0.582,680,9.4,True,True,True,top 10%,0.632,0.132,169.326,33.911,0.774,0.226,False,True
+11,2'-NH2-dG,135491415,0.585,599,8.3,True,True,True,top 10%,0.511,0.011,129.529,30.017,0.837,0.163,False,True
+9,8-AzaG,135763231,0.587,553,7.6,True,True,True,top 10%,0.401,0.099,122.103,29.706,0.66,0.34,False,True
+8,8-OHG,135407175,0.59,454,6.3,True,True,True,top 10%,0.604,0.104,105.879,27.592,0.654,0.346,False,True
+7,dGMP,135596592,0.59,454,6.3,True,True,True,top 10%,0.719,0.219,74.962,23.43,0.75,0.25,False,True
+1,DTT,21826754,0.68,2,0.1,True,True,True,top 10%,0.909,0.409,214.104,37.841,0.548,0.452,False,True

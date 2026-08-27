@@ -130,3 +130,16 @@ attributable to the identity leak. 24 is the paper's own optimal count.
 **Risk:** low. A sensitivity check varying the fixed count (16/24/30) belongs in
 Phase 3; the ladder increments are computed within one machinery so the count
 choice cancels in the rung-to-rung differences.
+
+## A-11 · Learning curves use a fixed C, no inner tuning
+
+The Phase 4 learning curves evaluate both the honest and leaky pipelines with a
+fixed `C = 0.03` (the paper's fitted value) rather than tuning C per subsample.
+Rationale: the curves must be comparable across sizes and between the two
+pipelines, and the object of interest is the *honest-vs-leaky divergence as n
+shrinks*, not the last decimal of tuned accuracy. Tuning at very small n (20)
+would also be unstable and add noise that obscures the comparison.
+
+**Risk:** low. Fixed C slightly understates absolute performance at every size
+equally, so the *shape* of the curve and the honest/leaky gap — the actual
+deliverables — are unaffected.

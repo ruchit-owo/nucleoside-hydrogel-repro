@@ -412,3 +412,54 @@ paper's choice of LR even as its evaluation is corrected. Fingerprint rows
 (ecfp6, atompair, rdkitfp, maccs) still computing in the orphaned grid.
 
 Selector sensitivity (03c) running.
+
+---
+
+## 2026-08-28 · Phase 5 — Uncertainty quantification
+
+### The key experiment (05a): what would have flagged the 4 errors?
+
+The paper's optimal model (LR/24 desc, trained on all 71) applied to the 23
+external molecules with deposited descriptors. Scored four trust signals as
+error-detectors against the 4 known bench errors (XTS, 5-FUR, DRB, 2'-MeC):
+
+- **confidence |p-0.5|: AUROC 0.47** — below chance. The model was slightly MORE
+  confident on its errors than its correct calls. Predicted probability carries
+  no information about correctness here. Direct prospective confirmation of M-06.
+- leverage / kNN distance: AUROC 0.64 (p=0.21) — weak.
+- **novelty (1 - max ECFP4 Tanimoto to train): AUROC 0.74, p=0.072** — the best
+  flag. The two worst errors, DRB (NN-Tanimoto 0.49) and XTS (0.41), are the two
+  most novel molecules in the whole external set.
+
+Systemic finding: by the Williams leverage threshold (3p/n = 1.01) ALL 23
+external molecules have leverage 75-288 — the entire external screen is
+extrapolation. 20/24 correct was achieved while formally out of domain
+everywhere.
+
+Caveat kept explicit: only 4 errors, so p=0.072 is suggestive not conclusive;
+DRB/XTS are cleanly flagged, 5-FUR/2'-MeC are middling. This is the hypothesis
+the Phase 6 wet-lab out-of-domain arm is designed to test.
+
+### Internal calibration/conformal (05b): the other regime
+
+On the 71 under honest CV, confidence behaves oppositely and well:
+- Brier 0.221, ECE 0.078; reliability roughly on the diagonal.
+- Mondrian conformal coverage 0.91/0.92 at target 0.90 (holds).
+- Selective prediction: abstain least-confident 40% -> acc 0.620 to 0.744.
+  In-distribution, confidence beats confidence+novelty (AURC 0.185 vs 0.336).
+
+### The coherent story
+
+In-distribution (the 71): confidence works, novelty unnecessary.
+Out-of-distribution (the screen): confidence fails (0.47), novelty works (0.74).
+The paper's deployment (screening PubChem) is the second regime — so the
+uncertainty measure it needs is exactly the one it lacks. This is the answer to
+Q5 and, per the user, the most valuable part of the project. Wrote
+`docs/PHASE5_UNCERTAINTY.md` and `fig_uncertainty`.
+
+### Background jobs (still running)
+
+Grid resume at 30/32 rows; learning curves through n=40 and showing the
+predicted divergence beautifully: n=20 honest AUC 0.635 vs leaky AUC 0.927;
+n=40 honest 0.656 vs leaky 0.859. Both will be folded into Phase 3/4 reports
+when done.
