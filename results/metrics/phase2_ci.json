@@ -1,0 +1,68 @@
+{
+  "n": 71,
+  "baseline_acc": 0.5352112676056338,
+  "honest_acc": 0.6450476190476189,
+  "honest_acc_molecule": 0.6338028169014085,
+  "honest_auc": 0.7439030612244899,
+  "wilson_ci": [
+    0.5175700445451693,
+    0.7362994611842647
+  ],
+  "bootstrap_ci": [
+    0.5211267605633803,
+    0.7464788732394366
+  ],
+  "paper_acc": 0.71,
+  "paper_ci": [
+    0.69,
+    0.73
+  ],
+  "total_leak_points": 0.0776,
+  "honest_to_paper_points": 0.09033333333333327,
+  "winners_curse_acc": 0.7353333333333333,
+  "ladder": [
+    {
+      "rung": 0,
+      "label": "honest (nested CV, no leak)",
+      "acc": 0.645,
+      "acc_sem_folds": 0.013,
+      "auc": 0.7439
+    },
+    {
+      "rung": 1,
+      "label": "+ leaked univariate filter",
+      "acc": 0.7141,
+      "acc_sem_folds": 0.0148,
+      "auc": 0.829
+    },
+    {
+      "rung": 2,
+      "label": "+ leaked scaler",
+      "acc": 0.7196,
+      "acc_sem_folds": 0.0138,
+      "auc": 0.8282
+    },
+    {
+      "rung": 3,
+      "label": "+ leaked de-correlation",
+      "acc": 0.707,
+      "acc_sem_folds": 0.0158,
+      "auc": 0.8257
+    },
+    {
+      "rung": 4,
+      "label": "+ leaked RFE identities (= paper protocol)",
+      "acc": 0.7226,
+      "acc_sem_folds": 0.0158,
+      "auc": 0.8517
+    },
+    {
+      "rung": 5,
+      "label": "+ winner's curse (tuned == reported CV) = full paper",
+      "acc": 0.7353,
+      "acc_sem_folds": null,
+      "auc": null
+    }
+  ],
+  "runtime_s": 50.3
+}

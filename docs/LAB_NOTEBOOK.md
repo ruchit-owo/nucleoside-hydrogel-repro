@@ -236,3 +236,84 @@ and not to a broken reproduction.
 Added B-11 to `BUGS.md` for the DT-REF non-reproducibility (a defect in the
 paper's reported value, distinct from our environment), and noted the print-glyph
 issue as an internal note rather than a paper bug.
+
+---
+
+## 2026-08-27 · Phase 2 — Nested cross-validation
+
+### Design: the leak ladder as a pipeline prefix
+
+The paper's four leaks (rank-sum filter → scaler → Spearman de-correlation →
+RFE) are the first four steps of the pipeline, so leaking them is equivalent to
+fitting a *prefix* of length k on all 71 molecules and cross-validating the
+honest remainder. `leak_k = 0` is fully honest; `leak_k = 4` is the paper's
+protocol (minus the winner's curse, added as a separate rung). This makes each
+leak's contribution a clean cumulative increment. Implemented in `nhgpm.honest`
+with fit/transform steps in `nhgpm.transformers`.
+
+To make the permutation null tractable I vectorised the rank-sum filter
+(`ranksum_pvalues`) — it matches `scipy.stats.ranksums` to machine precision
+(max |Δp| = 0 over a 40-column sample) and still reproduces the 144 exactly, but
+~25× faster.
+
+RFE is fixed to select 24 features (via plain `RFE`, not `RFECV`) so the ladder
+isolates the *identity* leak without the extra noise of a per-fold count choice.
+Logged as A-10.
+
+### Result: the headline number is 0.645, and the leak is one step
+
+Full ladder (`experiments/02a_ladder_and_ci.py`, ≈1 min):
+
+| rung | acc | increment | leak added |
+|---|---|---|---|
+| 0 | 0.645 | — | honest, nested CV |
+| 1 | 0.714 | **+0.069** | univariate filter |
+| 2 | 0.720 | +0.005 | scaler |
+| 3 | 0.707 | −0.013 | de-correlation |
+| 4 | 0.723 | +0.016 | RFE identities (= paper) |
+| 5 | 0.735 | +0.013 | winner's curse (= full paper) |
+
+The paper's 0.71 is **0.645** under honest evaluation. The whole ~8-point gap is
+essentially the **univariate filter** (+0.069) — selecting which of 4175
+descriptors to keep using the test-fold labels. The scaler, de-correlation and
+RFE-identity leaks are individually negligible, and de-correlation is even
+slightly *anti*-leaky. This is a sharper result than "there is leakage": the
+leakage has a single named source, and it is the very first step.
+
+Why the filter dominates makes sense: with 4175 candidates and n = 71, the
+rank-sum test on the full labels can always find ~144 descriptors that separate
+*these* 71 molecules, and some of that separation is memorised noise that a
+test fold then benefits from. The later steps operate on already-good features,
+so they add little.
+
+AUC tells the encouraging half: honest AUC = 0.744, well above 0.5. The model
+has genuine ranking ability; what it does not have is the 0.71 *accuracy* or the
+tight CI the paper claims.
+
+### Honest confidence intervals
+
+Molecule-level (n = 71, majority vote across the 10 repeats, bootstrap over
+molecules rather than over the correlated fold pool):
+
+- Wilson 95% CI: **[0.518, 0.736]**
+- bootstrap 95% CI: **[0.521, 0.746]**
+- paper's reported CI: [0.69, 0.73]
+
+Ours is ~5× wider and its lower bound sits *below* the 0.535 baseline — so on
+accuracy alone we cannot reject "no better than always predicting gelator" at
+95%. The permutation null (next entry) gives the proper test, since AUC suggests
+there is in fact signal that a pure-accuracy CI misses.
+
+### Permutation null — first attempt crashed, informatively
+
+Under shuffled labels the honest rank-sum filter correctly finds almost nothing
+significant, so after de-correlation a fold can be left with a single feature and
+`RFE` (which needs ≥2) raised. That the honest pipeline *starves itself of
+features under the null* is exactly right behaviour — it is the mechanism by
+which an honest pipeline refuses to manufacture accuracy from noise. Guarded
+`_rfe_select` to keep whatever survives when there is nothing to rank, and
+relaunched 1000 permutations (~28 min).
+
+An 8-permutation smoke test already shows the point: a representative shuffle
+gives honest acc 0.563 (≈ baseline) but leaky acc 0.675 — the leak turning noise
+into 14 points of apparent accuracy. Full null result in the next entry.

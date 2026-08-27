@@ -117,3 +117,16 @@ They are excluded so that our screening set matches the paper's 7257 exactly.
 They are re-included in Phase 6's own screen, where we control the pipeline.
 
 **Risk:** negligible (0.04% of the set).
+
+## A-10 · RFE fixed to 24 features in the honest pipeline
+
+The honest/ablation pipeline (`nhgpm.honest`) selects a fixed 24 features by
+plain `RFE`, rather than re-running `RFECV` to choose the count per fold as the
+paper does. Rationale: the leak ladder is meant to isolate the effect of
+choosing feature *identities* on full vs fold data. Letting the count also vary
+per fold would add a second, noisier source of variation and blur the increment
+attributable to the identity leak. 24 is the paper's own optimal count.
+
+**Risk:** low. A sensitivity check varying the fixed count (16/24/30) belongs in
+Phase 3; the ladder increments are computed within one machinery so the count
+choice cancels in the rung-to-rung differences.

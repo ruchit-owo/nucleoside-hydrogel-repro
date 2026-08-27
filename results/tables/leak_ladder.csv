@@ -1,0 +1,7 @@
+rung,label,acc,acc_sem_folds,auc,increment
+0,"honest (nested CV, no leak)",0.645,0.013,0.7439,
+1,+ leaked univariate filter,0.7141,0.0148,0.829,0.0691
+2,+ leaked scaler,0.7196,0.0138,0.8282,0.0055
+3,+ leaked de-correlation,0.707,0.0158,0.8257,-0.0126
+4,+ leaked RFE identities (= paper protocol),0.7226,0.0158,0.8517,0.0156
+5,+ winner's curse (tuned == reported CV) = full paper,0.7353,,,0.0127
