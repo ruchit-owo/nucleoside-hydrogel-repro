@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Reproduction and leak-free re-evaluation of a machine-learning
+model for nucleoside hydrogel formation}\\[0.4em]
+% TODO: complete full name and affiliation before submission.
+Ruchit \quad\textbullet\quad Indian Institute of Science, Bangalore \quad\textbullet\quad
+\texttt{ruchitambilduke123@gmail.com}\\[0.2em]
+{\small Two-page research summary \textbullet\ August 2026}
+\end{center}
+
+\vspace{0.4em}
+\hrule
+\vspace{0.8em}
+
+\textbf{Background.}
+Nucleoside derivatives are a promising class of low-molecular-weight gelators,
+but whether a given derivative forms a hydrogel is difficult to predict from
+structure. A recent study (Li et al., \emph{Nature Communications} \textbf{15},
+2603, 2024) addressed this with supervised learning. From 71 literature
+molecules (38 gelators, 33 non-gelators), several thousand molecular descriptors
+were computed and reduced by a three-step selection to 24, and a logistic-regression
+model was reported with a cross-validated accuracy of 0.71 and an area under the
+ROC curve (AUC) of 0.84. Twenty-four ranked candidates from a PubChem screen were
+tested at the bench, of which 20 behaved as predicted. Data, descriptor matrices
+and code were released with the study, which makes a detailed re-examination
+possible without the commercial software used to compute the descriptors.
+
+\textbf{Aim.}
+The published pipeline performs its three-step feature selection once, on all 71
+labelled molecules, before the cross-validation that produces the reported
+accuracy. When feature selection uses the labels of samples that later serve as
+test folds, the resulting estimate is known to be optimistically biased. The size
+of that bias is data-dependent and was therefore measured directly, rather than
+assumed. The project had four aims: to reproduce the published numbers; to
+re-evaluate the model with feature selection moved inside the cross-validation;
+to test how far the result depends on choices the original study fixed; and to
+ask whether an uncertainty estimate would have identified the molecules on which
+the published model was later shown to be wrong.
+
+\textbf{What was done.}
+The full pipeline was re-implemented from the deposited data. The published
+results were reproduced under the original protocol, and then the model was
+re-evaluated with every data-dependent step fitted inside each training fold
+(nested cross-validation). Individual leaks were reintroduced one at a time to
+attribute the change, and a label-permutation test was used to distinguish a
+genuine effect from an artefact of the evaluation. Descriptor-selection stability
+was assessed by bootstrap resampling; open-source molecular representations were
+compared with the commercial descriptors under the same leak-free protocol;
+learning curves were computed as a function of dataset size; and three families
+of uncertainty signal were scored against the four molecules on which the
+published model disagreed with experiment.
+
+\textbf{Key findings.}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.25em,topsep=0.3em]
+\item \emph{The published results reproduce.} The descriptor cascade matches the
+deposited files exactly, and across the full grid of four algorithms and four
+feature sets the mean absolute difference from the published accuracies is 0.019.
+The optimal model reproduces to three decimal places (accuracy 0.710, AUC 0.840,
+24 descriptors).
+
+\item \emph{The accuracy does not survive leak-free evaluation.} With feature
+selection inside the cross-validation, the accuracy falls to 0.645 (95\%
+confidence interval 0.52--0.74, about five times wider than originally quoted).
+Almost the whole difference is attributable to one step---the univariate filter
+applied to all 71 labels, worth 0.069 in accuracy on its own.
+
+\item \emph{The effect is real but modest.} A permutation test shows that the
+leak-free model separates gelators from non-gelators above chance
+($p=0.014$ for accuracy; $p=0.002$ for AUC, whose null centres on 0.500). On
+shuffled labels the leaky pipeline still reaches an AUC of 0.69, so the reported
+0.84 should be read against that noise floor rather than against 0.5. The central
+claim of the original study stands; its stated accuracy and its confidence do
+not.
+
+\item \emph{The selected descriptors are weakly reproducible.} Across bootstrap
+resamples the mean pairwise Jaccard index between selected sets is 0.20, and only
+two of the 24 descriptors reappear in at least 80\% of resamples. A per-descriptor
+chemical interpretation is therefore not well supported, though the property-level
+account (hydrogen bonding, charge, lipophilicity) survives.
+
+\item \emph{The representation is not the bottleneck.} Open-source RDKit
+descriptors and fingerprints match or exceed the commercial alvaDesc set, but all
+representations cap out near an AUC of 0.77. The leak-free accuracy is still
+rising at $n=71$, so the limiting factor is the number of labelled molecules
+rather than the model or the descriptors; a leaky evaluation conceals this, since
+it returns a high score at every dataset size.
+
+\item \emph{Confidence does not flag the model's errors, but structural distance
+partially does.} For the four bench-verified errors, a confidence signal derived
+from the predicted probability scores an AUC of 0.47 as an error-detector, below
+chance. Structural distance from the training set (one minus the nearest-neighbour
+Tanimoto similarity) is the strongest signal (AUC 0.74), though imperfect: the two
+most novel molecules are correct predictions. By the leverage criterion, every
+molecule in the PubChem screen lies outside the applicability domain, so the model
+was extrapolating throughout.
+\end{itemize}
+
+\textbf{Significance.}
+The project is a reproduction that both confirms and corrects. The original
+pipeline is shown to be reproducible, its central claim is supported by an
+independent statistical test, and its most persuasive evidence---the prospective
+bench test---is untouched by any re-analysis of the cross-validation. What the
+re-evaluation supplies is a corrected estimate (accuracy close to 0.65 rather than
+0.71, with an honest interval), a precise account of where the optimism came from,
+and a practical conclusion for a laboratory: for molecules unlike the training
+set, which is what any database screen surfaces, a distance-based
+applicability-domain flag is a more reliable guide to trust than the predicted
+probability.
+
+\textbf{Next steps.}
+An open-source descriptor model, validated here, allows the screen to be extended
+to molecules outside the deposited set without a commercial licence. A modest
+bench test would sharpen the uncertainty result: candidates would be drawn from
+inside the applicability domain, from its edge, and from clearly outside it, with
+the predictions and domain assignments deposited in advance, so that the
+distance-based flag is tested prospectively rather than in hindsight. This design
+is well matched to a laboratory with standard rheology and microscopy.
+
+\textbf{Availability.}
+All analysis code, derived data and figure-generating scripts are provided;
+every reported number can be regenerated from the deposited descriptor matrices
+without the commercial software. The original data and code of Li et al.\ are at
+\url{https://github.com/leescu/NHGPM}.
+
+\end{document}
