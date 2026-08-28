@@ -7,7 +7,6 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{siunitx}
 \usepackage{caption}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
@@ -33,17 +32,17 @@ machine-learning model for nucleoside hydrogel formation}}
 \noindent
 Li et al.\ \cite{li2024} reported a logistic-regression model that predicts whether a
 nucleoside derivative forms a hydrogel, quoting a cross-validated accuracy of
-\num{0.71} on a set of 71 molecules. Because the authors released their data,
+0.71 on a set of 71 molecules. Because the authors released their data,
 descriptor matrices and code, the study can be examined in detail. I first
 reproduced the published results: the descriptor selection cascade, the full
 16-cell model grid, and the optimal model all reproduce, the last to three
 decimal places. I then re-evaluated the model with the feature selection moved
 inside the cross-validation loop. Under this protocol the accuracy falls to
-\num{0.645} (\SI{95}{\percent} confidence interval \numrange{0.52}{0.74}), and a
+0.645 (95\% confidence interval 0.52--0.74), and a
 cumulative ablation shows that almost the whole difference comes from a single
 step, the univariate filter applied to all 71 labels. A permutation test
 confirms that the leak-free model still performs above chance
-($p=\num{0.014}$ for accuracy, $p=\num{0.002}$ for the area under the ROC
+($p=0.014$ for accuracy, $p=0.002$ for the area under the ROC
 curve), so the reduced estimate reflects an optimistic evaluation rather than an
 absent effect. Three further analyses follow from the re-evaluation. The
 selected descriptors are only weakly reproducible across resampled datasets;
@@ -72,8 +71,8 @@ Li et al.\ \cite{li2024} approached this problem with supervised learning. They 
 non-gelator, computed several thousand molecular descriptors, and reduced these
 to a small set through a three-step selection procedure. Four algorithms were
 compared, and a logistic-regression model using 24 descriptors was chosen as the
-optimal model, with a reported test accuracy of \num{0.71} and an area under the
-ROC curve (AUC) of \num{0.84}. The model was then applied to 7257 candidate
+optimal model, with a reported test accuracy of 0.71 and an area under the
+ROC curve (AUC) of 0.84. The model was then applied to 7257 candidate
 structures from PubChem, and 24 of the ranked molecules were tested at the
 bench, of which 20 behaved as predicted.
 
@@ -113,8 +112,8 @@ criticism proportionate to a study that made its own scrutiny possible.
 All inputs were taken from the repository released with the original study. The
 dataset contains 71 nucleoside derivatives, 38 labelled as gelators and 33 as
 non-gelators, so a classifier that always predicts the majority class reaches an
-accuracy of \num{0.535}; this majority-class baseline is the reference against
-which the reported \num{0.71} should be read, and it is not stated in the
+accuracy of 0.535; this majority-class baseline is the reference against
+which the reported 0.71 should be read, and it is not stated in the
 original paper. The deposited descriptor matrix contains 5666 alvaDesc
 descriptors \cite{mauri2020}, of which 4175 remain after columns with missing
 values are removed.
@@ -136,7 +135,7 @@ rows.
 The three-step selection was re-implemented from the raw matrix: a two-sided
 Wilcoxon rank-sum test retaining descriptors with $p<0.05$ (4175 to 144),
 min--max scaling, and removal of one descriptor from each pair with Spearman
-correlation above \num{0.8} (144 to 40). Recursive feature elimination then
+correlation above 0.8 (144 to 40). Recursive feature elimination then
 produced the algorithm-specific final sets. Hyperparameters were optimised with
 Optuna \cite{akiba2019} and models were trained with scikit-learn
 \cite{pedregosa2011} and XGBoost \cite{chen2016}, following the original code.
@@ -208,7 +207,7 @@ indicate how the accuracy might scale with more data.
 \subsection{Uncertainty and applicability domain}
 
 Three kinds of signal were computed for each molecule. A confidence signal was
-taken as the distance of the predicted probability from \num{0.5}. Two
+taken as the distance of the predicted probability from 0.5. Two
 distance-to-training-set signals were used: the leverage (the diagonal of the
 hat matrix) in the space of the 24 descriptors, for which the Williams warning
 threshold is $h^\ast = 3p/n$ \cite{tropsha2010,gadaleta2016}, and the mean
@@ -237,18 +236,18 @@ Every count in the selection cascade matches the deposited files. The 144- and
 descriptor, to the deposited sets, and the 24 descriptors of the optimal model
 lie within the 40. Across the full grid of four algorithms and four feature
 sets, the mean absolute difference in accuracy from the published values is
-\num{0.019}, and 12 of the 16 cells agree to within \num{0.02}.
+0.019, and 12 of the 16 cells agree to within 0.02.
 
 The optimal logistic-regression model reproduces closely. Its accuracy is
-\num{0.710} against the published \num{0.71}, its AUC \num{0.840} against
-\num{0.84}, its $F_1$ score \num{0.780} against \num{0.78}, and its recall
-\num{0.953} against \num{0.95}; the recursive elimination independently selects
+0.710 against the published 0.71, its AUC 0.840 against
+0.84, its $F_1$ score 0.780 against 0.78, and its recall
+0.953 against 0.95; the recursive elimination independently selects
 24 descriptors. (The paper's Table~1 tabulates only accuracy and AUC; recall and
 $F_1$ are given in its Results text, and precision is not reported, so the value
-of \num{0.664} obtained here has no published counterpart.) Two of the sixteen
+of 0.664 obtained here has no published counterpart.) Two of the sixteen
 cells reproduce less well. The decision-tree model after feature elimination is
-reported at \num{0.59}, below its own 40-descriptor value, whereas I obtain
-\num{0.686}; the published number appears to reflect a particular elimination
+reported at 0.59, below its own 40-descriptor value, whereas I obtain
+0.686; the published number appears to reflect a particular elimination
 outcome and is not central to any conclusion. The random-forest cell on 144
 descriptors differs by a similar amount and uses default hyperparameters, so a
 change in library defaults is the likely cause. Neither cell lies on the path to
@@ -257,22 +256,22 @@ the optimal model.
 \subsection{The accuracy under leak-free evaluation}
 
 With feature selection moved inside the cross-validation, the accuracy of the
-logistic-regression model is \num{0.645} and its AUC is \num{0.744}. Estimated
+logistic-regression model is 0.645 and its AUC is 0.744. Estimated
 on 71 molecules by resampling the molecules rather than the correlated folds,
-the \SI{95}{\percent} confidence interval on the accuracy is
-\numrange{0.518}{0.736}, about five times wider than the interval of
-\numrange{0.69}{0.73} quoted in the original study, which was computed as a
+the 95\% confidence interval on the accuracy is
+0.518--0.736, about five times wider than the interval of
+0.69--0.73 quoted in the original study, which was computed as a
 standard error across the 50 repeated folds. The wider interval reaches below
 the majority-class baseline, so accuracy alone does not establish an effect.
 
 The ablation ladder (Table~\ref{tab:ladder}, Figure~\ref{fig:ladder}) locates
 the difference. Reintroducing the univariate filter---selecting which of the
 4175 descriptors to keep using all 71 labels---raises the accuracy by
-\num{0.069}, which is almost the entire gap. The scaler, the correlation filter
+0.069, which is almost the entire gap. The scaler, the correlation filter
 and the feature-elimination step each change the accuracy by at most
-\num{0.016}, and the correlation filter is slightly favourable when removed.
+0.016, and the correlation filter is slightly favourable when removed.
 Reporting the tuning score directly, as the original study does, adds a further
-\num{0.013}. That the filter dominates is unsurprising: with 4175 candidate
+0.013. That the filter dominates is unsurprising: with 4175 candidate
 descriptors and 71 molecules, a univariate test on the full labels can always
 find descriptors that separate these particular molecules, and some of that
 separation is memorised noise that a fold drawn from the same 71 then benefits
@@ -304,22 +303,22 @@ $+$ tuning score reported  & 0.735 & $+0.013$ & ---   \\
 \includegraphics[width=0.86\linewidth]{fig_leak_ladder.pdf}
 \caption{Cross-validated accuracy at each rung of the ablation ladder. The
 leak-free estimate (left) sits well above the majority-class baseline
-(\num{0.535}) but below the published \num{0.71}; the univariate filter accounts
+(0.535) but below the published 0.71; the univariate filter accounts
 for almost the entire increase.}
 \label{fig:ladder}
 \end{figure}
 
 The permutation test separates the two possibilities
 (Figure~\ref{fig:perm}). Under the leak-free pipeline the observed accuracy of
-\num{0.649} exceeds its shuffled-label null (mean \num{0.519}) with
-$p=\num{0.014}$, and the observed AUC of \num{0.750} exceeds a null that centres
-on \num{0.500}, as it must in the absence of a leak, with $p=\num{0.002}$. The
+0.649 exceeds its shuffled-label null (mean 0.519) with
+$p=0.014$, and the observed AUC of 0.750 exceeds a null that centres
+on 0.500, as it must in the absence of a leak, with $p=0.002$. The
 model therefore has a real, if modest, ability to separate gelators from
 non-gelators. The leaky pipeline behaves differently: on shuffled labels, where
-no signal exists, it still reaches a mean accuracy of \num{0.581} and a mean AUC
-of \num{0.693}. The AUC of \num{0.84} reported for the leaky protocol should be
-read against this noise floor of \num{0.69} rather than against \num{0.5}. The
-gap between the two nulls, \num{0.061} in accuracy, agrees with the \num{0.069}
+no signal exists, it still reaches a mean accuracy of 0.581 and a mean AUC
+of 0.693. The AUC of 0.84 reported for the leaky protocol should be
+read against this noise floor of 0.69 rather than against 0.5. The
+gap between the two nulls, 0.061 in accuracy, agrees with the 0.069
 attributed to the filter by the ablation ladder.
 
 \begin{figure}[t]
@@ -336,9 +335,9 @@ observed values.}
 
 Re-running the three-step selection on bootstrap resamples gives selected sets
 that overlap only weakly. The mean pairwise Jaccard index between selected sets
-is \num{0.197}, and the Kuncheva index is \num{0.318}. Of the 24 descriptors in
-the optimal model, only two reappear in at least \SI{80}{\percent} of resamples
-and nine in at least half; the median reselection frequency is \num{0.43}
+is 0.197, and the Kuncheva index is 0.318. Of the 24 descriptors in
+the optimal model, only two reappear in at least 80\% of resamples
+and nine in at least half; the median reselection frequency is 0.43
 (Figure~\ref{fig:stability}). A reselection on the full dataset recovers 23 of
 the 24, which confirms that the reimplementation matches the original procedure.
 
@@ -356,15 +355,15 @@ account survives even though the specific 24 descriptors do not.
 \includegraphics[width=0.66\linewidth]{fig_selection_stability.pdf}
 \caption{Reselection frequency of the 24 optimal-model descriptors across 200
 bootstrap resamples. Only two descriptors are recovered in at least
-\SI{80}{\percent} of resamples.}
+80\% of resamples.}
 \label{fig:stability}
 \end{figure}
 
 The choice of selection method also matters more than one might expect. Holding
 the representation and classifier fixed, the leak-free AUC ranges from
-\num{0.644} to \num{0.772} across six selectors, a spread as large as the leak
+0.644 to 0.772 across six selectors, a spread as large as the leak
 itself. The univariate rank-sum filter used in the original study is among the
-weakest (AUC \num{0.675}); $L_1$ selection, elastic-net selection, and using no
+weakest (AUC 0.675); $L_1$ selection, elastic-net selection, and using no
 selection at all (an $L_2$-regularised model on the full descriptor set) all do
 better. The three-step apparatus was therefore not only the source of the leak
 but also a comparatively poor selector, and a regularised model on the raw
@@ -375,9 +374,9 @@ features would have avoided both problems.
 Every representation caps out in a narrow band of AUC
 (Table~\ref{tab:repr}, Figure~\ref{fig:repr}). The RDKit topological fingerprint
 and the RDKit two-dimensional descriptors reach the highest values,
-\num{0.768} and \num{0.767}, and the alvaDesc set used in the original study
-sits sixth at \num{0.713}. Six open representations match or exceed it, but all
-lie between \num{0.673} and \num{0.768}, so no representation escapes the ceiling
+0.768 and 0.767, and the alvaDesc set used in the original study
+sits sixth at 0.713. Six open representations match or exceed it, but all
+lie between 0.673 and 0.768, so no representation escapes the ceiling
 set by the small dataset. The 150 RDKit two-dimensional descriptors are of
 particular practical interest: they are interpretable, require no commercial
 software, and perform at least as well as the alvaDesc set, which makes them a
@@ -419,18 +418,18 @@ representations are small relative to the gap from a useful classifier.}
 
 \subsection{Performance is limited by the dataset size}
 
-The leak-free accuracy rises from \num{0.564} at $n=20$ to \num{0.641} at $n=71$
+The leak-free accuracy rises from 0.564 at $n=20$ to 0.641 at $n=71$
 and shows no plateau (Figure~\ref{fig:lc}). The error bands also narrow as $n$
 grows, so estimates at small $n$ are both lower and noisier. The leaky pipeline
-behaves very differently: it reports about \num{0.72} accuracy and an AUC between
-\num{0.85} and \num{0.93} at every dataset size, and at $n=20$ it reaches an AUC
-of \num{0.927} while the leak-free AUC is \num{0.635}. An evaluation with the
+behaves very differently: it reports about 0.72 accuracy and an AUC between
+0.85 and 0.93 at every dataset size, and at $n=20$ it reaches an AUC
+of 0.927 while the leak-free AUC is 0.635. An evaluation with the
 leak in place therefore cannot reveal that the model is short of data, because
 its score is already high at every size. The two curves are furthest apart at
 the smallest $n$, which is the regime in which datasets of this kind usually sit.
 
 A power law fitted to the leak-free accuracy curve suggests that reaching an
-accuracy of \num{0.80} would require of order $10^3$ to $10^4$ molecules. That
+accuracy of 0.80 would require of order $10^3$ to $10^4$ molecules. That
 figure is an extrapolation of two orders of magnitude from six points and should
 be read only as an order of magnitude; its value is in the direction it
 indicates. The bottleneck is the number of labelled molecules, not the model or
@@ -449,33 +448,33 @@ leaky curve is flat and hides the dependence on dataset size.}
 \subsection{Which uncertainty signal identifies the model's errors}
 
 On the 71 molecules the model is reasonably calibrated. The Brier score is
-\num{0.221} and the expected calibration error is \num{0.078}; class-conditional
-conformal prediction reaches its target coverage (\num{0.91} and \num{0.92}
-against a target of \num{0.90}); and abstaining on the least-confident
-\SI{40}{\percent} of molecules raises the accuracy on the remainder from
-\num{0.620} to \num{0.744}. In this in-distribution setting the predicted
+0.221 and the expected calibration error is 0.078; class-conditional
+conformal prediction reaches its target coverage (0.91 and 0.92
+against a target of 0.90); and abstaining on the least-confident
+40\% of molecules raises the accuracy on the remainder from
+0.620 to 0.744. In this in-distribution setting the predicted
 probability is an informative guide to reliability.
 
 The external molecules behave differently. As error-detectors for the four
 molecules on which the published model disagreed with experiment, the four
 signals separate cleanly by family (Table~\ref{tab:signals},
-Figure~\ref{fig:unc}). The confidence signal scores an AUC of \num{0.47}, below
+Figure~\ref{fig:unc}). The confidence signal scores an AUC of 0.47, below
 chance: the model was, if anything, slightly more confident on its errors
-(mean $|p-0.5|=\num{0.258}$) than on its correct calls (\num{0.230}). Leverage
-and nearest-neighbour distance are weak separators (AUC \num{0.64}). The novelty
-signal is the strongest (AUC \num{0.74}, one-sided $p=\num{0.072}$): the errors
+(mean $|p-0.5|=0.258$) than on its correct calls (0.230). Leverage
+and nearest-neighbour distance are weak separators (AUC 0.64). The novelty
+signal is the strongest (AUC 0.74, one-sided $p=0.072$): the errors
 are more structurally novel than the correct predictions on average. The
 separation is imperfect. Two of the four errors, xanthosine and the
 dichlorobenzimidazole riboside, are among the more novel molecules, ranking third
 and fifth of the 23, but the two most novel molecules are correctly predicted,
 and the other two errors lie near the middle of the novelty range. With only four
-errors, and one-sided $p=\num{0.072}$, the result is suggestive rather than
+errors, and one-sided $p=0.072$, the result is suggestive rather than
 conclusive, and I treat it as a hypothesis with prospective support rather than a
 settled finding.
 
 One structural observation underlies these numbers. By the leverage criterion,
 every one of the 23 external molecules lies outside the applicability domain
-(leverage \numrange{75}{288}, against a threshold of \num{1.01}). The published
+(leverage 75--288, against a threshold of 1.01). The published
 model was extrapolating for the whole external screen, and its 20 correct calls
 out of 24 were obtained while doing so. The four misses were among its furthest
 extrapolations. The right reading of the external accuracy is therefore not that
@@ -516,7 +515,7 @@ probabilities.}
 Applying the leak-free, recalibrated model to the 7257 PubChem candidates and
 attaching an applicability-domain judgement to each changes the ranking. The
 top decile by recalibrated probability overlaps the top decile of the original
-ranking by \SI{35.6}{\percent}, and none of the candidates lies inside the
+ranking by 35.6\%, and none of the candidates lies inside the
 applicability domain by the leverage and novelty criteria, consistent with the
 finding that the whole screen is extrapolation. I therefore report two lists
 rather than one: a shortlist ranked by a combination of recalibrated probability
@@ -534,19 +533,19 @@ published pipeline does what the original study says it does---the numbers
 reproduce, in the case of the optimal model to three decimals---but the reported
 accuracy is an optimistic estimate of how the model would perform on unseen
 molecules. Moving feature selection inside the cross-validation lowers the
-accuracy from \num{0.71} to \num{0.645}, and almost all of that change comes from
+accuracy from 0.71 to 0.645, and almost all of that change comes from
 one step, the univariate filter applied to all the labels. Two independent
 measurements agree on the size of the effect: the ablation ladder and the
-displacement of the leaky permutation null both put it near \num{0.06} to
-\num{0.07} in accuracy.
+displacement of the leaky permutation null both put it near 0.06 to
+0.07 in accuracy.
 
 The correction does not overturn the central claim of the original study. A
 permutation test shows that the leak-free model separates gelators from
-non-gelators above chance, with an AUC of \num{0.75} against a null of exactly
-\num{0.5}. What changes is the size of the claim and the confidence attached to
-it. The honest accuracy is close to \num{0.65}, the confidence interval is wide,
-and the AUC of \num{0.84} quoted for the leaky protocol should be compared with
-the \num{0.69} that the same protocol reaches on pure noise.
+non-gelators above chance, with an AUC of 0.75 against a null of exactly
+0.5. What changes is the size of the claim and the confidence attached to
+it. The honest accuracy is close to 0.65, the confidence interval is wide,
+and the AUC of 0.84 quoted for the leaky protocol should be compared with
+the 0.69 that the same protocol reaches on pure noise.
 
 Three of the later results bear on how such a model should be built and used. The
 selected descriptors are weakly reproducible, so the specific 24 should not be
@@ -574,7 +573,7 @@ Several limitations should be stated plainly. The alvaDesc descriptors were used
 as deposited rather than recomputed, so an error in the deposited matrix could
 not be detected beyond the consistency checks reported above. The uncertainty
 result rests on only four errors, which limits its statistical power; the
-one-sided test for the novelty signal gives $p=\num{0.072}$, and the result is
+one-sided test for the novelty signal gives $p=0.072$, and the result is
 best regarded as a hypothesis supported by prospective data rather than a
 conclusion. The extrapolated dataset size needed for higher accuracy is drawn
 from a power-law fit to six points and is reliable only as an order of magnitude.
@@ -588,7 +587,7 @@ lists are predictions, and their value can only be established at the bench.
 The nucleoside hydrogel model of Li et al.\ \cite{li2024} reproduces from the deposited
 data, and its optimal model reproduces to three decimal places. When feature
 selection is moved inside the cross-validation, the accuracy falls from
-\num{0.71} to \num{0.645}, with a confidence interval about five times wider than
+0.71 to 0.645, with a confidence interval about five times wider than
 originally quoted, and a single step---the univariate filter applied to all
 labels---accounts for almost the whole difference. The model nonetheless
 separates gelators from non-gelators above chance, so the correction concerns the
@@ -609,7 +608,43 @@ figure-generating scripts for the present study are provided with this
 manuscript; every reported number can be regenerated from the deposited
 descriptor matrices without the commercial software used to compute them.
 
-\bibliographystyle{unsrt}
-\bibliography{refs}
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi:\,#1}
+\bibitem{li2024} Li, Weiqi and Wen, Yinghui and Wang, Kaichao and Ding, Zihan and Wang, Lingfeng and Chen, Qianming and Xie, Liang and Xu, Hao and Zhao, Hang. Developing a machine learning model for accurate nucleoside hydrogels prediction based on descriptors. \emph{Nature Communications} 15:2603, 2024. \doi{10.1038/s41467-024-46866-9}
+
+\bibitem{peters2016} Peters, Gemma M. and Davis, Jeffery T. Supramolecular gels: a versatile crystallization toolbox. \emph{Chemical Society Reviews} 45:3188--3206, 2016.
+
+\bibitem{brown2015} Draper, Emily R. and Adams, Dave J. Molecular gels: structure and dynamics. \emph{Chem} 3(3):390--410, 2017.
+
+\bibitem{ambroise2002} Ambroise, Christophe and McLachlan, Geoffrey J. Selection bias in gene extraction on the basis of microarray gene-expression data. \emph{Proceedings of the National Academy of Sciences} 99(10):6562--6566, 2002.
+
+\bibitem{varma2006} Varma, Sudhir and Simon, Richard. Bias in error estimation when using cross-validation for model selection. \emph{BMC Bioinformatics} 7:91, 2006.
+
+\bibitem{cawley2010} Cawley, Gavin C. and Talbot, Nicola L. C. On over-fitting in model selection and subsequent selection bias in performance evaluation. \emph{Journal of Machine Learning Research} 11:2079--2107, 2010.
+
+\bibitem{mauri2020} Mauri, Andrea. alvaDesc: A tool to calculate and analyze molecular descriptors and fingerprints. \emph{Ecotoxicological QSARs} pp.~801--820, 2020.
+
+\bibitem{rdkit} Landrum, Greg and others. {RDKit}: Open-source cheminformatics. 2024. \url{https://www.rdkit.org}
+
+\bibitem{akiba2019} Akiba, Takuya and Sano, Shotaro and Yanase, Toshihiko and Ohta, Takeru and Koyama, Masanori. Optuna: A next-generation hyperparameter optimization framework. \emph{Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} pp.~2623--2631, 2019.
+
+\bibitem{pedregosa2011} Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and others. Scikit-learn: Machine learning in {P}ython. \emph{Journal of Machine Learning Research} 12:2825--2830, 2011.
+
+\bibitem{chen2016} Chen, Tianqi and Guestrin, Carlos. {XGBoost}: A scalable tree boosting system. \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining} pp.~785--794, 2016.
+
+\bibitem{kuncheva2007} Kuncheva, Ludmila I. A stability index for feature selection. \emph{Proceedings of the 25th IASTED International Multi-Conference: Artificial Intelligence and Applications} pp.~390--395, 2007.
+
+\bibitem{moriwaki2018} Moriwaki, Hirotomo and Tian, Yu-Shi and Kawashita, Norihito and Takagi, Tatsuya. Mordred: a molecular descriptor calculator. \emph{Journal of Cheminformatics} 10:4, 2018.
+
+\bibitem{rogers2010} Rogers, David and Hahn, Mathew. Extended-connectivity fingerprints. \emph{Journal of Chemical Information and Modeling} 50(5):742--754, 2010.
+
+\bibitem{tropsha2010} Tropsha, Alexander. Best practices for QSAR model development, validation, and exploitation. \emph{Molecular Informatics} 29(6-7):476--488, 2010.
+
+\bibitem{gadaleta2016} Gadaleta, Domenico and Mangiatordi, Giuseppe Felice and Catto, Marco and Carotti, Angelo and Nicolotti, Orazio. Applicability domain for QSAR models: where theory meets reality. \emph{International Journal of Quantitative Structure-Property Relationships} 1(1):45--63, 2016.
+
+\bibitem{vovk2005} Vovk, Vladimir and Gammerman, Alexander and Shafer, Glenn. Algorithmic Learning in a Random World. \emph{Springer}, 2005.
+
+\bibitem{barber2021} Barber, Rina Foygel and Cand{\`e}s, Emmanuel J. and Ramdas, Aaditya and Tibshirani, Ryan J. Predictive inference with the jackknife+. \emph{The Annals of Statistics} 49(1):486--507, 2021.
+\end{thebibliography}
 
 \end{document}
