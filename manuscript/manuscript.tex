@@ -33,10 +33,10 @@ machine-learning model for nucleoside hydrogel formation}}
 Li et al.\ \cite{li2024} reported a logistic-regression model that predicts whether a
 nucleoside derivative forms a hydrogel, quoting a cross-validated accuracy of
 0.71 on a set of 71 molecules. Because the authors released their data,
-descriptor matrices and code, the study can be examined in detail. I first
-reproduced the published results: the descriptor selection cascade, the full
+descriptor matrices and code, the study can be examined in detail. The published
+results were first reproduced: the descriptor selection cascade, the full
 16-cell model grid, and the optimal model all reproduce, the last to three
-decimal places. I then re-evaluated the model with the feature selection moved
+decimal places. The model was then re-evaluated with the feature selection moved
 inside the cross-validation loop. Under this protocol the accuracy falls to
 0.645 (95\% confidence interval 0.52--0.74), and a
 cumulative ablation shows that almost the whole difference comes from a single
@@ -49,8 +49,8 @@ selected descriptors are only weakly reproducible across resampled datasets;
 open-source representations perform as well as the commercial descriptors used
 in the original study; and the accuracy is still rising at $n=71$, so the dataset
 size, rather than the choice of model or representation, is the limiting factor.
-Finally, using the four molecules on which the published model disagreed with
-experiment, I find that a confidence signal derived from the predicted
+Finally, for the four molecules on which the published model disagreed with
+experiment, it is found that a confidence signal derived from the predicted
 probability does not identify those errors, whereas a measure of structural
 distance from the training set partially does. All descriptors, code and figures
 are provided so that each number can be regenerated from the deposited data.
@@ -101,8 +101,8 @@ result depends on choices the original study fixed---the identity of the selecte
 descriptors, the selection method, and the molecular representation---and how
 performance scales with the number of training molecules. The fourth is to ask
 whether an uncertainty estimate would have flagged the molecules on which the
-published model was later shown to be wrong. Throughout, I have tried to separate
-what the reproduction shows from what my own re-analysis adds, and to keep the
+published model was later shown to be wrong. Throughout, an effort has been made to separate
+what the reproduction shows from what the re-analysis adds, and to keep the
 criticism proportionate to a study that made its own scrutiny possible.
 
 \section{Data and methods}
@@ -118,8 +118,8 @@ original paper. The deposited descriptor matrix contains 5666 alvaDesc
 descriptors \cite{mauri2020}, of which 4175 remain after columns with missing
 values are removed.
 
-Because the alvaDesc descriptors were not recomputed here, I checked that the
-deposited matrix corresponds to the deposited structures. Ten descriptors that
+Because the alvaDesc descriptors were not recomputed here, the deposited
+matrix was checked for correspondence with the deposited structures. Ten descriptors that
 RDKit \cite{rdkit} computes under the same definitions---molecular weight,
 average atomic mass, and counts of atoms, bonds and individual elements---agree
 with the deposited values to the last digit for all 71 molecules. Exact
@@ -140,7 +140,7 @@ produced the algorithm-specific final sets. Hyperparameters were optimised with
 Optuna \cite{akiba2019} and models were trained with scikit-learn
 \cite{pedregosa2011} and XGBoost \cite{chen2016}, following the original code.
 The published evaluation averages five metrics over a $5\times10$ repeated
-stratified cross-validation, and I reproduced that procedure exactly for the
+stratified cross-validation, and that procedure was reproduced exactly for the
 reproduction stage.
 
 The one forced change was the software version: the original stack
@@ -155,8 +155,8 @@ to the estimator, which reproduces the original behaviour.
 
 \subsection{Leak-free evaluation}
 
-For the re-evaluation I built the whole pipeline---rank-sum filter, scaler,
-correlation filter, recursive feature elimination, and the classifier---so that
+For the re-evaluation the whole pipeline---rank-sum filter, scaler, correlation
+filter, recursive feature elimination, and the classifier---was built so that
 every data-dependent step is fitted inside each training fold and no test fold
 influences the features or the model. Performance was measured by nested
 cross-validation, with an outer $5\times10$ repeated stratified loop for
@@ -173,8 +173,8 @@ the one leak added at that rung. A final rung reproduces the original practice o
 reporting the same cross-validation score that the hyperparameter search
 maximised.
 
-To separate a genuine effect from an artefact of the evaluation, I also ran a
-permutation test. The labels were shuffled 1000 times and both the leak-free and
+To separate a genuine effect from an artefact of the evaluation, a permutation
+test was also run. The labels were shuffled 1000 times and both the leak-free and
 the leaky pipeline were re-run end to end on each shuffle. With shuffled labels
 there is no real structure, so the leak-free null distribution should centre on
 the majority-class baseline, and any displacement of the leaky null above it is
@@ -192,8 +192,8 @@ classifier fixed and swapping the univariate filter for mutual information,
 $L_1$ (LASSO) selection, elastic-net selection, a variance filter, and no
 selection at all, each fitted inside the cross-validation fold.
 
-To ask whether the commercial descriptors were essential, I computed several
-open-source representations from the deposited SMILES: RDKit two-dimensional
+To ask whether the commercial descriptors were essential, several open-source
+representations were computed from the deposited SMILES: RDKit two-dimensional
 descriptors, Mordred descriptors \cite{moriwaki2018}, the ECFP4 and ECFP6
 circular fingerprints \cite{rogers2010}, MACCS keys, a hashed atom-pair
 fingerprint, and the RDKit topological fingerprint. Each
@@ -214,7 +214,7 @@ threshold is $h^\ast = 3p/n$ \cite{tropsha2010,gadaleta2016}, and the mean
 Euclidean distance to the five nearest training molecules in standardised
 descriptor space. A structural signal
 was defined as one minus the largest ECFP4 Tanimoto similarity to any training
-molecule, which I refer to as novelty. Calibration was assessed on the 71
+molecule, referred to here as novelty. Calibration was assessed on the 71
 molecules through the Brier score and the expected calibration error, and
 class-conditional (Mondrian) conformal prediction \cite{vovk2005,barber2021}
 was used to check coverage. None of these measures was tuned on any outcome.
@@ -246,8 +246,8 @@ The optimal logistic-regression model reproduces closely. Its accuracy is
 $F_1$ are given in its Results text, and precision is not reported, so the value
 of 0.664 obtained here has no published counterpart.) Two of the sixteen
 cells reproduce less well. The decision-tree model after feature elimination is
-reported at 0.59, below its own 40-descriptor value, whereas I obtain
-0.686; the published number appears to reflect a particular elimination
+reported at 0.59, below its own 40-descriptor value, whereas a value of
+0.686 is obtained here; the published number appears to reflect a particular elimination
 outcome and is not central to any conclusion. The random-forest cell on 144
 descriptors differs by a similar amount and uses default hyperparameters, so a
 change in library defaults is the likely cause. Neither cell lies on the path to
@@ -469,8 +469,8 @@ dichlorobenzimidazole riboside, are among the more novel molecules, ranking thir
 and fifth of the 23, but the two most novel molecules are correctly predicted,
 and the other two errors lie near the middle of the novelty range. With only four
 errors, and one-sided $p=0.072$, the result is suggestive rather than
-conclusive, and I treat it as a hypothesis with prospective support rather than a
-settled finding.
+conclusive, and it is treated as a hypothesis with prospective support rather
+than a settled finding.
 
 One structural observation underlies these numbers. By the leverage criterion,
 every one of the 23 external molecules lies outside the applicability domain
@@ -517,7 +517,7 @@ attaching an applicability-domain judgement to each changes the ranking. The
 top decile by recalibrated probability overlaps the top decile of the original
 ranking by 35.6\%, and none of the candidates lies inside the
 applicability domain by the leverage and novelty criteria, consistent with the
-finding that the whole screen is extrapolation. I therefore report two lists
+finding that the whole screen is extrapolation. Two lists are therefore reported
 rather than one: a shortlist ranked by a combination of recalibrated probability
 and relative closeness to the training set, and a companion list of high-scoring
 but structurally distant molecules on which the model is confident but, by the
