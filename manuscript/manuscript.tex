@@ -10,7 +10,6 @@
 \usepackage{siunitx}
 \usepackage{caption}
 \usepackage{microtype}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}}
@@ -32,7 +31,7 @@ machine-learning model for nucleoside hydrogel formation}}
 
 \begin{abstract}
 \noindent
-\citet{li2024} reported a logistic-regression model that predicts whether a
+Li et al.\ \cite{li2024} reported a logistic-regression model that predicts whether a
 nucleoside derivative forms a hydrogel, quoting a cross-validated accuracy of
 \num{0.71} on a set of 71 molecules. Because the authors released their data,
 descriptor matrices and code, the study can be examined in detail. I first
@@ -63,12 +62,12 @@ are provided so that each number can be regenerated from the deposited data.
 Low-molecular-weight gelators assemble into three-dimensional networks that trap
 water, and nucleoside derivatives are an attractive class of such gelators
 because of their biocompatibility and their capacity for directional hydrogen
-bonding \citep{peters2016,brown2015}. Whether a given derivative gels is hard to
+bonding \cite{peters2016,brown2015}. Whether a given derivative gels is hard to
 predict from structure alone, and most gelators have been found by trial and
 error. A model that could rank candidates before synthesis would therefore be
 useful, even a modest one.
 
-\citet{li2024} approached this problem with supervised learning. They assembled
+Li et al.\ \cite{li2024} approached this problem with supervised learning. They assembled
 71 nucleoside derivatives from the literature, labelled each as a gelator or a
 non-gelator, computed several thousand molecular descriptors, and reduced these
 to a small set through a three-step selection procedure. Four algorithms were
@@ -90,7 +89,7 @@ The reported cross-validation is nonetheless worth examining. The three-step
 feature selection is carried out once, on all 71 labelled molecules, before the
 cross-validation that produces the reported accuracy. When feature selection
 uses the labels of samples that later serve as test folds, the resulting
-estimate is known to be optimistically biased \citep{ambroise2002,varma2006,
+estimate is known to be optimistically biased \cite{ambroise2002,varma2006,
 cawley2010}. The size of that bias depends on the data and cannot be assumed
 small, so it is best measured directly rather than argued about.
 
@@ -117,12 +116,12 @@ non-gelators, so a classifier that always predicts the majority class reaches an
 accuracy of \num{0.535}; this majority-class baseline is the reference against
 which the reported \num{0.71} should be read, and it is not stated in the
 original paper. The deposited descriptor matrix contains 5666 alvaDesc
-descriptors \citep{mauri2020}, of which 4175 remain after columns with missing
+descriptors \cite{mauri2020}, of which 4175 remain after columns with missing
 values are removed.
 
 Because the alvaDesc descriptors were not recomputed here, I checked that the
 deposited matrix corresponds to the deposited structures. Ten descriptors that
-RDKit \citep{rdkit} computes under the same definitions---molecular weight,
+RDKit \cite{rdkit} computes under the same definitions---molecular weight,
 average atomic mass, and counts of atoms, bonds and individual elements---agree
 with the deposited values to the last digit for all 71 molecules. Exact
 agreement of molecular weight across every molecule rules out any misalignment
@@ -139,8 +138,8 @@ Wilcoxon rank-sum test retaining descriptors with $p<0.05$ (4175 to 144),
 min--max scaling, and removal of one descriptor from each pair with Spearman
 correlation above \num{0.8} (144 to 40). Recursive feature elimination then
 produced the algorithm-specific final sets. Hyperparameters were optimised with
-Optuna \citep{akiba2019} and models were trained with scikit-learn
-\citep{pedregosa2011} and XGBoost \citep{chen2016}, following the original code.
+Optuna \cite{akiba2019} and models were trained with scikit-learn
+\cite{pedregosa2011} and XGBoost \cite{chen2016}, following the original code.
 The published evaluation averages five metrics over a $5\times10$ repeated
 stratified cross-validation, and I reproduced that procedure exactly for the
 reproduction stage.
@@ -188,7 +187,7 @@ The stability of the selected descriptors was assessed by re-running the
 three-step selection on 200 bootstrap resamples of the 71 molecules and
 recording how often each descriptor reappeared. Agreement between selected sets
 was summarised by the mean pairwise Jaccard index and by the Kuncheva
-consistency index \citep{kuncheva2007}, which corrects for chance overlap. The
+consistency index \cite{kuncheva2007}, which corrects for chance overlap. The
 effect of the selection method was examined by holding the representation and
 classifier fixed and swapping the univariate filter for mutual information,
 $L_1$ (LASSO) selection, elastic-net selection, a variance filter, and no
@@ -196,8 +195,8 @@ selection at all, each fitted inside the cross-validation fold.
 
 To ask whether the commercial descriptors were essential, I computed several
 open-source representations from the deposited SMILES: RDKit two-dimensional
-descriptors, Mordred descriptors \citep{moriwaki2018}, the ECFP4 and ECFP6
-circular fingerprints \citep{rogers2010}, MACCS keys, a hashed atom-pair
+descriptors, Mordred descriptors \cite{moriwaki2018}, the ECFP4 and ECFP6
+circular fingerprints \cite{rogers2010}, MACCS keys, a hashed atom-pair
 fingerprint, and the RDKit topological fingerprint. Each
 representation was evaluated from its full feature set under the same leak-free
 nested cross-validation, so that the original descriptors received no advantage
@@ -212,13 +211,13 @@ Three kinds of signal were computed for each molecule. A confidence signal was
 taken as the distance of the predicted probability from \num{0.5}. Two
 distance-to-training-set signals were used: the leverage (the diagonal of the
 hat matrix) in the space of the 24 descriptors, for which the Williams warning
-threshold is $h^\ast = 3p/n$ \citep{tropsha2010,gadaleta2016}, and the mean
+threshold is $h^\ast = 3p/n$ \cite{tropsha2010,gadaleta2016}, and the mean
 Euclidean distance to the five nearest training molecules in standardised
 descriptor space. A structural signal
 was defined as one minus the largest ECFP4 Tanimoto similarity to any training
 molecule, which I refer to as novelty. Calibration was assessed on the 71
 molecules through the Brier score and the expected calibration error, and
-class-conditional (Mondrian) conformal prediction \citep{vovk2005,barber2021}
+class-conditional (Mondrian) conformal prediction \cite{vovk2005,barber2021}
 was used to check coverage. None of these measures was tuned on any outcome.
 
 The published model was then applied to the 24 externally tested molecules. The
@@ -586,7 +585,7 @@ lists are predictions, and their value can only be established at the bench.
 
 \section{Conclusion}
 
-The nucleoside hydrogel model of \citet{li2024} reproduces from the deposited
+The nucleoside hydrogel model of Li et al.\ \cite{li2024} reproduces from the deposited
 data, and its optimal model reproduces to three decimal places. When feature
 selection is moved inside the cross-validation, the accuracy falls from
 \num{0.71} to \num{0.645}, with a confidence interval about five times wider than
@@ -604,13 +603,13 @@ can be regenerated from the deposited data.
 
 \section*{Data and code availability}
 
-The original data and code of \citet{li2024} are available at
+The original data and code of Li et al.\ \cite{li2024} are available at
 \url{https://github.com/leescu/NHGPM}. The analysis code, derived data and
 figure-generating scripts for the present study are provided with this
 manuscript; every reported number can be regenerated from the deposited
 descriptor matrices without the commercial software used to compute them.
 
-\bibliographystyle{unsrtnat}
+\bibliographystyle{unsrt}
 \bibliography{refs}
 
 \end{document}
