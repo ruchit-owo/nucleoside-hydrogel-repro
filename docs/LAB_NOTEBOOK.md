@@ -426,8 +426,12 @@ error-detectors against the 4 known bench errors (XTS, 5-FUR, DRB, 2'-MeC):
   no information about correctness here. Direct prospective confirmation of M-06.
 - leverage / kNN distance: AUROC 0.64 (p=0.21) — weak.
 - **novelty (1 - max ECFP4 Tanimoto to train): AUROC 0.74, p=0.072** — the best
-  flag. The two worst errors, DRB (NN-Tanimoto 0.49) and XTS (0.41), are the two
-  most novel molecules in the whole external set.
+  flag; errors are more novel than correct calls on average. Imperfect, though:
+  by novelty rank the four errors are at positions 3, 5, 10, 11 of 23, and the
+  two most novel molecules (2-ClA, 2-Cl-9-THPA) are correct predictions. XTS
+  (Tanimoto 0.41) and DRB (0.49) are among the more novel; 2'-MeC and 5-FUR are
+  middling. (Earlier draft wrongly called the errors the two most novel — caught
+  and corrected while re-deriving for the manuscript.)
 
 Systemic finding: by the Williams leverage threshold (3p/n = 1.01) ALL 23
 external molecules have leverage 75-288 — the entire external screen is

@@ -41,7 +41,7 @@ uncertainty measure can be scored against a genuine prospective outcome.
 | 04 | Learning curves | **complete** — honest curve still rising at n=71; leakage hides data-hunger; see `docs/PHASE4_LEARNING_CURVES.md` |
 | 05 | Uncertainty quantification | **complete** — confidence fails on errors (AUROC 0.47), novelty works (0.74); see `docs/PHASE5_UNCERTAINTY.md` |
 | 06 | New predictions | **complete** — entire screen is extrapolation; ranked shortlist + do-not-trust list; see `docs/PHASE6_SCREEN.md` |
-| 07 | Manuscript and release | not started |
+| 07 | Manuscript and release | **draft complete** — `manuscript/manuscript.tex` (reproduction → re-analysis → comparison → predictions) |
 
 ## Layout
 

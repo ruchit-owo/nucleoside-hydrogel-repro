@@ -41,19 +41,23 @@ molecules the model's probability carries no information about whether it is
 right, and following it would actively mislead. It is a direct, prospective
 demonstration of the compressed-probability problem flagged in `BUGS.md` M-06.
 
-**Structural novelty is the signal that works.** The ECFP4 Tanimoto to the
-nearest training molecule flags the errors with AUROC 0.74 (p = 0.072). The two
-most egregious errors are the two most novel molecules in the entire external
-set: DRB (nearest-neighbour Tanimoto 0.49, the single most novel) and XTS
-(0.41, second most novel). Both are structurally unlike anything the model was
-trained on, and the model was confidently wrong about both.
+**Structural novelty is the signal that works — imperfectly.** The ECFP4
+Tanimoto to the nearest training molecule flags the errors with AUROC 0.74
+(p = 0.072): the errors are more novel than the correct calls *on average*. It is
+not a clean separator, though. Ranked by novelty (1 − nearest-neighbour
+Tanimoto), the four errors sit at positions 3, 5, 10 and 11 of 23 — XTS
+(Tanimoto 0.41) and DRB (0.49) are among the more novel molecules, but the two
+*most* novel molecules (2-ClA at 0.38, 2-Cl-9-THPA at 0.40) are both correctly
+predicted, and the remaining two errors (2'-MeC, 5-FUR) lie near the middle. So
+novelty carries real information about where the model fails, but it would not,
+on its own, have picked out exactly these four.
 
 The honest caveat, stated plainly: there are only **4 errors**, so power is
 limited and p = 0.072 is suggestive, not conclusive. Two of the four (DRB, XTS)
-are cleanly flagged; the other two (5-FUR, 2'-MeC) sit at middling novelty. The
-result is a well-motivated hypothesis with prospective support, not a settled
-fact — which is exactly what the Phase 6 wet-lab design (the "out-of-domain"
-arm) is built to test.
+sit in the upper third of the novelty range; the other two (5-FUR, 2'-MeC) sit
+near the middle. The result is a well-motivated hypothesis with prospective
+support, not a settled fact — which is exactly what the Phase 6 wet-lab design
+(the "out-of-domain" arm) is built to test.
 
 **A systemic finding underneath it.** By the formal leverage criterion
 (Williams threshold h\* = 3p/n = 1.01), *all 23* external molecules have leverage
