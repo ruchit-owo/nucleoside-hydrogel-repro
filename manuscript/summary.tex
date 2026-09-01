@@ -103,12 +103,12 @@ it returns a high score at every dataset size.
 
 \item \emph{Confidence does not flag the model's errors, but structural distance
 partially does.} For the four bench-verified errors, a confidence signal derived
-from the predicted probability scores an AUC of 0.47 as an error-detector, below
+from the predicted probability scores an AUC of 0.29 as an error-detector, below
 chance. Structural distance from the training set (one minus the nearest-neighbour
 Tanimoto similarity) is the strongest signal (AUC 0.74), though imperfect: the two
-most novel molecules are correct predictions. By the leverage criterion, every
-molecule in the PubChem screen lies outside the applicability domain, so the model
-was extrapolating throughout.
+most novel molecules are correct predictions. By the leverage criterion, most
+molecules in the PubChem screen lie outside the applicability domain (about 9\%
+are in-domain), so the model is extrapolating on the large majority of candidates.
 \end{itemize}
 
 \textbf{Significance.}

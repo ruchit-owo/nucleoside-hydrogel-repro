@@ -57,8 +57,13 @@ def main() -> int:
         Xtr_full = Xtr_full.drop(columns=["Hydrogel-forming ability"])
     Xtr = Xtr_full.loc[y.index, desc24]
 
-    # candidate pool
-    Xpc = pd.read_csv(UP / "X_test_data.csv").set_index("cid")[desc24]
+    # candidate pool.
+    # NB: X_test_ORIGINAL_data.csv holds the RAW descriptors; X_test_data.csv is
+    # a pre-scaled matrix. Since `scaler` below is fit on raw training data, the
+    # candidates must also be raw, otherwise they are double-scaled (which
+    # inflates leverage to ~178 and drops paper-probability agreement to r=0.62;
+    # the raw file restores r=0.91). See BUGS.md C-01.
+    Xpc = pd.read_csv(UP / "X_test_original_data.csv").set_index("cid")[desc24]
     pc = pd.read_csv(UP / "Pubchem_data_clearn.csv").drop_duplicates("cid").set_index("cid")
     Xpc = Xpc.loc[Xpc.index.isin(pc.index)]
     print(f"candidate molecules: {len(Xpc)}")
@@ -100,13 +105,14 @@ def main() -> int:
         tr_loo.append(1 - max(DataStructs.BulkTanimotoSimilarity(f, others)))
     novelty_cut = float(np.quantile(tr_loo, 0.90))
 
-    # Formal (strict) applicability domain: essentially nothing over PubChem
-    # passes both criteria, which is itself the AD finding for this model.
+    # Formal (strict) applicability domain: only a minority of the pool (~9%)
+    # passes both criteria; most of PubChem is extrapolation for this model,
+    # which is itself the AD finding.
     in_domain_strict = (lev <= lev_star) & (novelty <= novelty_cut)
 
     # Relative domain proximity: rank each molecule by how close it is to the
     # training set compared with the rest of the pool. This gives a usable,
-    # graded notion ("least-extrapolated") even though all are formally OOD.
+    # graded notion ("least-extrapolated") that ranks the mostly-OOD pool.
     nov_pct = pd.Series(novelty, index=Xpc.index).rank(pct=True)      # 0 = closest
     lev_pct = pd.Series(lev, index=Xpc.index).rank(pct=True)
     domain_proximity = 1 - 0.5 * (nov_pct.values + lev_pct.values)     # 1 = closest
@@ -153,7 +159,10 @@ def main() -> int:
     print(f"  formally in-domain: {in_domain_strict.mean():.1%}   "
           f"(leverage<= {lev_star:.2f} AND novelty<= {novelty_cut:.2f})")
     print(f"  median novelty {np.nanmedian(novelty):.2f}   median leverage {np.median(lev):.0f}")
-    print(f"  -> essentially the entire PubChem screen is extrapolation.")
+    print(f"  within leverage domain (h<= h*): {(lev <= lev_star).mean():.1%}   "
+          f"below novelty cut: {(novelty <= novelty_cut).mean():.1%}")
+    print(f"  -> most of the screen is extrapolation, but a minority "
+          f"({in_domain_strict.mean():.0%}) sits inside the training domain.")
     print(f"\nranked shortlist (best p_gel x domain-proximity trade-off): {len(shortlist)}")
     print(shortlist[["cid", "nucleoside_type", "p_gel_cal", "novelty", "leverage", "screen_score"]].head(12).to_string(index=False))
     print(f"\ndo-not-trust (high p, most-extrapolated): {len(dnt)}; top novelty {dnt['novelty'].max():.2f}")

@@ -26,17 +26,24 @@ errors are exactly the 4 most-flagged molecules):
 
 | signal | family | errors vs correct | AUROC | p (MWU) |
 |---|---|---|---|---|
-| confidence, \|p−0.5\| | boundary distance | 0.258 vs 0.230 | **0.47** | 0.58 |
-| leverage | training-set distance | 178 vs 155 | 0.64 | 0.21 |
-| kNN distance (k=5) | training-set distance | 35.1 vs 32.9 | 0.64 | 0.21 |
+| confidence, \|p−0.5\| | boundary distance | 0.293 vs 0.253 | **0.29** | 0.91 |
+| leverage | training-set distance | 2.56 vs 2.46 | 0.67 | 0.16 |
+| kNN distance (k=5) | training-set distance | 5.06 vs 5.11 | 0.46 | 0.61 |
 | **novelty (1 − max Tanimoto)** | **structural distance** | **0.48 vs 0.38** | **0.74** | **0.072** |
+
+> **Correction (2026-09-01, BUGS.md C-01).** The confidence, leverage and kNN
+> rows above are the corrected values, computed after fixing a scaling bug that
+> had read the external descriptors from a pre-scaled file. Novelty is
+> SMILES-based and was unaffected. The qualitative story is unchanged and the
+> leverage signal is slightly stronger; only the "entirely out-of-domain" framing
+> below was an artefact and has been rewritten.
 
 Two things stand out.
 
-**Confidence does not work — it slightly anti-works.** The model was, if
-anything, *more* confident on its errors (mean \|p−0.5\| 0.258) than on its
-correct calls (0.230). An error-detector keyed to predicted probability scores
-AUROC 0.47, below chance. This is the central cautionary result: on these
+**Confidence does not work — it anti-works.** The model was *more* confident on
+its errors (mean \|p−0.5\| 0.293) than on its correct calls (0.253). An
+error-detector keyed to predicted probability scores AUROC 0.29, well below
+chance. This is the central cautionary result: on these
 molecules the model's probability carries no information about whether it is
 right, and following it would actively mislead. It is a direct, prospective
 demonstration of the compressed-probability problem flagged in `BUGS.md` M-06.
@@ -60,12 +67,15 @@ support, not a settled fact — which is exactly what the Phase 6 wet-lab design
 (the "out-of-domain" arm) is built to test.
 
 **A systemic finding underneath it.** By the formal leverage criterion
-(Williams threshold h\* = 3p/n = 1.01), *all 23* external molecules have leverage
-75–288 — the entire external screen is extrapolation. The model achieved 20/24
-while formally outside its applicability domain on every single molecule. So the
-right reading of the paper's 83% is not "the model is reliable" but "the model
-extrapolated 24 times and was right 20 times, and the 4 misses were among its
-furthest extrapolations."
+(Williams threshold h\* = 3p/n = 1.01), the external molecules have a median
+leverage of ~2.2, and only about **22%** fall within the leverage domain — so
+most of the external set is still extrapolation, though not all of it. The four
+errors carry higher leverage than the correct calls (mean 2.56 vs 2.46, AUROC
+0.67), consistent with the reading that **the misses were among the model's
+furthest extrapolations**. So the right reading of the paper's 83% is not "the
+model is reliable" but "the model extrapolated on most of these molecules and was
+right 20 times, with the 4 misses concentrated among the furthest extrapolations
+— where novelty and leverage would have raised a flag."
 
 ## 2. Why confidence still matters — in the other regime
 
@@ -87,7 +97,7 @@ So the two regimes tell a single coherent story:
 | regime | queries | confidence | novelty / AD |
 |---|---|---|---|
 | in-distribution (the 71, CV) | similar to training | **works** (0.62→0.74) | unnecessary |
-| out-of-distribution (the screen) | unlike training | **fails** (AUROC 0.47) | **the signal that works** (0.74) |
+| out-of-distribution (the screen) | unlike training | **fails** (AUROC 0.29) | **the signals that work** (novelty 0.74, leverage 0.67) |
 
 The paper's actual use of the model — screening 7,257 PubChem molecules — is the
 second regime. The uncertainty measure it would need is the one it does not have.

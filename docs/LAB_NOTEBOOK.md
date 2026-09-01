@@ -465,3 +465,36 @@ Grid resume at 30/32 rows; learning curves through n=40 and showing the
 predicted divergence beautifully: n=20 honest AUC 0.635 vs leaky AUC 0.927;
 n=40 honest 0.656 vs leaky 0.859. Both will be folded into Phase 3/4 reports
 when done.
+
+---
+
+## 2026-09-01 · Phase 6b — alvaDesc like-for-like arm, and a scaling bug it exposed
+
+### The arm
+Got the alvaDesc academic trial (v3.0.16). Loaded the 6,453 fresh-pull molecules
+(`alvadesc_input.smi`), calculated the 24 optimal-model descriptors across 8
+blocks ([7] 2D matrix-based, [8] 2D autocorrelations, [10] P_VSA-like, [12] edge
+adjacency, [21] functional-group counts, [22] atom-centred fragments, [24]
+pharmacophore/CATS2D, [25] 2D atom pairs), declined variable reduction, exported
+to `alvadesc_export.csv` (tab-separated, `No.`+`NAME` id columns). Fixed the
+loader's delimiter sniff and cid-column pick, dropped 1 molecule with an
+incomplete row, scored 6,452: **7.2% in-domain, median leverage 2**.
+
+### The bug it exposed (BUGS.md C-01)
+Sanity-checking the fresh 3.0.16 descriptors against the deposit showed they
+matched the raw training values and `X_test_original_data.csv`, but *not*
+`X_test_data.csv` — whose integer count descriptors had non-integer sub-1 medians.
+`X_test_data.csv` is **pre-scaled**. Phases 5 and 6 had been reading it and then
+re-standardising with a raw-fit `StandardScaler` → double-scaling.
+
+Decisive check: the raw file reproduces the paper's own Supplementary Data 7
+probabilities at r = 0.91; the pre-scaled file at r = 0.62. Fixed both scripts to
+read `X_test_original_data.csv`.
+
+**Impact.** Phase 6 median leverage 178 → 2; formally in-domain 0% → 8.7% (22% by
+leverage alone); paper top-10% overlap 35.6% → 30.9%. Phase 5 leverage→error AUROC
+0.65 → 0.67, externals in-domain 0% → 22%; confidence AUROC recomputed to 0.29
+(still anti-works); novelty 0.74 unchanged. The Phase 6 headline "the whole screen
+is extrapolation" was substantially a bug artefact — corrected to "most of the
+screen is extrapolation, ~9% in-domain." Phase 5's qualitative story survives and
+is slightly stronger. `06c` self-validation reproduces corrected `06` to 0.0e0.

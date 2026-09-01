@@ -6,7 +6,9 @@ the evidence and an assessment of whether it changes the science.
 
 Entries are `B-nn` for documentation/code defects, `M-nn` for methodological
 issues. Status: **confirmed** = reproduced directly; **open** = suspected, not
-yet tested.
+yet tested. `C-nn` records defects in **this reproduction's own code** that were
+found and fixed — logged here for the same reason as everything else: honesty
+about what changed and why.
 
 ---
 
@@ -205,3 +207,55 @@ seed that selected a poor 30-descriptor subset; RFE is highly unstable on 71
 molecules (this is the object of Phase 3). Immaterial to the paper's conclusions
 — DT was never the chosen algorithm — but it means one published Table 1 cell is
 not reproducible, and it is an early concrete symptom of selection instability.
+
+---
+
+## Corrections to this reproduction
+
+### C-01 · Phases 5 and 6 scored candidates from a pre-scaled matrix — fixed 2026-09-01
+
+**What was wrong.** `experiments/06_screen.py` and
+`experiments/05a_external_uncertainty.py` read the deposited PubChem descriptors
+from `X_test_data.csv`. That file is a **pre-scaled** matrix. The model in both
+scripts is a `StandardScaler` fit on the **raw** training descriptors
+(`X_NAomit_data.csv`) followed by logistic regression, so a candidate must be raw
+and then standardised by that scaler. Feeding the already-scaled file standardises
+it a second time — the candidates arrive in a coordinate system the model never
+saw.
+
+**How it was found.** The alvaDesc like-for-like arm (Phase 6b) computed the 24
+descriptors from scratch (alvaDesc 3.0.16) for 6,453 fresh molecules. Their raw
+values matched the raw training descriptors and `X_test_original_data.csv`
+closely, but were nowhere near `X_test_data.csv` — whose count descriptors (e.g.
+`F07[N-O]`, a non-negative integer) had non-integer medians near 0.17, the
+signature of min-max/standardisation. That mismatch is what exposed the bug.
+
+**Evidence it is a bug, not a judgement call.** The correct raw file
+(`X_test_original_data.csv`) reproduces the **paper's own** published
+probabilities (Supplementary Data 7) at Pearson r = 0.91; the pre-scaled file
+gives r = 0.62. Raw is what the paper's numbers were produced from.
+
+**What changed after the fix** (raw file in both scripts):
+
+| quantity | with `X_test_data.csv` (buggy) | with `X_test_original_data.csv` (fixed) |
+|---|---|---|
+| median leverage, 7,257 pool | 177.5 | 2.0 |
+| formally in-domain (leverage ≤ h\*) | 0.0% | 22.1% |
+| formally in-domain (both criteria) | 0.0% | 8.7% |
+| top-10% overlap with paper | 35.6% | 30.9% |
+| external leverage→error AUROC (Phase 5) | 0.65 | 0.67 |
+| external molecules formally in leverage domain | 0% | 22% |
+
+**Effect on conclusions.** Phase 6's original headline — *"0.0% in-domain, the
+whole screen is extrapolation"* — was substantially an artefact of this bug. The
+corrected statement is weaker but still real: **most** of the PubChem screen is
+extrapolation, but a minority (~9% by both criteria, ~22% by leverage) sits inside
+the training domain. Phase 5's qualitative finding is **unchanged and slightly
+strengthened**: confidence fails to flag the four prospective errors (AUROC 0.29)
+while novelty (0.74) and now leverage (0.67) succeed. The fresh alvaDesc arm was
+correct from the start (it used raw descriptors) and is directly comparable to the
+corrected deposited screen.
+
+**Fix.** Both scripts now read `X_test_original_data.csv`, with a comment at each
+site. `experiments/06c_score_alvadesc_arm.py` self-validates that its scorer
+reproduces the corrected `06_screen.py` on the deposited pool to 0.0e0.

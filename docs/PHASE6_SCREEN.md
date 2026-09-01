@@ -8,25 +8,37 @@ believed. (`06_screen.py`, deposited data only; no alvaDesc licence needed.)
 
 ---
 
-## The systemic finding: the whole screen is extrapolation
+> **Correction (2026-09-01, BUGS.md C-01).** An earlier version of this phase
+> read the candidate descriptors from a pre-scaled deposited file
+> (`X_test_data.csv`) and double-scaled them, which inflated leverage and drove a
+> stronger "entirely out-of-domain" claim than the data support. The numbers
+> below are the corrected values, computed from the raw file
+> (`X_test_original_data.csv`), which reproduces the paper's own probabilities at
+> r = 0.91 (vs 0.62 for the pre-scaled file).
+
+## The systemic finding: most of the screen is extrapolation
 
 By the Williams leverage criterion (h\* = 3p/n = 1.01 for 24 descriptors, 71
-training molecules), **0.0% of the 7,257 candidates are formally in-domain**;
-median leverage is 178, median structural novelty 0.45. Every molecule the model
-is asked to score is far outside the region its training data covers.
+training molecules), **22.1% of the 7,257 candidates fall within the leverage
+domain**, but only **8.7% pass both leverage and structural-novelty criteria**;
+median leverage is 2.0, median novelty 0.45. So a clear majority of the pool is
+being extrapolated, while a real minority sits inside the region the training
+data covers.
 
-This is not a defect of the screen — it is the true situation, and Phase 5 showed
-it has teeth: the model's four prospective errors were among its furthest
-extrapolations. The honest consequence is that a ranking by probability alone is
-not decision-ready; it must be read together with how far each candidate sits
-from the training set.
+Phase 5 shows the extrapolation has teeth: the model's four prospective errors
+were among its furthest extrapolations (leverage→error AUROC 0.67, novelty 0.74).
+The honest consequence is that a ranking by probability alone is not
+decision-ready; it must be read together with how far each candidate sits from the
+training set — and the ~9% in-domain candidates are exactly where the model's
+predictions carry the most weight.
 
 ## Re-ranking moves the paper's list substantially
 
 Recalibrating on honest out-of-fold data and re-scoring, our top-10% overlaps the
-paper's top-10% by only **35.6%**. Two-thirds of the molecules the paper would
-prioritise are displaced once the probability is recalibrated — and **0% of our
-top-10% is formally in-domain**, so even the re-ranked leaders are extrapolations.
+paper's top-10% by only **30.9%**. Roughly two-thirds of the molecules the paper
+would prioritise are displaced once the probability is recalibrated, and only
+**11.7% of our top-10% is formally in-domain** — so most of the re-ranked leaders
+are still extrapolations, but no longer all of them.
 
 ## Two deliverables, not one
 
@@ -82,9 +94,10 @@ A ranked candidate list in the shape a lab can act on: per-molecule recalibrated
 probability, structural novelty, leverage, a composite score, and an explicit
 in-/out-of-domain flag — plus a companion do-not-trust list. The headline for a
 collaborator is not any single molecule but the framing: **this model, used to
-screen PubChem, is extrapolating on every candidate, so its predictions are
+screen PubChem, is extrapolating on most candidates, so its predictions are
 hypotheses ranked by plausibility, and the ones to test first are the ones where
-plausibility and domain proximity agree.**
+plausibility and domain proximity agree — with the ~9% that are formally
+in-domain as the safest bets of all.**
 
 Artefacts: `results/tables/screen_shortlist.csv`, `screen_do_not_trust.csv`,
 `screen_full.csv`.

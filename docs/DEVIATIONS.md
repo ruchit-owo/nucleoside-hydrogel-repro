@@ -96,3 +96,34 @@ separately for the top-10% and bottom-10% arms, and note that neither is an
 unbiased estimate of accuracy on an unselected molecule.
 
 **Why:** `BUGS.md` M-05.
+
+### D-10 · Fresh-pool 3D similarity via PUG-REST, not the interactive PubChem3D cutoffs (Phase 6b)
+
+The paper built its candidate pool with PubChem3D similar-conformer sets
+filtered at shape-Tanimoto ≥ 0.80 and color-Tanimoto ≥ 0.50, commercially
+available. For the fresh-pull arm (`experiments/06b_fresh_pubchem_pull.py`) that
+selection is re-run programmatically through PUG-REST `fastsimilarity_3d`, which
+returns the PubChem3D similar-conformer neighbour set but does not expose the ST
+and CT thresholds (or the vendor-availability filter) as tunable parameters.
+
+**Why:** the arm's purpose is to score molecules the paper never saw in the
+paper's exact descriptor space; an exactly-thresholded pool is not required for
+that, and PUG-REST is the only reproducible, scriptable route to a comparable 3D
+neighbour set. The pool differs from a hand-built ST/CT-filtered set, so the
+fresh arm is reported as an independent extension, not as a bit-for-bit
+reproduction of the paper's 7,257. The deposited-pool screen (Phase 6) remains
+the like-for-like reproduction; this arm is the out-of-sample generalisation
+test. See `docs/PHASE6B_ALVADESC_ARM.md`.
+
+### D-11 · alvaDesc 3.0.16 instead of 2.0.12 (Phase 6b)
+
+The paper computed descriptors with alvaDesc 2.0.12; the academic trial licence
+provided 3.0.16, which was used to compute the 24 optimal-model descriptors for
+the fresh pool.
+
+**Why:** forced by the licence (only the current version is offered). Mitigated
+by verification: the 3.0.16 values for the 24 descriptors on the 71 training
+molecules match the deposited 2.0.12 values closely (medians agree to ~1%; e.g.
+SM10_AEA(dm) 11.50 vs 11.64), so the definitions are stable across these releases
+for the blocks involved. This check is also what exposed BUGS.md C-01. See
+`docs/PHASE6B_ALVADESC_ARM.md`.

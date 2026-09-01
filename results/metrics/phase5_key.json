@@ -8,24 +8,24 @@
   ],
   "signals": {
     "confidence": {
-      "errors_mean": 0.25775000000000003,
-      "correct_mean": 0.23042105263157894,
-      "auroc_error_detection": 0.4736842105263158,
-      "mwu_p": 0.5775268210050818,
+      "errors_mean": 0.29300000000000004,
+      "correct_mean": 0.2533157894736842,
+      "auroc_error_detection": 0.2894736842105263,
+      "mwu_p": 0.9058159232072275,
       "meaning": "low=uncertain"
     },
     "leverage": {
-      "errors_mean": 177.79725000000002,
-      "correct_mean": 154.87442105263156,
-      "auroc_error_detection": 0.6447368421052633,
-      "mwu_p": 0.2047430830039526,
+      "errors_mean": 2.5647499999999996,
+      "correct_mean": 2.4624736842105266,
+      "auroc_error_detection": 0.6710526315789473,
+      "mwu_p": 0.16216826651609265,
       "meaning": "high=out-of-domain"
     },
     "knn_dist": {
-      "errors_mean": 35.1265,
-      "correct_mean": 32.939315789473675,
-      "auroc_error_detection": 0.6447368421052633,
-      "mwu_p": 0.2047430830039526,
+      "errors_mean": 5.063750000000001,
+      "correct_mean": 5.112,
+      "auroc_error_detection": 0.46052631578947373,
+      "mwu_p": 0.6076792772444946,
       "meaning": "high=out-of-domain"
     },
     "novelty": {
