@@ -522,16 +522,19 @@ probabilities.}
 
 \subsection{Re-scoring the external candidates}
 
-Applying the leak-free, recalibrated model to the 7257 PubChem candidates and
-attaching an applicability-domain judgement to each changes the ranking. The
-top decile by recalibrated probability overlaps the top decile of the original
-ranking by 30.9\%, and only about 9\% of the candidates lie inside the
-applicability domain by the joint leverage and novelty criteria (about 22\% by
-leverage alone), consistent with the finding that most of the screen is
-extrapolation. Two lists are therefore reported
-rather than one: a shortlist ranked by a combination of recalibrated probability
-and relative closeness to the training set, and a companion list of high-scoring
-but structurally distant molecules on which the model is confident but, by the
+Applying the leak-free model to the 7257 PubChem candidates and attaching an
+applicability-domain judgement to each is what changes the priorities. Isotonic
+recalibration is monotone, so it preserves the model's probability ordering; and
+because that model reproduces the original closely, the top decile by recalibrated
+probability overlaps the original top decile by 75.3\%. Only about 9\% of the
+candidates lie inside the applicability domain by the joint leverage and novelty
+criteria (about 22\% by leverage alone), consistent with the finding that most of
+the screen is extrapolation. The re-ranking therefore comes not from the
+probability but from the applicability domain: a composite score that trades
+recalibrated probability against relative closeness to the training set overlaps
+the original top decile by only 38.1\%. Two lists are reported rather than one: a
+shortlist ranked by that composite, and a companion list of high-scoring but
+structurally distant molecules on which the model is confident but, by the
 evidence above, least likely to be correct. The equal weighting of probability
 and closeness in the shortlist is a neutral default, since there is no outcome on
 this pool against which a weight could be fitted, and the raw columns are

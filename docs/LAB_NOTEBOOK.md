@@ -498,3 +498,39 @@ leverage alone); paper top-10% overlap 35.6% → 30.9%. Phase 5 leverage→error
 is extrapolation" was substantially a bug artefact — corrected to "most of the
 screen is extrapolation, ~9% in-domain." Phase 5's qualitative story survives and
 is slightly stronger. `06c` self-validation reproduces corrected `06` to 0.0e0.
+
+---
+
+## 2026-09-02 · Full audit: rerun everything, fix calibration (C-02), add tests
+
+Reran every deterministic stage from raw data and checked each documented number
+against the live output. All reproduced: cascade 4175→144→40 exact (01c);
+Table 1 LR/REF acc 0.710 / AUC 0.840 (01b table); honest acc 0.645 and full leak
+ladder (02a); representation grid alvaDesc/LR 0.713, rdkit2d/LR 0.767 (03a);
+selection stability Jaccard 0.197, Kuncheva 0.318, 2/24 ≥80% (03b); selector
+spread 0.125/0.128 (03c); learning curve rising 0.635→0.738 to n=71 (04);
+calibration Brier 0.221, ECE 0.078, coverage 0.91/0.92 (05b).
+
+**Found and fixed C-02 (calibration across models).** The isotonic recalibrator
+was fit on the nested-CV pipeline's OOF probabilities (support ≈0.37–0.64) but
+applied to the fixed-24 model's raw probabilities (≈0.01–0.92), clipping ~24% to
+1.0. Added `honest.fixed_model_oof` (leak-free OOF of the *same* scoring model)
+and calibrate on that. Consequence: recalibration is monotone, so it barely moves
+the paper's ranking (top-10% overlap 30.9%→75.3%); the earlier 30.9% was the tie
+among the 24% saturated at 1.0. The genuine re-ranking is the composite
+probability×domain score, which overlaps the paper's top-10% by 38.1%. AD numbers
+unchanged. `06c` self-validation still 0.0e0.
+
+**Doc-vs-output inconsistencies found and fixed (all pre-fix stale numbers):**
+PHASE6B "entirely out-of-domain" language; PHASE6 shortlist description (types and
+ranges); calibration saturation (17.5%→8.1%); README probability-span attribution
+(it is the paper's Supp Data 7, not ours).
+
+**Added a test suite** (`tests/`, pytest) — the README had advertised one that did
+not exist. 23 tests: data/cascade/transformer/uncertainty/alvaDesc invariants plus
+regression guards that encode C-01 (raw file reproduces the paper at r=0.91, beats
+the pre-scaled file) and C-02 (calibrator support matches the scored model;
+saturation <15%). Slow marker on the one nested-CV reproduction test. All pass.
+
+**Minor, not fixed:** `results/metrics/phase2_ci.json` stores `runtime_s`, so it
+shows a spurious diff on every rerun.

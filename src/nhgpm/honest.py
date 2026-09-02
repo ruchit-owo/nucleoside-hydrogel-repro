@@ -31,6 +31,7 @@ from sklearn.feature_selection import RFE
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold
+from sklearn.preprocessing import StandardScaler
 
 from .transformers import MinMaxScalerDF, RankSumFilter, SpearmanDecorrelator
 
@@ -178,6 +179,39 @@ def nested_cv(X: pd.DataFrame, y, *, leak_k: int = 0, n_features: int = 24,
         "pred_by_mol": pred_by_mol, "prob_by_mol": prob_by_mol,
         "y": y, "n_folds": len(fold_acc),
     }
+
+
+def fixed_model_oof(X: pd.DataFrame, y, *, fixed_C: float = 0.03,
+                    splits: int = 5, repeats: int = 10, base_seed: int = 0) -> np.ndarray:
+    """Leak-free out-of-fold probabilities of the *fixed-descriptor* scoring model.
+
+    The Phase 6 screen scores candidates with StandardScaler + LR(C) fit on a
+    FIXED descriptor set (the paper's 24), not the honest nested-CV pipeline that
+    re-selects features per fold. To recalibrate that model honestly, the isotonic
+    map must be fit on out-of-fold probabilities of the *same* model, on the same
+    features and the same scaler family. This returns exactly those: per molecule,
+    the mean over `repeats` stratified K-fold partitions of the held-out
+    predict_proba, with the scaler and LR refit inside each training fold.
+
+    (Using the nested-CV OOF probabilities instead would calibrate one model with
+    another model's scores, on a different — and much narrower — support; see
+    BUGS.md C-02.)
+    """
+    y = np.asarray(y)
+    Xv = X.values.astype(float)
+    n = len(y)
+    oof = np.full((n, repeats), np.nan)
+    for rep in range(repeats):
+        skf = StratifiedKFold(n_splits=splits, shuffle=True, random_state=base_seed + rep)
+        for tr, te in skf.split(Xv, y):
+            sc = StandardScaler().fit(Xv[tr])
+            est = LogisticRegression(C=fixed_C, solver="liblinear",
+                                     random_state=0, max_iter=1000)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                est.fit(sc.transform(Xv[tr]), y[tr])
+            oof[te, rep] = est.predict_proba(sc.transform(Xv[te]))[:, 1]
+    return np.nanmean(oof, axis=1)
 
 
 def winners_curse_score(X: pd.DataFrame, y, *, n_features: int = 24,

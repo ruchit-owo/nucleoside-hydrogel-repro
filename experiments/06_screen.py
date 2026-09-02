@@ -74,10 +74,11 @@ def main() -> int:
     clf.fit(scaler.transform(Xtr.values), y.values)
     p_raw = clf.predict_proba(scaler.transform(Xpc.values))[:, 1]
 
-    # isotonic recalibration on honest OOF probabilities
-    oof = honest.nested_cv(Xtr_full.loc[y.index, :], y, leak_k=0, outer_repeats=10,
-                           tune=False, fixed_C=0.03)
-    oof_p = np.nanmean(oof["prob_by_mol"], axis=1)
+    # Isotonic recalibration on the SAME model's leak-free out-of-fold
+    # probabilities (fixed 24 descriptors + StandardScaler + LR(0.03)). Fitting on
+    # the nested-CV pipeline's OOF instead would calibrate this model with a
+    # different model's scores on a much narrower support (see BUGS.md C-02).
+    oof_p = honest.fixed_model_oof(Xtr, y, fixed_C=0.03)
     iso = IsotonicRegression(out_of_bounds="clip").fit(oof_p, y.values)
     p_cal = iso.predict(p_raw)
 
@@ -150,10 +151,15 @@ def main() -> int:
     sd7 = sd7.rename(columns={sd7.columns[0]: "cid",
                               sd7.columns[2]: "paper_p_gel"})[["cid", "paper_p_gel"]]
     merged = scr.merge(sd7, on="cid", how="inner")
-    paper_top = set(merged.nlargest(int(0.1 * len(merged)), "paper_p_gel")["cid"])
-    our_top = set(merged.nlargest(int(0.1 * len(merged)), "p_gel_cal")["cid"])
-    overlap = len(paper_top & our_top) / len(paper_top)
-    our_top_indomain = merged[merged["cid"].isin(our_top)]["in_domain_strict"].mean()
+    k = int(0.1 * len(merged))
+    paper_top = set(merged.nlargest(k, "paper_p_gel")["cid"])
+    prob_top = set(merged.nlargest(k, "p_gel_cal")["cid"])
+    comp_top = set(merged.nlargest(k, "screen_score")["cid"])
+    # Recalibration is monotone, so ranking by probability barely moves the paper's
+    # list; the composite (probability x domain proximity) is what re-ranks.
+    overlap_prob = len(paper_top & prob_top) / len(paper_top)
+    overlap_comp = len(paper_top & comp_top) / len(paper_top)
+    our_top_indomain = merged[merged["cid"].isin(comp_top)]["in_domain_strict"].mean()
 
     print(f"\nAD summary of the full pool:")
     print(f"  formally in-domain: {in_domain_strict.mean():.1%}   "
@@ -167,8 +173,11 @@ def main() -> int:
     print(shortlist[["cid", "nucleoside_type", "p_gel_cal", "novelty", "leverage", "screen_score"]].head(12).to_string(index=False))
     print(f"\ndo-not-trust (high p, most-extrapolated): {len(dnt)}; top novelty {dnt['novelty'].max():.2f}")
     print(f"\nvs paper Supplementary Data 7:")
-    print(f"  top-10% overlap with paper: {overlap:.1%}")
-    print(f"  of OUR top-10%, fraction formally in-domain: {our_top_indomain:.1%}")
+    print(f"  top-10% overlap, recalibrated probability: {overlap_prob:.1%}  "
+          f"(monotone recalibration ~preserves the paper's ordering)")
+    print(f"  top-10% overlap, composite (prob x domain): {overlap_comp:.1%}  "
+          f"(the AD layer is what re-ranks)")
+    print(f"  of OUR composite top-10%, fraction formally in-domain: {our_top_indomain:.1%}")
     print("\nwrote screen_shortlist.csv, screen_do_not_trust.csv, screen_full.csv")
     return 0
 

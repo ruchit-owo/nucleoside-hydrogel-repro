@@ -32,13 +32,22 @@ decision-ready; it must be read together with how far each candidate sits from t
 training set — and the ~9% in-domain candidates are exactly where the model's
 predictions carry the most weight.
 
-## Re-ranking moves the paper's list substantially
+## What re-ranks the paper's list — the domain layer, not the recalibration
 
-Recalibrating on honest out-of-fold data and re-scoring, our top-10% overlaps the
-paper's top-10% by only **30.9%**. Roughly two-thirds of the molecules the paper
-would prioritise are displaced once the probability is recalibrated, and only
-**11.7% of our top-10% is formally in-domain** — so most of the re-ranked leaders
-are still extrapolations, but no longer all of them.
+Isotonic recalibration is monotone, so it cannot by itself reorder the candidates:
+ranking by recalibrated probability is ranking by the model's raw probability. And
+because this project reproduces the paper's model closely (r = 0.91), that ranking
+overlaps the paper's top-10% by **75.3%** — recalibration barely moves the list.
+(An earlier version of this phase reported 30.9% here; that was an artefact of a
+calibration bug that tied ~24% of candidates at `p_gel_cal = 1.0`, since fixed,
+see BUGS.md C-02.)
+
+The re-ranking that matters comes from the **applicability-domain layer**. The
+composite score, which trades recalibrated probability against relative domain
+proximity, overlaps the paper's top-10% by only **38.1%**, and **33% of that
+composite top-10% is formally in-domain** (against ~4% of the probability-ranked
+top-10%). In other words, folding in "how far is this candidate from the training
+set" is what changes the priorities — not the probability recalibration.
 
 ## Two deliverables, not one
 
@@ -54,14 +63,14 @@ not as a calibrated score; the `screen_full.csv` output carries both raw columns
 so a user can re-weight explicitly. The k in the k-NN distance (k=5) and the 90th
 percentile novelty cutoff are likewise conventional defaults, stated so they can
 be varied. These are the
-least-extrapolated confident gelators — the safest bench bets. They are
-guanosine, cytidine and thymidine derivatives with low novelty (0.0–0.3) and raw
-probability 0.63–0.89. Being close to known gelators is exactly why the model can
-be trusted more here — and also why several are near-analogues of molecules
-already known to gel, so the novelty payoff is modest.
+least-extrapolated confident gelators — the safest bench bets. They span all four
+nucleoside types (guanosine, cytidine, adenosine, thymidine) with modest novelty
+(0.16–0.39) and raw probability 0.69–0.84. Being relatively close to known
+gelators is why the model can be trusted more here — and also why several are
+near-analogues of molecules already known to gel, so the novelty payoff is modest.
 
 **2. Do-not-trust list (`screen_do_not_trust.csv`, 50 molecules).** High
-predicted probability (0.68–0.93) but the *most* extrapolated (novelty 0.67–0.85).
+predicted probability (0.69–0.90) but the *most* extrapolated (novelty 0.67–0.77).
 These are the molecules the model is most confident about and, per Phase 5's
 prospective evidence, most likely wrong about. Shipping this list alongside the
 shortlist is the point: a screen that names its own blind spots is more useful,
@@ -73,12 +82,15 @@ plausible probability with *moderate* novelty — and are where the Phase 6 wet-
 
 ## Limitations
 
-- **Calibration is coarse.** Isotonic regression fit on 71 out-of-fold points
-  saturates: 17.5% of candidates receive `p_gel_cal = 1.0`, which reflects
-  falling in the top isotonic bin, not literal certainty. The raw probability
-  (max 0.963) is more granular; the composite score breaks ties within the
-  saturated group by domain proximity, so the ranking remains meaningful, but the
-  calibrated probabilities should be read as ordinal, not absolute.
+- **Calibration is coarse.** The isotonic map is fit on the 71 leak-free
+  out-of-fold probabilities of the *same* fixed-24-descriptor scoring model
+  (BUGS.md C-02), so its support (≈0.05–0.89) matches the candidates' raw
+  probabilities (≈0.01–0.92). Even so, isotonic on 71 points is a step function:
+  8.1% of candidates receive `p_gel_cal = 1.0` and ≈33% receive `0.0`, reflecting
+  the top and bottom isotonic bins, not literal certainty. The raw probability
+  (max 0.920) is more granular. Because recalibration is monotone it preserves the
+  raw-probability ordering exactly; the calibrated values should be read as
+  ordinal, not absolute.
 - **This is the paper's descriptor space.** The screen runs in the 24 alvaDesc
   descriptors, so it is limited to the 7,257 molecules with deposited
   descriptors. A larger, fresh PubChem pull scored with the open rdkit2d model

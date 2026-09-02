@@ -259,3 +259,46 @@ corrected deposited screen.
 **Fix.** Both scripts now read `X_test_original_data.csv`, with a comment at each
 site. `experiments/06c_score_alvadesc_arm.py` self-validates that its scorer
 reproduces the corrected `06_screen.py` on the deposited pool to 0.0e0.
+
+### C-02 · The isotonic recalibration was fit on a different model than it scored — fixed 2026-09-02
+
+**What was wrong.** The Phase 6 screen scores candidates with a fixed-descriptor
+model (the paper's 24 descriptors, `StandardScaler`, `LR(C=0.03)`), giving raw
+probabilities `p_raw` spanning ≈0.01–0.92. It then recalibrated them with an
+isotonic map — but that map was fit on the out-of-fold probabilities of a
+*different* model: the honest nested-CV pipeline (rank-sum filter → MinMax →
+Spearman → per-fold RFE → LR), whose OOF probabilities span only ≈0.37–0.64.
+Fitting a calibrator on one model's scores and applying it to another's, on a
+much narrower support, is not valid recalibration: with `out_of_bounds="clip"`,
+~24% of candidates were clipped to `p_gel_cal = 1.0` and a large share to `0.0`.
+
+**How it was found.** The audit compared the support of the calibrator's training
+inputs (`oof_p`) against the candidate probabilities (`p_raw`) it was applied to
+and found them barely overlapping.
+
+**Fix.** A new helper, `honest.fixed_model_oof`, computes leak-free out-of-fold
+probabilities of the *same* fixed-descriptor model (scaler + LR refit inside each
+of 10×5 stratified folds). The isotonic map is now fit on those. `06_screen.py`
+and `06c_score_alvadesc_arm.py` both use it; the self-validation still holds to
+0.0e0.
+
+**What changed after the fix.**
+
+| quantity | cross-model calibrator (buggy) | same-model calibrator (fixed) |
+|---|---|---|
+| calibrator training support | ≈0.37–0.64 | ≈0.05–0.89 (matches `p_raw`) |
+| candidates clipped to `p_gel_cal = 1.0` | 24.0% | 8.1% |
+| top-10% overlap with paper, by **probability** | 30.9% | 75.3% |
+| top-10% overlap with paper, by **composite** | (not separated) | 38.1% |
+
+**Effect on conclusions.** Isotonic recalibration is monotone, so it cannot truly
+reorder candidates — ranking by recalibrated probability is ranking by `p_raw`.
+Because this project reproduces the paper's model closely (C-01, r=0.91), that
+ranking overlaps the paper's top-10% by 75.3%; the earlier 30.9% was an artefact
+of ~24% of candidates being tied at `p_gel_cal = 1.0`, which made "top-10%" an
+arbitrary slice of the tie. The corrected reading: **recalibration barely moves
+the paper's ordering; the applicability-domain layer does.** The composite score
+(probability × domain proximity) overlaps the paper's top-10% by only 38.1%, and
+that — not the recalibration — is the screen's actual re-ranking. Applicability-
+domain results (leverage, novelty, in-domain fractions) are unaffected, since they
+do not depend on calibration.

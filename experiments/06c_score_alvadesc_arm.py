@@ -61,9 +61,9 @@ class ScreenModel:
                                       random_state=0, max_iter=1000)
         self.clf.fit(self.scaler.transform(self.Xtr.values), self.y.values)
 
-        oof = honest.nested_cv(Xtr_full.loc[self.y.index, :], self.y,
-                               leak_k=0, outer_repeats=10, tune=False, fixed_C=0.03)
-        oof_p = np.nanmean(oof["prob_by_mol"], axis=1)
+        # Recalibrate on the SAME model's leak-free OOF probabilities (see
+        # BUGS.md C-02), not the nested-CV pipeline's.
+        oof_p = honest.fixed_model_oof(self.Xtr, self.y, fixed_C=0.03)
         self.iso = IsotonicRegression(out_of_bounds="clip").fit(oof_p, self.y.values)
 
         self.lev_star = U.leverage_threshold(len(self.Xtr), len(self.desc24))

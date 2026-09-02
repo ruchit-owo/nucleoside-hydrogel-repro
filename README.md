@@ -79,7 +79,9 @@ after it reads from `data/raw/` and is deterministic given `config.yaml`.
   should be read against, and one the paper does not state
 - Descriptor cascade 5666 → 4175 → 144 → 40 → 24 reproduces exactly
 - Prospective experimental accuracy 20/24 = 0.8333 reproduces exactly
-- Predicted probabilities across the 7257-molecule screen span only 0.236–0.683
+- The paper's own published probabilities across the 7257-molecule screen
+  (Supplementary Data 7) span only 0.236–0.683 (median 0.516) — the compression
+  that motivates the uncertainty analysis (BUGS.md M-06)
 
 ## Licence and attribution
 

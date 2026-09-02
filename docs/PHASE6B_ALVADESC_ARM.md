@@ -108,8 +108,9 @@ in the write-up, noting the 3.0.16 version.
 
 It answers one question the deposited screen cannot: **do the paper's model and
 its applicability-domain verdict behave the same on molecules outside the
-deposited 7,257?** If the fresh pool is, like the deposited one, entirely
-out-of-domain (Phase 6's central finding), that is a strong, independent
-confirmation that the model extrapolates on essentially all of nucleoside
-chemical space — now shown on structures neither the paper nor this project had
-seen. It remains a *prediction* arm; only the bench closes it.
+deposited 7,257?** The fresh pool behaves like the deposited one: 7.2% formally
+in-domain against the deposited screen's 8.7%, with the same median leverage (2).
+On structures neither the paper nor this project had seen, the model extrapolates
+on most of nucleoside chemical space while a small minority sits inside the
+training domain — an independent, out-of-sample echo of the corrected Phase 6
+finding. It remains a *prediction* arm; only the bench closes it.

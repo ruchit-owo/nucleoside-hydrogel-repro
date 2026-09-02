@@ -95,7 +95,8 @@ chemical interpretation is therefore not well supported, though the property-lev
 account (hydrogen bonding, charge, lipophilicity) survives.
 
 \item \emph{The representation is not the bottleneck.} Open-source RDKit
-descriptors and fingerprints match or exceed the commercial alvaDesc set, but all
+descriptors and fingerprints match or exceed the commercial alvaDesc set
+(alvaDesc; Mauri, 2020), but all
 representations cap out near an AUC of 0.77. The leak-free accuracy is still
 rising at $n=71$, so the limiting factor is the number of labelled molecules
 rather than the model or the descriptors; a leaky evaluation conceals this, since
