@@ -1,0 +1,17 @@
+model,test,n,IC,Q5_minus_Q1,t_beyond_price
+ridge,"2019 formation, 3y",1216,0.2811,0.2155,11.2464
+elastic_net,"2019 formation, 3y",1216,0.3174,0.2423,12.7881
+random_forest,"2019 formation, 3y",1216,0.1846,0.1624,7.732
+gbm,"2019 formation, 3y",1216,0.2659,0.2006,9.9586
+ensemble,"2019 formation, 3y",1216,0.312,0.2648,12.7072
+baseline: VG_mkt,"2019 formation, 3y",1216,0.2243,0.1917,8.6827
+baseline: VG_draft,"2019 formation, 3y",1216,0.1254,0.1085,5.0978
+baseline: contrarian,"2019 formation, 3y",1216,0.0495,0.0653,
+ridge,"2019 formation, 6y",1184,0.3642,0.3634,14.3484
+elastic_net,"2019 formation, 6y",1184,0.388,0.3951,15.513
+random_forest,"2019 formation, 6y",1184,0.2517,0.2396,8.9464
+gbm,"2019 formation, 6y",1184,0.3482,0.3457,12.6305
+ensemble,"2019 formation, 6y",1184,0.4076,0.4194,15.8583
+baseline: VG_mkt,"2019 formation, 6y",1184,0.17,0.2128,7.3825
+baseline: VG_draft,"2019 formation, 6y",1184,0.0927,0.1092,3.7879
+baseline: contrarian,"2019 formation, 6y",1184,0.0446,0.1133,

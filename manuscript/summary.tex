@@ -77,7 +77,7 @@ The optimal model reproduces to three decimal places (accuracy 0.710, AUC 0.840,
 \item \emph{The accuracy does not survive leak-free evaluation.} With feature
 selection inside the cross-validation, the accuracy falls to 0.645 (95\%
 confidence interval 0.52--0.74, about five times wider than originally quoted).
-Almost the whole difference is attributable to one step---the univariate filter
+Almost the whole difference is attributable to one step, the univariate filter
 applied to all 71 labels, worth 0.069 in accuracy on its own.
 
 \item \emph{The effect is real but modest.} A permutation test shows that the
@@ -115,8 +115,8 @@ are in-domain), so the model is extrapolating on the large majority of candidate
 \textbf{Significance.}
 The project is a reproduction that both confirms and corrects. The original
 pipeline is shown to be reproducible, its central claim is supported by an
-independent statistical test, and its most persuasive evidence---the prospective
-bench test---is untouched by any re-analysis of the cross-validation. What the
+independent statistical test, and its most persuasive evidence, the prospective
+bench test, is untouched by any re-analysis of the cross-validation. What the
 re-evaluation supplies is a corrected estimate (accuracy close to 0.65 rather than
 0.71, with an honest interval), a precise account of where the optimism came from,
 and a practical conclusion for a laboratory: for molecules unlike the training

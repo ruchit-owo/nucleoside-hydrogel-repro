@@ -12,3 +12,8 @@ data/raw/paper/
 
 data/interim/
 data/processed/
+
+# Sub-project data (university-value-index): ~800 MB of public downloads and derived
+# tables, all rebuilt by the collect_*.py and build_panel.py scripts in its src/.
+# The lab-value-index keeps its data outside the repo entirely (D:/lab-value-index-data).
+university-value-index/data/

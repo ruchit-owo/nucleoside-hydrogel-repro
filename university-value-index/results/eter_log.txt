@@ -1,0 +1,64 @@
+ETER rows with a ROR: 33815  institutions: 2928  years: 2011 - 2024
+
+=== ETER backtest: European universities, metrics as of 2019, outcome = 2020->2026 re-rating (n up to 433) ===
+Pooled across Europe, and within country (both after removing what the tuned global model predicted).
+Kept if the within-country t >= 3 (a stricter bar than 2, because 12 metrics are tested).
+               metric  expected_sign   n  ic_raw  ic_beyond_global_model  t_stat  n_within  ic_within_country  t_within_country  kept
+        eufp_per_acad              1 420  -0.019                   0.013   0.269       380              0.260             5.230  True
+    third_party_share              1 307   0.101                   0.112   1.969       272              0.266             4.540  True
+        private_share              1 279  -0.001                   0.002   0.025       251              0.265             4.329  True
+         phd_per_acad              1 418   0.128                   0.116   2.376       378              0.218             4.328  True
+     erc_per_100_acad              1 420  -0.075                  -0.034  -0.689       380              0.211             4.191  True
+ patents_per_100_acad              1 420   0.046                   0.080   1.634       380              0.199             3.946  True
+    students_per_acad             -1 412   0.036                   0.091   1.847       379              0.172             3.399  True
+   foreign_acad_share              1 347  -0.308                  -0.265  -5.099       326              0.146             2.657 False
+ trainee_intensity_57              1 427   0.074                   0.103   2.135       386              0.132             2.618 False
+      budget_per_acad              1 324  -0.119                  -0.124  -2.243       289              0.115             1.956 False
+    foreign_phd_share              1 395  -0.278                  -0.260  -5.338       363              0.085             1.627 False
+company_share_of_eufp              1 345   0.124                   0.101   1.877       306              0.015             0.266 False
+
+composite of kept metrics, within country: rho=0.333 t=6.87 n=380; mean 2020->2026 re-rating, top fifth +0.070 vs bottom fifth -0.138
+held-out countries (200 random halves): mean within-country IC 0.251, 5th-95th percentile 0.177 to 0.322, positive in 100% of splits
+
+universities in the index matched to ETER: 629
+metrics kept for the overlay score: ['eufp_per_acad', 'third_party_share', 'private_share', 'phd_per_acad', 'erc_per_100_acad', 'patents_per_100_acad', 'students_per_acad']
+
+=== European universities on the materials screen, with ETER funding signals ===
+                                               name        country  price_rank   SVS  EU_overlay  EU_funded_labs  erc_grants  eufp_projects  company_share_of_eufp  budget_per_acad  phd_per_acad  data_year
+           Ecole Polytechnique Fédérale de Lausanne    Switzerland        35.0 76.48       76.19           80.00        59.0          272.0                   0.57        407287.28          0.55       2024
+                  Chalmers University of Technology         Sweden       202.0 75.64       88.10           84.70        18.0          199.0                   0.72        222771.61          0.44       2023
+                               Linköping University         Sweden       304.0 75.32       51.19           48.18        11.0           86.0                   0.73        202404.32          0.42       2023
+                                  Aarhus University        Denmark       113.0 73.61       57.14           50.00        44.0          352.0                   0.60        171893.82          0.28       2024
+                    Queen Mary University of London United Kingdom       137.0 73.59       73.91           55.38        20.0           66.0                   0.52        259204.92          0.43       2023
+                               Newcastle University United Kingdom       160.0 72.38       79.27           58.36         7.0          117.0                   0.69        219806.54          0.63       2023
+Universitat Politècnica de Catalunya, BarcelonaTech          Spain       455.0 71.87       73.88           84.15        12.0          179.0                   0.83              NaN          0.50       2024
+                           University of Birmingham United Kingdom        87.0 71.20       84.16           64.32        27.0          166.0                   0.56        247079.49          0.73       2023
+     Norwegian University of Science and Technology         Norway       245.0 70.93       57.14           52.00        20.0          233.0                   0.71        147805.60          0.61       2023
+                            University of Groningen    Netherlands       124.0 70.81       39.29           56.67        38.0          184.0                   0.54        394410.62          0.25       2023
+                                   Ghent University        Belgium       116.0 70.80       58.57           45.11        75.0          352.0                   0.62        329602.02          0.60       2023
+                               University of Galway        Ireland       307.0 70.67       52.08           53.33        14.0          140.0                   0.67        202340.99          0.43       2023
+                   University of the Basque Country          Spain       645.0 69.68       71.43           53.17        10.0          109.0                   0.63              NaN          0.77       2024
+                             University of Limerick        Ireland       410.0 68.87       37.50           49.72         8.0           56.0                   0.46        291570.61          0.75       2023
+                    Technical University of Denmark        Denmark       130.0 68.54       83.33           73.33        51.0          409.0                   0.71        187306.09          0.35       2024
+                                     Ulm University        Germany       464.0 67.74       78.15           70.67         7.0           63.0                   0.73        202123.19          1.15       2023
+                                     Université PSL         France        46.5 66.16       48.94           17.24         1.0            9.0                    NaN         26105.63          0.09       2023
+                            University of Liverpool United Kingdom       154.0 66.09       73.91           61.77        12.0           73.0                   0.74        231696.00          0.65       2023
+                              Cumhuriyet University         Turkey      1758.5 64.44       43.98           61.97         0.0            5.0                    NaN              NaN          0.21       2024
+                     Delft University of Technology    Netherlands        49.0 64.33       79.76           60.83        57.0          439.0                   0.70        338027.58          0.40       2023
+                            Ruhr-Universität Bochum        Germany       313.0 63.89       56.58           48.18        29.0           81.0                   0.43        183632.49          0.73       2023
+                 Georg-August-Universität Göttingen        Germany       175.0 63.89       57.98           59.34        12.0           63.0                   0.54        200569.20          1.05       2023
+                           Montanuniversität Leoben        Austria       781.0 63.60       87.18           72.31         6.0           40.0                   0.70        329442.68          0.43       2024
+                 Eindhoven University of Technology    Netherlands       144.0 63.47       83.33           64.17        36.0          251.0                   0.76        334107.94          0.49       2023
+                    Gdańsk University of Technology         Poland       880.0 62.57       70.37           78.99         0.0           16.0                   1.00        151582.02          0.34       2022
+                              University of Coimbra       Portugal       325.0 61.96       89.80           75.24        11.0           95.0                   0.54        184896.12          1.33       2023
+                  KTH Royal Institute of Technology         Sweden       103.0 61.50       64.29           90.00        22.0          252.0                   0.78        227216.87          0.51       2023
+                                 Cardiff University United Kingdom       208.0 60.55       69.18           44.74        11.0           74.0                   0.61        204197.48          0.46       2023
+                     Technical University of Madrid          Spain       574.0 59.93       58.78           74.39         5.0          208.0                   0.90              NaN          0.53       2024
+                    Kaunas University of Technology      Lithuania       784.0 59.69       70.00           78.00         0.0           43.0                   0.86        236670.07          0.30       2023
+                   Technische Universität Darmstadt        Germany       235.0 59.35       64.43           66.05        23.0           95.0                   0.66        197585.49          0.19       2023
+             Ludwig-Maximilians-Universität München        Germany        43.0 58.42       63.73           58.50       107.0          245.0                   0.37        180758.23          0.61       2023
+                     Katholieke Universiteit Leuven        Belgium        58.0 57.78       80.00           67.33        77.0          548.0                   0.65        406585.32          0.61       2023
+                          University of Southampton United Kingdom       136.0 57.38       82.76           72.18        15.0           98.0                   0.70        273262.80          0.83       2023
+                              University of Münster        Germany       233.0 57.20       41.04           63.00        19.0           82.0                   0.61        178182.58          0.93       2023
+                              University of Antwerp        Belgium       254.0 55.52       47.14           36.67        24.0          174.0                   0.53        338509.04          0.60       2023
+                                 Sabancı University         Turkey       291.0 51.27       93.59           88.40         2.0           28.0                   0.54              NaN          0.83       2024

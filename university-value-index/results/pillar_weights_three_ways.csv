@@ -1,0 +1,9 @@
+,draft_weight_%,pca_variance_weight_%,learned_predictive_weight,learned_t_stat,share_years_same_sign
+quality,30.0,20.6,-0.016,-2.371,0.909
+scale,,10.1,0.061,5.266,1.0
+growth,5.0,19.2,0.02,4.414,1.0
+talent,15.0,12.3,0.0,0.139,0.454
+resources,15.0,14.5,0.014,1.225,0.454
+network,10.0,7.5,-0.002,-0.271,0.818
+outcomes,10.0,4.0,-0.016,-3.598,0.909
+macro,5.0,11.9,0.019,4.872,1.0

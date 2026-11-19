@@ -1,0 +1,4 @@
+# raw downloads (Leiden workbook alone is 678 MB) and derived panels are rebuilt by the scripts
+data/raw/
+data/processed/
+__pycache__/

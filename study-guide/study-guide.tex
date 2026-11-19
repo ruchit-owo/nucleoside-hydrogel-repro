@@ -1,0 +1,2106 @@
+\documentclass[11pt]{report}
+
+% ---------- packages (all standard on Overleaf / TeX Live) ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+
+\graphicspath{{figures/}}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+% ---------- colours ----------
+\definecolor{accent}{HTML}{2B4C6F}
+\definecolor{good}{HTML}{2F6B4F}
+\definecolor{flag}{HTML}{9B3B32}
+\definecolor{amber}{HTML}{8A5A1B}
+\definecolor{codebg}{HTML}{F4F6F8}
+\definecolor{codekw}{HTML}{2B4C6F}
+\definecolor{codecm}{HTML}{6C7783}
+\definecolor{codestr}{HTML}{2F6B4F}
+
+% ---------- callout boxes (optional arg [#1] appends a subtitle) ----------
+\newtcolorbox{intuition}[1][]{colback=accent!6,colframe=accent,boxrule=0.6pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,arc=2pt,
+  title={\textbf{Intuition}\quad #1},fonttitle=\color{white}\bfseries,
+  coltitle=white,colbacktitle=accent}
+\newtcolorbox{analogy}[1][]{colback=good!6,colframe=good,boxrule=0.6pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,arc=2pt,
+  title={\textbf{Analogy}\quad #1},fonttitle=\color{white}\bfseries,
+  coltitle=white,colbacktitle=good}
+\newtcolorbox{pitfall}[1][]{colback=flag!6,colframe=flag,boxrule=0.6pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,arc=2pt,
+  title={\textbf{Pitfall}\quad #1},fonttitle=\color{white}\bfseries,
+  coltitle=white,colbacktitle=flag}
+\newtcolorbox{keyidea}[1][]{colback=amber!8,colframe=amber,boxrule=0.6pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,arc=2pt,
+  title={\textbf{Key formula}\quad #1},fonttitle=\color{white}\bfseries,
+  coltitle=white,colbacktitle=amber}
+\newtcolorbox{takeaway}[1][]{colback=gray!8,colframe=gray!60,boxrule=0.6pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,arc=2pt,
+  title={\textbf{Takeaway}\quad #1},fonttitle=\color{black}\bfseries,
+  coltitle=black,colbacktitle=gray!25}
+
+% ---------- code listing style ----------
+\lstdefinestyle{py}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm}\itshape,
+  stringstyle=\color{codestr},
+  showstringspaces=false,
+  breaklines=true,
+  frame=leftline,
+  framerule=1.2pt,
+  rulecolor=\color{accent},
+  xleftmargin=10pt,
+  numbers=none,
+  aboveskip=8pt,belowskip=8pt,
+}
+\lstset{style=py}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+% ---------- title ----------
+\title{\vspace{-1cm}\textbf{\Huge From Molecules to Honest Predictions}\\[0.5em]
+{\Large A complete, from-scratch study companion to the\\
+nucleoside-hydrogel machine-learning project}}
+\author{Study notes for personal use}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\small\itshape
+This document is a learning companion, not a formal report. It assumes no prior
+machine learning or statistics, builds every idea from the ground up with
+pictures and analogies, and connects each concept back to the actual code and
+figures of the project. Read it front to back the first time; afterwards use the
+table of contents and the glossary at the end as a reference. Coloured boxes flag
+the three things worth pausing on: the \textbf{\color{accent}intuition} behind a
+method, an everyday \textbf{\color{good}analogy}, and the \textbf{\color{flag}pitfall}
+that makes the idea matter.
+\end{minipage}
+\end{center}
+
+\tableofcontents
+
+% =====================================================================
+\part{The problem, in plain words}
+% =====================================================================
+
+\chapter{What are we actually trying to do?}
+
+\section{The one-sentence version}
+
+The whole project sits on top of a single practical question a chemist might ask:
+\emph{if I draw a new molecule on paper, will it turn water into jelly?} That is
+the entire prediction task. Everything else --- the descriptors, the
+cross-validation, the conformal prediction --- exists only to answer that
+question, and to answer it \emph{honestly}, which turns out to be the hard part.
+
+Let us unpack the jelly.
+
+\section{Hydrogels: jelly, but engineered}
+
+A \textbf{gel} is a strange state of matter: it is mostly liquid, yet it holds
+its shape like a solid. Jelly (the dessert) is water --- often more than 99\% water
+--- that does not flow. What holds the water still is a sparse, three-dimensional
+scaffold of molecules threaded through it, like a microscopic climbing frame that
+the water cannot drain past.
+
+A \textbf{hydrogel} is simply a gel whose liquid is water (\emph{hydro} = water).
+The scaffold can be built in two very different ways:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Covalent (polymer) gels:} long chain molecules chemically bonded
+into a permanent net. Contact-lens material is like this. Strong, but permanent
+--- once formed, it stays.
+\item \textbf{Supramolecular gels:} small molecules that \emph{stack and cling}
+to each other through weak, reversible forces --- hydrogen bonds, $\pi$--$\pi$
+stacking, metal coordination. No permanent chemical bonds form; the molecules
+simply find each other and self-assemble into fibres.
+\end{itemize}
+
+This project is entirely about the second kind. The molecules that do this
+self-assembly are called \textbf{gelators} (a molecule that \emph{gels}). A
+gelator dissolved in hot water, on cooling, may suddenly lock the whole liquid
+into a gel.
+
+\begin{analogy}
+Think of a bowl of cooked spaghetti versus a bowl of dry rice. Rice grains
+(non-gelators) sit as separate particles no matter how you shake them. Spaghetti
+strands (gelator fibres) tangle into a single connected mass that traps everything
+between them. A gelator is a molecule that, given the chance, grows spaghetti-like
+fibres through the water.
+\end{analogy}
+
+\begin{analogy}
+Even closer: Velcro. A single hook does nothing. But many weak hooks, each
+grabbing a loop, together hold firmly --- and you can still peel them apart and
+re-stick them. Supramolecular gelation is Velcro at the molecular scale: many
+individually weak, reversible attractions that collectively immobilise the water.
+\end{analogy}
+
+\section{Nucleosides: the building block we care about}
+
+Of all the molecules that can gel water, this project looks at one family:
+\textbf{nucleosides} and their chemical relatives (\emph{derivatives}).
+
+A nucleoside is a two-part molecule you already half-know from biology:
+
+\begin{itemize}[leftmargin=1.4em]
+\item a \textbf{nucleobase} --- one of the flat, nitrogen-rich rings that spell
+out DNA and RNA: adenine, guanine, cytosine, thymine, uracil;
+\item joined to a \textbf{sugar} --- a five-membered ring (ribose or deoxyribose).
+\end{itemize}
+
+Attach a phosphate group as well and you get a \emph{nucleotide}, the letter of
+the genetic code. Remove the phosphate and you have the nucleoside. So guanosine
+is guanine + ribose; adenosine is adenine + ribose, and so on.
+
+\begin{intuition}
+Why would nucleosides make good gelators? Two reasons, and they will come back
+later as the descriptors the model finds important.
+First, the bases are covered in \textbf{hydrogen-bond donors and acceptors} ---
+N--H groups that reach out and O or N atoms that accept --- so the molecules stick
+to each other in specific, directional ways, exactly the ``many weak hooks'' a
+gel scaffold needs. Second, guanine in particular can stack four-at-a-time into a
+flat square called a \textbf{G-quartet}, often held together by a metal ion (Na$^+$,
+K$^+$) sitting in the middle. Stack the quartets and you get a long fibre. This is
+why so many of the gelators in the dataset are guanosine relatives, and why many
+of them need a particular salt to gel.
+\end{intuition}
+
+A \textbf{derivative} just means ``the same core molecule with something changed'':
+an extra --OH here, an --NH$_2$ swapped for an --H there, a chlorine added, the
+sugar modified. The 71 molecules in the dataset are guanosine, adenosine,
+cytidine, uridine and thymidine together with dozens of such modified versions.
+Small changes to the structure can flip a gelator into a non-gelator, and that is
+precisely what makes prediction hard and interesting.
+
+\section{Why prediction is hard, and why a chemist would want it}
+
+Discovering a new gelator has historically been luck. You synthesise a molecule
+for some other reason, notice it accidentally set into a gel, and write it up.
+There is no reliable pen-and-paper rule of the form ``if the molecule has property
+X it will gel.'' Gelation is an \emph{emergent} property: it depends on how
+millions of copies of a molecule interact collectively, which is far removed from
+anything you can read directly off the single-molecule structure.
+
+\begin{analogy}
+Predicting gelation from structure is like predicting whether a crowd will form
+an orderly queue or a chaotic crush, given only a photograph of one person. The
+behaviour lives in the interactions, not in the individual. Machine learning is
+being asked to guess the crowd behaviour from features of the individual --- an
+inherently noisy, indirect task.
+\end{analogy}
+
+If a model could rank candidate molecules by their probability of gelling, a
+chemist could test the top of the list first and skip the synthesis of thousands
+of unlikely ones. Even a mediocre model that is \emph{right more often than
+chance} saves real laboratory time and money. Note the modest bar: we do not need
+a perfect oracle, just something better than guessing. Keep that bar in mind ---
+half of this project is about measuring, honestly, how far above that bar the
+model truly sits.
+
+\begin{takeaway}
+The task: predict a collective, emergent property (gelation) of a molecule from
+its individual structure. The payoff: a ranked shortlist that saves lab effort.
+The bar: beat random guessing by enough to be useful. The difficulty: the signal
+is weak, the data are few, and --- as we will see --- it is dangerously easy to
+fool yourself into thinking you have done better than you have.
+\end{takeaway}
+
+\chapter{What is machine learning, from zero?}
+
+Before any chemistry-specific detail, we need the machine-learning vocabulary,
+because the entire project is a machine-learning story wearing a chemistry coat.
+
+\section{Learning from examples}
+
+Ordinary programming is a list of instructions: \emph{do this, then this}. Machine
+learning flips that around. Instead of writing the rule, you show the computer
+many \textbf{examples} of inputs paired with the correct answer, and a learning
+algorithm searches for a rule that reproduces those answers and --- crucially ---
+generalises to new inputs it has never seen.
+
+\begin{analogy}
+Teaching by rules is telling a child ``a dog has four legs, fur, a tail, and
+barks.'' Machine learning is showing the child a thousand photos labelled ``dog''
+or ``not dog'' and letting them form their own sense of dogness. The second
+approach handles the three-legged dog and the barking fox that no tidy rule
+anticipated --- but it can also pick up on accidents in the photos (every dog
+photo happened to have grass) that have nothing to do with dogs. That failure mode
+is the villain of this entire project; hold onto it.
+\end{analogy}
+
+\section{The four words: features, label, model, prediction}
+
+\begin{itemize}[leftmargin=1.4em]
+\item A \textbf{label} (or target) is the answer we want to predict. Here it is
+binary: \emph{gelator} or \emph{non-gelator}. We encode these as $1$ and $0$.
+\item \textbf{Features} are the numbers describing each example that the model is
+allowed to look at. A molecule is not a number, so we must \emph{convert} each
+molecule into a list of numbers --- that conversion is the job of ``molecular
+descriptors,'' the subject of the next part.
+\item A \textbf{model} is the rule, with adjustable internal numbers
+(\emph{parameters}), that maps features to a predicted label.
+\item \textbf{Training} (or fitting) is the process of adjusting those parameters
+so the model's predictions match the known labels on the example data.
+\item A \textbf{prediction} is what the trained model outputs for a new molecule:
+usually a \emph{probability} between 0 and 1 that it is a gelator.
+\end{itemize}
+
+Because the labels are known during training, this is called \textbf{supervised}
+learning --- a supervisor (the dataset) tells the model the right answer for each
+training example. Because the label is a category rather than a number, it is a
+\textbf{classification} problem (as opposed to \emph{regression}, which predicts
+a continuous number).
+
+\section{The shape of the data}
+
+Almost every supervised-learning dataset is a table. Rows are examples; columns
+are features; one special column is the label.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+molecule & feature 1 & feature 2 & \dots & label \\
+\midrule
+guanosine        & 283.2 & 4 & \dots & 1 (gelator) \\
+5-fluorouridine  & 262.2 & 3 & \dots & 0 (non-gelator) \\
+\dots            & \dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In this project the table has \textbf{71 rows} (molecules) and, before any
+trimming, \textbf{4175 feature columns} (descriptors). Sit with those two numbers
+for a moment, because their ratio is the source of nearly every difficulty to
+come.
+
+\begin{pitfall}
+71 examples described by 4175 numbers is a deeply lopsided table: vastly more
+columns than rows. With so many features and so few examples, a model can almost
+always find some combination of columns that perfectly separates these particular
+71 molecules \emph{by luck}, the way 4175 random lottery tickets will include one
+that matches any given draw. That accidental separation looks like knowledge but
+is memorised noise. Recognising and defeating this illusion is, in one sentence,
+what the ``honest evaluation'' half of the project is about.
+\end{pitfall}
+
+\begin{takeaway}
+Machine learning = learn a rule from labelled examples that generalises to new
+ones. The data is a table of features (inputs) and a label (answer). Our table is
+71 molecules $\times$ 4175 features with a 0/1 gelation label --- few rows, many
+columns, which is fertile ground for self-deception.
+\end{takeaway}
+
+% =====================================================================
+\part{Turning molecules into numbers}
+% =====================================================================
+
+\chapter{SMILES: a molecule as a line of text}
+
+A model eats numbers, but before numbers we need the computer to know the
+molecule's structure at all. The universal way to write a molecule as plain text
+is \textbf{SMILES} (Simplified Molecular-Input Line-Entry System). It is a small
+language whose sentences are molecules.
+
+The rules, in miniature:
+\begin{itemize}[leftmargin=1.4em]
+\item Atoms are their element letters: \code{C} carbon, \code{O} oxygen, \code{N}
+nitrogen. Hydrogens are usually implied (carbon fills its spare bonds with H
+automatically).
+\item Bonds between adjacent atoms are implied single; \code{=} is a double bond,
+\code{\#} a triple.
+\item Branches are in parentheses: \code{CC(=O)O} is acetic acid --- a carbon,
+bonded to a carbon that has a double-bonded O (the branch) and a single-bonded O.
+\item Rings are opened and closed with matching digits: \code{C1CCCCC1} is a
+six-carbon ring (the \code{1} marks where the ring closes).
+\item Lower-case letters (\code{c}, \code{n}, \code{o}) mean aromatic atoms --- the
+flat, electron-sharing rings like benzene or a nucleobase.
+\end{itemize}
+
+So the string \code{Nc1ncnc2c1ncn2C1OC(CCl)C(O)C1O} is a real molecule from the
+screening set (a chloro-adenosine). You do not need to parse it by eye; software
+does. The point is that \textbf{every molecule in the project starts life as one
+of these strings}, and every downstream number is computed from it.
+
+\begin{intuition}
+SMILES is to a molecule what a written recipe is to a dish: a compact, unambiguous
+set of instructions from which the full structure can be rebuilt. Two chemists
+(or two programs) reading the same SMILES will draw the same molecule. This is why
+the dataset stores molecules as SMILES --- they are exact, tiny, and machine-readable.
+\end{intuition}
+
+\begin{intuition}[Canonical SMILES]
+The same molecule can be written as several different valid SMILES strings, just
+as a recipe can list its steps in different orders. To compare or de-duplicate
+molecules we first convert each to a single agreed form, the \textbf{canonical
+SMILES}, using a fixed algorithm (the project uses RDKit for this). The Phase 0
+check that ``molecular weight matches for all 71 molecules'' quietly relied on
+canonicalising first, so that structure and descriptor row line up.
+\end{intuition}
+
+\chapter{Molecular descriptors: measuring a molecule}
+
+A \textbf{molecular descriptor} is a single number computed from the structure
+that captures some property. Molecular weight is a descriptor. So is ``number of
+nitrogen atoms,'' ``number of rotatable bonds,'' ``surface area contributed by
+positively-charged regions,'' and thousands of more abstract quantities.
+
+The original paper used commercial software called \textbf{alvaDesc}%
+\footnote{A.~Mauri, ``alvaDesc: A tool to calculate and analyze molecular
+descriptors and fingerprints,'' in \emph{Ecotoxicological QSARs}, Springer, 2020,
+pp.~801--820. The like-for-like screening arm of this project computed descriptors
+with alvaDesc~3.0.16 under an academic trial licence.} to compute
+\textbf{5666} descriptors per molecule. Think of it as handing each molecule to a
+machine that measures it 5666 different ways --- size, shape, charge distribution,
+counts of every kind of atom and bond, indices summarising the connectivity graph,
+and more.
+
+\begin{analogy}
+Describing a person to a computer, you cannot hand it the person; you hand it
+measurements: height, weight, age, shoe size, resting heart rate, kilometres run
+per week. Molecular descriptors are the molecule's version of that measurement
+sheet. Some measurements are obvious and interpretable (height = molecular
+weight); many are abstract graph-theory quantities with names like
+\code{VE1sign\_Dz(v)} that no chemist reads intuitively but that still capture
+something real about shape or electron distribution.
+\end{analogy}
+
+Descriptors fall into loose families, several of which will reappear as
+``important'' features:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Constitutional}: simple counts --- atoms, bonds, rings, molecular
+weight.
+\item \textbf{Topological / connectivity indices}: numbers summarising the shape
+of the bonding graph (how branched, how compact).
+\item \textbf{P\_VSA-type}: how much molecular surface area falls into bins of a
+property such as partial charge or lipophilicity --- e.g.\ ``surface area from
+strongly positive regions.''
+\item \textbf{Pharmacophore / CATS2D}: counts of pairs of features (a donor and an
+acceptor, say) at a given distance apart --- a fingerprint of interaction potential.
+\item \textbf{Atom-centred fragments (H-052, C-016, \dots)}: counts of specific
+local environments, e.g.\ hydrogens attached to particular kinds of carbon.
+\end{itemize}
+
+\begin{intuition}
+Notice that the descriptor families the model later leans on --- P\_VSA charge
+descriptors, hydrogen-bonding fragment counts, donor/acceptor pharmacophore pairs
+--- are exactly the ones that would plausibly matter for gelation, since gelation
+is driven by hydrogen bonding and charge. The chemistry and the statistics are
+quietly agreeing. We will nonetheless have to be careful (Part~\ref{part:sens})
+about how much to trust the \emph{specific} descriptors the model picks, because
+picking them from 4175 candidates on 71 molecules is itself a lottery.
+\end{intuition}
+
+\section{Why 5666 became 4175}
+
+Some descriptors cannot be computed for some molecules (a shape index for a
+molecule with no ring, say) and come out blank. A column that is blank for many
+molecules is useless, so every descriptor with any missing value across the 71
+molecules was dropped, leaving \textbf{4175}. This is the raw feature table the
+rest of the project works from.
+
+\begin{keyidea}
+The data matrix is written $X$, of size $n \times p$: here $n=71$ rows (molecules)
+and $p=4175$ columns (descriptors). The label vector is $y$, length $71$, each
+entry $0$ or $1$. Every method in the project is a way of turning $(X, y)$ into a
+prediction rule, or of measuring how good that rule really is.
+\end{keyidea}
+
+\chapter{Fingerprints: the other way to numberise a molecule}
+
+Descriptors are one route from structure to numbers. \textbf{Fingerprints} are the
+other, and Part~\ref{part:sens} pits them against each other. The idea is different
+and worth understanding, because it is used both as an alternative representation
+and as the basis of the ``structural distance'' that becomes the hero of the
+uncertainty analysis.
+
+A fingerprint is a long row of bits (0s and 1s), where each bit answers a yes/no
+question about the presence of some small substructure. \textbf{Extended
+Connectivity Fingerprints (ECFP4)}, the most common kind, are built like this:
+
+\begin{enumerate}[leftmargin=1.4em]
+\item Look at each atom and its immediate surroundings out to a fixed radius (for
+ECFP4, radius 2 bonds).
+\item Turn each such local neighbourhood into a number by a hash function.
+\item Set the corresponding bit (out of, say, 2048 bits) to 1.
+\end{enumerate}
+
+The result is a 2048-bit barcode. Two molecules that share many local
+substructures share many set bits.
+
+\begin{analogy}
+A fingerprint is a molecule's ``ingredient checklist.'' Imagine every possible
+small molecular fragment is a pantry item; the fingerprint ticks the boxes for the
+fragments this molecule contains. Two recipes with many shared ticked boxes use
+similar ingredients --- they are structurally similar, even if you never wrote down
+a single continuous descriptor like molecular weight.
+\end{analogy}
+
+The project computes several fingerprint flavours (ECFP4, ECFP6 with a larger
+radius, MACCS keys which use 166 hand-chosen fragment questions, atom-pair, and
+the RDKit topological fingerprint) and several descriptor sets (RDKit's own
+$\sim$200 descriptors, Mordred's $\sim$1600). All are just different measurement
+sheets for the same molecules.
+
+\section{Tanimoto similarity: how alike are two molecules?}
+\label{sec:tanimoto}
+
+Once molecules are fingerprints, comparing them becomes counting shared bits. The
+standard measure is the \textbf{Tanimoto similarity} (also called Jaccard
+similarity for sets):
+
+\begin{keyidea}
+For two fingerprints $A$ and $B$,
+\[
+T(A,B) \;=\; \frac{|A \cap B|}{|A \cup B|}
+\;=\; \frac{\text{bits set in \emph{both}}}{\text{bits set in \emph{either}}}.
+\]
+$T=1$ means identical fingerprints; $T=0$ means no shared substructure at all. A
+value of, say, $0.4$ means the two molecules share about 40\% of the fragments
+that appear in at least one of them.
+\end{keyidea}
+
+\begin{intuition}
+Tanimoto asks ``of everything either molecule has, what fraction do they have in
+common?'' The denominator (the union) is important: it stops a molecule from
+scoring highly just by having lots of fragments. Two big molecules that each have
+many fragments but few shared ones score low, correctly.
+\end{intuition}
+
+This single number does enormous work later. The project's most useful measure of
+``is this new molecule unlike anything the model was trained on?'' is
+\emph{one minus the largest Tanimoto similarity to any training molecule}. If even
+the most similar training molecule is only 0.4 similar, the new molecule is
+structurally novel, and --- as Part~\ref{part:unc} shows --- the model's confidence
+about it should be treated with suspicion.
+
+\begin{takeaway}
+Three routes from a molecule to numbers: SMILES (exact text form) $\to$ descriptors
+(continuous measurements, e.g.\ alvaDesc's 4175) or fingerprints (bit-vector
+ingredient checklists, e.g.\ ECFP4). Tanimoto similarity turns two fingerprints
+into one number measuring structural overlap; its complement, ``novelty,'' will
+be the key to knowing when \emph{not} to trust the model.
+\end{takeaway}
+
+% =====================================================================
+\part{Machine-learning foundations, built from scratch}
+% =====================================================================
+
+\chapter{The models: four ways to draw a boundary}
+
+A classifier's job is to divide the feature space into ``gelator'' and
+``non-gelator'' regions. Four algorithms appear in the project. You do not need
+their full mathematics, but you should understand the shape of each, because their
+behaviour on 71 molecules is very telling.
+
+\section{Logistic regression (the winner)}
+
+Logistic regression is the simplest and, on this dataset, the best. It draws a
+single straight boundary (a flat plane in high dimensions) and turns distance from
+that boundary into a probability.
+
+Mechanically: it takes a weighted sum of the features, $z = w_1 x_1 + w_2 x_2 +
+\dots + b$, where the weights $w$ are the parameters learned during training. Then
+it squashes $z$ through the \textbf{sigmoid} (logistic) function to get a
+probability:
+
+\begin{keyidea}
+\[
+p(\text{gelator}) \;=\; \sigma(z) \;=\; \frac{1}{1 + e^{-z}}, \qquad
+z = b + \sum_{j} w_j x_j .
+\]
+$\sigma$ maps any real number to $(0,1)$: large positive $z \to p\approx 1$, large
+negative $z \to p \approx 0$, and $z=0 \to p=0.5$. The learned weights $w_j$ say how
+much each descriptor pushes toward ``gelator'' (positive) or away (negative).
+\end{keyidea}
+
+\begin{analogy}
+Logistic regression is a points system, like a simple medical risk score. Each
+feature adds or subtracts points ($w_j x_j$); add them up ($z$); a lookup table
+(the sigmoid) turns the total into a probability. Its virtue is exactly this
+simplicity: with only 71 examples, a method that can only draw one straight line
+has little room to fool itself. A more flexible method has enough freedom to
+memorise the 71 points and learn nothing general.
+\end{analogy}
+
+\begin{intuition}[Why the sign of a weight is the ``feature importance'']
+Because $z$ is just a weighted sum, the weight $w_j$ \emph{is} descriptor $j$'s
+influence: a large positive weight means ``more of this descriptor $\to$ more
+likely to gel.'' The paper reads its 24 weights as feature importances, which is
+legitimate for a linear model --- but Part~\ref{part:sens} shows the \emph{choice}
+of which 24 descriptors is unstable, so the interpretation must be handled with
+care.
+\end{intuition}
+
+\subsection{Regularisation and the parameter $C$}
+
+Left alone, logistic regression on 4175 features and 71 rows would make the
+weights huge to fit every point --- classic overfitting (next chapter).
+\textbf{Regularisation} adds a penalty for large weights, keeping the boundary
+gentle. The strength is controlled by a number $C$: small $C$ = strong penalty =
+simpler, flatter model; large $C$ = weak penalty = the model is freer to contort.
+Finding a good $C$ is the one genuinely important tuning decision for this model,
+and (as a project bug showed) the \emph{only} one that actually did anything.
+
+\section{Decision tree: a flowchart}
+
+A \textbf{decision tree} classifies by asking a sequence of yes/no questions:
+``is descriptor 12 above 0.3? if yes, is descriptor 44 below 5? \dots'' until it
+reaches a leaf that says gelator or not. Training chooses which questions, in which
+order, to best separate the training labels.
+
+\begin{analogy}
+A decision tree is the ``choose your own adventure'' or the airport-security
+flowchart of classifiers. Very easy to read. But a deep enough tree can ask so
+many questions that it isolates every training molecule into its own leaf ---
+memorising rather than learning. On 71 molecules that happens fast.
+\end{analogy}
+
+\section{Random forest and XGBoost: crowds of trees}
+
+A single tree is unstable. \textbf{Random forest} builds hundreds of different
+trees (each on a random subset of data and features) and lets them vote.
+\textbf{XGBoost} (gradient boosting) builds trees in sequence, each new tree
+correcting the previous ones' mistakes. Both are powerful on large datasets.
+
+\begin{pitfall}
+Random forest and XGBoost are the strongest algorithms here in raw capacity, yet
+in the project they \emph{lose} to plain logistic regression on almost every
+representation. This is not a bug; it is the small-data lesson. Powerful,
+flexible models need many examples to constrain them. With 71 molecules, their
+flexibility becomes a liability --- more capacity to fit noise. ``Use the simplest
+model that works'' is not a platitude here; it is what the numbers say.
+\end{pitfall}
+
+\chapter{Overfitting: the original sin}
+
+Everything hard about this project traces back to one phenomenon.
+
+\textbf{Overfitting} is when a model learns the training examples \emph{too} well
+--- including their noise and accidents --- and therefore fails on new data. It has
+memorised the answers instead of learning the pattern.
+
+\begin{analogy}
+A student who memorises the answers to last year's exam paper will score 100\% on
+that paper and fail this year's. They learned the paper, not the subject.
+Overfitting is a model memorising the paper. Every technique in the next two
+chapters --- train/test splits, cross-validation, regularisation --- exists to catch
+or prevent this one failure.
+\end{analogy}
+
+\begin{intuition}[Why our data invites it]
+Recall $71$ rows, $4175$ columns. With more knobs (features) than examples, the
+model can always dial in a combination that nails the training set exactly. The
+danger is not hypothetical here; it is the default. So we can never judge the
+model on the data it was trained on --- that score is meaningless. We must always
+test on data the model has not seen. How we do that, correctly, is the whole
+ballgame.
+\end{intuition}
+
+\chapter{Measuring honestly: train/test and cross-validation}
+
+\section{The held-out test set}
+
+The basic idea: hide some data during training, then test on it. If the model
+memorised, it will do well on what it saw and badly on what it did not, and the
+hidden test reveals the gap.
+
+\begin{analogy}
+Set aside some exam questions the student never sees while studying. Their score on
+those unseen questions estimates real understanding. Their score on the questions
+they studied tells you nothing.
+\end{analogy}
+
+\section{$k$-fold cross-validation}
+
+With only 71 molecules, hiding, say, 20 of them wastes a quarter of your precious
+data and gives a noisy estimate that depends on \emph{which} 20 you hid.
+\textbf{$k$-fold cross-validation} squeezes more out of small data:
+
+\begin{enumerate}[leftmargin=1.4em]
+\item Split the data into $k$ equal parts (``folds''); the project uses $k=5$.
+\item Hold out fold 1, train on folds 2--5, test on fold 1. Record the score.
+\item Hold out fold 2, train on the rest, test on fold 2. And so on, $k$ times.
+\item Average the $k$ scores.
+\end{enumerate}
+
+Every molecule is used for testing exactly once and for training $k-1$ times.
+
+\begin{analogy}
+Five mock exams, each hiding a different fifth of the question bank. Everyone gets
+tested on every question (once), and you average five scores instead of trusting
+one. More robust, and no data wasted.
+\end{analogy}
+
+\textbf{Stratified} $k$-fold keeps the gelator:non-gelator ratio the same in every
+fold (else a fold might contain all gelators by chance). \textbf{Repeated}
+cross-validation runs the whole thing several times with different random splits
+and averages --- the project uses $5$ folds repeated $10$ times, giving $50$
+scores. That reduces the luck-of-the-split noise.
+
+\begin{keyidea}[The majority-class baseline]
+Before celebrating any accuracy, compare it to the dumbest possible model: always
+predict the more common class. With 38 gelators of 71, always guessing ``gelator''
+is right $38/71 = 0.535$ of the time. \textbf{0.535 is the number every accuracy in
+this project must beat to mean anything.} The paper never states it; the honest
+re-analysis puts it front and centre.
+\end{keyidea}
+
+\begin{pitfall}[The subtle hole that this whole project exploits]
+Cross-validation only tells the truth if the held-out fold is \emph{truly} unseen
+--- unseen by \emph{every} step that used the labels, not just the final model fit.
+If you looked at all 71 labels to \emph{choose your features} before splitting,
+then every fold's ``test'' molecules already influenced the model through that
+choice. The test is contaminated. This is \textbf{data leakage}, and it is the
+central subject of Part~\ref{part:leak}. Hold the thought: \emph{feature selection
+is part of the model and must happen inside the fold.}
+\end{pitfall}
+
+\chapter{Metrics: the many ways to score a classifier}
+
+A single number rarely tells the whole story. The project reports several; here is
+what each means and when it matters.
+
+\section{The confusion matrix}
+
+Every prediction on a test molecule falls into one of four boxes:
+
+\begin{center}
+\begin{tabular}{l cc}
+\toprule
+ & predicted gelator & predicted non-gelator \\
+\midrule
+actually gelator      & True Positive (TP)  & False Negative (FN) \\
+actually non-gelator  & False Positive (FP) & True Negative (TN) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every metric below is built from these four counts.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Accuracy} $= \dfrac{TP+TN}{\text{all}}$: fraction correct overall.
+Simple, but misleading when classes are imbalanced or when one error type matters
+more.
+\item \textbf{Precision} $= \dfrac{TP}{TP+FP}$: of the molecules called gelators,
+how many really are? High precision = few false alarms.
+\item \textbf{Recall} (sensitivity) $= \dfrac{TP}{TP+FN}$: of the real gelators, how
+many did we catch? High recall = few misses.
+\item \textbf{F1 score} $= \dfrac{2\cdot \text{precision}\cdot \text{recall}}{\text{precision}+\text{recall}}$:
+the harmonic mean, a single number balancing the two.
+\end{itemize}
+
+\begin{analogy}
+Precision vs recall is the fisherman's net trade-off. A huge net (call everything
+a gelator) catches every fish --- high recall --- but also boots, seaweed, and tin
+cans --- low precision. A tiny net catches only sure things --- high precision --- but
+misses many fish --- low recall. F1 rewards nets that balance both. The paper's model
+has very high recall (0.95) but modest precision (0.66): it rarely misses a gelator
+but raises many false alarms --- a big net.
+\end{analogy}
+
+\section{ROC and AUC: judging the ranking, not the threshold}
+
+A classifier outputs a \emph{probability}; turning it into a yes/no needs a
+threshold (default 0.5). Accuracy depends on where you put that threshold. But
+often what matters is whether the model \emph{ranks} gelators above non-gelators,
+regardless of threshold.
+
+The \textbf{ROC curve} sweeps the threshold from 0 to 1 and plots, at each setting,
+the true-positive rate against the false-positive rate. The \textbf{AUC} (Area
+Under this Curve) summarises it in one number:
+
+\begin{keyidea}
+$\text{AUC}$ = the probability that a randomly chosen gelator is ranked (scored)
+higher than a randomly chosen non-gelator.
+\[
+\text{AUC} = 0.5 \;\Rightarrow\; \text{ranking no better than a coin toss};\qquad
+\text{AUC} = 1.0 \;\Rightarrow\; \text{perfect ranking}.
+\]
+\end{keyidea}
+
+\begin{intuition}[Why AUC is the sharper witness here]
+Accuracy on 71 molecules is coarse --- each molecule is worth 1.4 percentage
+points, and the number jumps around. AUC uses the full ranking of all molecules,
+so it is smoother and more informative, and its ``no-skill'' value (0.5) is exact
+and threshold-free. That is why, when the honest accuracy's confidence interval
+sprawls below baseline but the AUC sits cleanly at 0.74, we trust the AUC's verdict
+that the model has real signal. Two metrics, two resolutions; AUC sees what accuracy
+blurs.
+\end{intuition}
+
+\begin{takeaway}
+Accuracy = fraction right (compare to 0.535 baseline). Precision/recall/F1 =
+false-alarm vs miss trade-off (this model: few misses, many false alarms). AUC =
+quality of the ranking, threshold-free, 0.5 = chance. When metrics disagree, ask
+what each is measuring; here AUC is the more reliable read on whether the model
+knows anything.
+\end{takeaway}
+
+\chapter{Hyperparameters and how they are tuned}
+
+A model has two kinds of numbers. \textbf{Parameters} (the weights $w$) are learned
+from data during training. \textbf{Hyperparameters} are set \emph{before} training
+and control how learning happens --- the regularisation $C$, a tree's maximum depth,
+the number of trees. They are the dials on the machine, not the readings.
+
+\begin{analogy}
+Baking bread: the parameters are how the dough turns out; the hyperparameters are
+the oven temperature and time you chose beforehand. You cannot read the ideal
+temperature off the dough; you try several and keep the best loaf. Tuning
+hyperparameters is trying several oven settings.
+\end{analogy}
+
+The project tunes hyperparameters with \textbf{Optuna}, a library that searches
+cleverly rather than trying every combination. It uses \emph{Bayesian
+optimisation}: try a few settings, build a rough map of ``which regions look
+promising,'' and spend the next tries where the map is most hopeful. It runs 100
+such trials per model.
+
+\begin{pitfall}[Two of the three tuned dials were disconnected]
+An early discovery: the paper's logistic-regression search tuned three
+hyperparameters, but two of them did nothing. \code{l1\_ratio} only has an effect
+with a solver the code did not use, so it was silently ignored; \code{max\_iter}
+was set far higher than the handful of iterations the solver actually needed. The
+software even printed a warning --- which the code suppressed. The model was, in
+truth, tuned on $C$ alone. Harmless to the result, but a clean lesson: read the
+warnings, and know which of your dials are actually wired to something.
+\end{pitfall}
+
+\begin{pitfall}[The winner's curse]
+If you try 100 settings and report the best score, that best is optimistic ---
+even if none of the settings truly helps. The maximum of 100 noisy numbers lands
+above their average by luck alone. So the score you \emph{tuned on} is not a fair
+estimate of performance; you need a fresh, untouched test for that. The paper
+reported the tuning score directly, which is one of the (small) sources of
+optimism the ablation ladder later prices out.
+\end{pitfall}
+
+\chapter{Feature selection: choosing which columns to keep}
+
+With 4175 descriptors and 71 molecules, using every column invites overfitting.
+\textbf{Feature selection} trims the columns down to a manageable, hopefully
+informative few. The paper uses a three-step cascade; understanding each step
+matters because the cascade is both the paper's method and the site of its central
+flaw.
+
+\begin{enumerate}[leftmargin=1.4em]
+\item \textbf{Rank-sum filter (4175 $\to$ 144).} For each descriptor, ask: do
+gelators and non-gelators have noticeably different values? The \textbf{Wilcoxon
+rank-sum test} answers this with a $p$-value (small $p$ = the two groups differ
+more than chance would explain). Keep descriptors with $p<0.05$. This is a
+\emph{univariate} filter --- it judges each descriptor alone.
+\item \textbf{Correlation filter (144 $\to$ 40).} Many surviving descriptors carry
+the same information (molecular weight and number of atoms move together). For each
+pair that is more than 0.8 \textbf{Spearman-correlated} (a rank-based correlation),
+drop one. This removes redundancy.
+\item \textbf{Recursive feature elimination (40 $\to$ 24).} Train the model, find
+the least-useful descriptor, drop it, retrain, repeat, keeping the subset that
+cross-validates best. For logistic regression this lands on 24.
+\end{enumerate}
+
+\begin{intuition}[The rank-sum test in one picture]
+Line up all 71 values of one descriptor from smallest to largest and mark each as
+gelator or non-gelator. If gelators cluster at the high end and non-gelators at the
+low end, the descriptor separates the classes and gets a small $p$-value. If the
+two colours are shuffled together, $p$ is large. The test formalises ``are these
+two groups drawn from noticeably different distributions?'' using only the
+\emph{ranks}, so it does not care about outliers or the exact shape.
+\end{intuition}
+
+\begin{pitfall}[Two flaws hiding in step 1]
+\emph{(i) The multiple-comparisons trap.} Testing 4175 descriptors at $p<0.05$,
+pure chance alone is expected to flag about $4175 \times 0.05 \approx 209$ of them.
+The paper kept 144 --- \emph{fewer} than noise would produce. So step 1, on its
+own, is not evidence of any real signal.
+\emph{(ii) The leak.} This filter reads the labels of all 71 molecules. If it runs
+once before cross-validation, it has used the test folds' answers to pick the
+features. This single step, Part~\ref{part:leak} shows, is responsible for almost
+the entire gap between the honest and reported accuracy.
+\end{pitfall}
+
+We will meet alternative selectors later (LASSO, mutual information, elastic net),
+and find --- surprisingly --- that the paper's rank-sum filter is among the weakest,
+and that not selecting at all (just regularising) does better.
+
+\begin{takeaway}
+Feature selection = trim 4175 columns to a useful few, here via rank-sum filter
+$\to$ correlation filter $\to$ recursive elimination, ending at 24. Two problems
+lurk in step 1: it flags fewer descriptors than chance would, and it peeks at the
+labels of the whole dataset. The second problem is the one that inflates the
+headline number.
+\end{takeaway}
+
+% =====================================================================
+\part{The central flaw: data leakage and honest evaluation}
+\label{part:leak}
+% =====================================================================
+
+\chapter{Data leakage: how a model cheats without anyone lying}
+
+\section{The idea}
+
+\textbf{Data leakage} is when information from the test data sneaks into the
+training process. The model then appears to perform well, but the good score is an
+illusion --- it partly ``knew the answers'' in advance. Nobody cheated on purpose;
+the leak is a plumbing error in how the data flow through the pipeline.
+
+\begin{analogy}
+A teacher writes an exam, then --- while setting it --- glances at the class's answer
+sheets to decide which topics to include. The students then sit the exam and score
+brilliantly. Did they understand the material, or did the exam get shaped around
+what they happened to know? You can no longer tell. The exam is contaminated. That
+is leakage: a step that was supposed to be independent of the test quietly used the
+test's answers.
+\end{analogy}
+
+\section{The specific leak in this project}
+
+Recall the paper's recipe: (1) run the rank-sum filter on all 71 molecules to pick
+144 descriptors; (2) scale; (3) drop correlated descriptors; (4) recursively
+eliminate to 24; \emph{then} (5) cross-validate the model.
+
+Steps 1--4 all look at the labels (or the statistics) of \emph{all 71 molecules},
+including the ones that step 5 later hides as ``test'' folds. So by the time a fold
+is held out for testing, the features have already been chosen using that fold's
+answers. The cross-validation in step 5 is therefore not testing on truly unseen
+data.
+
+\begin{pitfall}[Why filtering before splitting is the leak]
+Picture the rank-sum filter sifting 4175 descriptors for the 144 that best separate
+gelators from non-gelators \emph{across all 71}. Among 4175 candidates, some will
+separate the classes well \emph{by chance on these exact 71 molecules} --- noise
+that happens to line up. Those lucky-noise descriptors get selected. Later, when a
+fold is held out, the model still has those descriptors, and they still ``work'' on
+the held-out fold --- because they were chosen to work on it. The test fold's
+information leaked in through the choice of features. The fix is not subtle: the
+feature selection must be redone inside each fold, seeing only that fold's training
+molecules.
+\end{pitfall}
+
+\section{Nested cross-validation: the honest protocol}
+
+The correct structure puts \emph{every} data-dependent step --- filtering, scaling,
+correlation-dropping, elimination, and hyperparameter tuning --- inside the
+cross-validation loop, so no test fold ever influences them. When you also need to
+tune hyperparameters honestly, you get two nested loops:
+
+\begin{itemize}[leftmargin=1.4em]
+\item an \textbf{outer loop} that holds out a fold purely for measuring
+performance;
+\item an \textbf{inner loop}, run only on the outer loop's training data, that
+chooses features and hyperparameters.
+\end{itemize}
+
+The outer fold is touched exactly once, at the very end, to score. Nothing it
+contains ever informs a choice. This is \textbf{nested cross-validation}, and its
+scores are honest by construction.
+
+\begin{analogy}
+Two sealed envelopes. The inner envelope holds practice questions you may study and
+tune against all you like. The outer envelope is locked in a drawer and opened only
+on exam day to grade you --- never consulted while preparing. Nested CV is that
+discipline enforced in code: the outer fold is the locked drawer.
+\end{analogy}
+
+\begin{takeaway}
+The paper's evaluation is optimistic not because the model is bad but because the
+\emph{measurement} let test information leak in through feature selection. Nested
+cross-validation --- selection and tuning inside the fold, scoring on an untouched
+outer fold --- is the honest ruler. The rest of this part measures how much the
+leak was worth.
+\end{takeaway}
+
+\chapter{Pricing the leak: the ablation ladder}
+
+Knowing the evaluation leaks is qualitative. The project makes it quantitative with
+a clever construction that is worth understanding both as science and as code.
+
+\section{The prefix trick}
+
+The four leaky steps happen in a fixed order: filter $\to$ scale $\to$ correlate
+$\to$ eliminate. That order is the key. Any \emph{prefix} of that sequence can be
+made leaky (fit on all 71 molecules) while the rest stays honest (fit inside the
+fold). By sliding where ``leaky'' ends and ``honest'' begins, one leak is added at
+a time:
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+leaked steps & what the rung measures \\
+\midrule
+none                    & fully honest (nested CV) \\
+filter                  & $+$ the univariate-filter leak \\
+filter, scale           & $+$ the scaler leak \\
+filter, scale, corr.    & $+$ the correlation-filter leak \\
+all four                & $=$ the paper's protocol \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The jump in accuracy from one rung to the next is exactly the price of the leak
+added at that rung.
+
+\begin{intuition}[Why a prefix and not any subset]
+The steps feed into each other --- the scaler acts on the filter's output, the
+correlation filter on the scaled data. You cannot make the scaler leaky without
+also fixing what the filter did before it. So the only clean way to add leaks one
+at a time is in pipeline order: leak the first $k$ steps, keep the rest honest.
+That is why the construction is a \emph{ladder} (ordered rungs), not an arbitrary
+menu.
+\end{intuition}
+
+The code expresses this directly. The leaked prefix is fit once on all the data and
+frozen; the honest remainder runs inside the cross-validation:
+
+\begin{lstlisting}
+def nested_cv(X, y, *, leak_k=0, ...):
+    prefix = _make_prefix()          # [filter, scaler, decorrelator]
+    leaked, honest_fs = prefix[:leak_k], prefix[leak_k:]
+
+    # leak: fit the first leak_k steps on ALL data, transform everything
+    Xf = _fit_prefix(leaked, X, y) if leak_k >= 1 else X
+    if leak_k >= 4:                  # RFE identities chosen on all data too
+        Xf = Xf[_rfe_select(Xf, y, n_features, C=fixed_C)]
+
+    for rep in range(outer_repeats):
+        for tr, te in StratifiedKFold(...).split(Xf, y):
+            # honest steps: fit on the TRAINING fold only
+            fs = _make_prefix()[leak_k:]
+            Xtr_c, Xte_c = Xtr, Xte
+            for s in fs:
+                s.fit(Xtr_c, ytr)              # sees only training molecules
+                Xtr_c, Xte_c = s.transform(Xtr_c), s.transform(Xte_c)
+            ...                                # tune C, fit LR, predict test fold
+\end{lstlisting}
+
+\begin{intuition}[Reading the code]
+\code{leak\_k} is the dial: 0 = nothing leaks, 4 = everything leaks (the paper).
+The leaked steps are fitted \emph{before} the loop on the whole dataset (that is
+the leak). The honest steps are fresh objects fitted \emph{inside} the loop on
+\code{Xtr\_c} --- the training fold --- and then merely \emph{applied} to the test
+fold. That ``fit on train, only transform test'' pattern is the golden rule of
+leak-free pipelines, and the whole ladder is built by choosing how many steps to
+lift out of it.
+\end{intuition}
+
+\section{What the ladder shows}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.86\linewidth]{fig_leak_ladder.pdf}
+\caption{The leak-ablation ladder. Each bar is the cross-validated accuracy when
+the leftmost few pipeline steps are made leaky. The number inside each bar (from
+the second on) is the jump from the previous bar --- the price of the leak just
+added. Dotted line: the paper's reported 0.71. Dashed line: the 0.535 baseline.}
+\label{fig:sg-ladder}
+\end{figure}
+
+Figure~\ref{fig:sg-ladder} is the payoff. Reading it left to right:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Honest = 0.645.} With nothing leaking, the accuracy is 0.645, well
+above the 0.535 baseline but well below the reported 0.71.
+\item \textbf{$+$ filter $= 0.714$ (jump $+0.069$).} Leaking just the univariate
+filter recovers almost the entire gap. This one step is the culprit.
+\item \textbf{scaler ($+0.005$), correlation ($-0.013$), elimination ($+0.016$).}
+The other three leaks are individually tiny; the correlation leak is even slightly
+\emph{anti}-leaky.
+\item \textbf{Winner's curse ($+0.013$).} Reporting the tuning score directly adds
+a last sliver.
+\end{itemize}
+
+\begin{takeaway}
+The 0.71 $\to$ 0.645 gap is not diffuse; it is almost entirely one step ---
+choosing which of 4175 descriptors to keep using all the labels. Naming the culprit
+so precisely is more useful than a vague ``there is leakage,'' and it points to the
+fix: select features inside the fold, or (Part~\ref{part:sens}) do not select at
+all and just regularise.
+\end{takeaway}
+
+\chapter{Is the model real? The permutation test}
+
+The honest accuracy (0.645) has a confidence interval that dips below baseline. So
+a fair sceptic asks: does the model know \emph{anything}, or is 0.645 just luck? The
+\textbf{permutation test} answers this without any new data, and the idea is one of
+the most useful in all of statistics.
+
+\section{The null-hypothesis idea, from scratch}
+
+To argue that a result is real, first imagine a world where it is \emph{not} --- the
+``\textbf{null hypothesis}'': the features carry no information about gelation.
+Then ask: in that null world, how often would I see a result as good as mine by
+chance alone? If almost never, my result is unlikely to be mere luck.
+
+The trick for building the null world here is beautiful in its simplicity:
+\textbf{shuffle the labels}. Randomly reassign the gelator/non-gelator tags to
+molecules. Now, by construction, there is no true relationship between features and
+labels --- any structure the model finds must be noise. Re-run the entire pipeline
+on the shuffled data and record its score. Do this 1000 times. The 1000 scores are
+the \textbf{null distribution}: what performance looks like when there is nothing to
+learn.
+
+\begin{analogy}
+You flip a coin 10 times and get 8 heads. Suspicious? To check, imagine the coin is
+fair (the null world) and simulate 10 flips thousands of times, counting how often
+you get 8+ heads by luck. If that is rare (it is, about 5\%), the coin is probably
+biased. Shuffling labels is the molecular version of ``simulate the fair coin'':
+it manufactures a world with no signal, so you can see how good ``no signal'' looks.
+\end{analogy}
+
+\begin{keyidea}[The $p$-value]
+\[
+p \;=\; \frac{1 + \#\{\text{shuffled runs scoring} \ge \text{the real run}\}}{1 + \text{number of shuffles}}.
+\]
+A small $p$ (say $<0.05$) means the real score would be rare in a no-signal world,
+so the signal is probably real. The ``$+1$''s are a standard guard so $p$ is never
+exactly zero.
+\end{keyidea}
+
+\section{Two things the permutation test reveals}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_permutation_null.pdf}
+\caption{Accuracy under 1000 label shuffles. Green: the honest pipeline's null,
+centred near the 0.535 baseline. Red: the leaky pipeline's null, shifted right ---
+it scores above baseline even on pure noise. Vertical lines: the real (unshuffled)
+scores.}
+\label{fig:sg-perm}
+\end{figure}
+
+\textbf{(1) The honest model is real.} Its observed accuracy (0.649 under this lean
+protocol) beats its shuffled null with $p=0.014$; its AUC (0.750) beats a null that
+sits at exactly 0.500 --- as a no-signal AUC must --- with $p=0.002$. So the model
+genuinely separates gelators from non-gelators, modestly but really. The wide
+accuracy interval reflected the coarseness of accuracy, not an absent effect; the
+permutation test on AUC settles it.
+
+\textbf{(2) The leak, measured a second way.} Look at the red null in
+Figure~\ref{fig:sg-perm}. With labels shuffled --- \emph{no signal by construction}
+--- the leaky pipeline still averages 0.581 accuracy and, in AUC, 0.693. A pipeline
+that leaks can manufacture an apparent AUC of 0.69 out of pure noise. So the paper's
+leaky AUC of 0.84 should be read against a noise floor of 0.69, not the naive 0.5.
+The gap between the red and green nulls ($+0.061$ in accuracy) independently
+confirms the ladder's $+0.069$ for the filter leak. Two completely different methods
+agree on the size of the leak --- the kind of corroboration that makes a finding
+trustworthy.
+
+\begin{intuition}[Why the leaky null sits above baseline]
+This is the whole leakage story in one picture. Even when the labels are random
+noise, the leaky filter still gets to pick, from 4175 descriptors, the handful that
+best ``predict'' those random labels on these 71 molecules --- and then is tested on
+the same molecules. It is grading itself on questions it wrote after seeing the
+(random) answers. So it scores above chance on nothing at all. The honest pipeline,
+denied that peek, correctly scores at chance when there is no signal. The rightward
+shift of the red histogram \emph{is} the leak, drawn.
+\end{intuition}
+
+\begin{takeaway}
+Permutation testing builds a ``no-signal'' world by shuffling labels and asks how
+lucky your real result would have to be. Here it delivers two verdicts: the honest
+model beats chance ($p=0.002$ on AUC), so it is real; and the leaky pipeline beats
+chance even on shuffled labels, so its headline was partly manufactured. The model
+is modest but genuine; the reported numbers were optimistic for reasons now measured
+twice over.
+\end{takeaway}
+
+% =====================================================================
+\part{How much do the choices matter? Sensitivity analyses}
+\label{part:sens}
+% =====================================================================
+
+\chapter{Are the 24 ``important'' descriptors real? (Selection stability)}
+
+The paper interprets its 24 chosen descriptors chemically. That interpretation only
+means something if a slightly different dataset would have chosen roughly the same
+24. If a re-shuffle of the molecules picks a wildly different set, then the specific
+24 are an accident of \emph{these} 71 molecules, not a law of gelation.
+
+\section{The bootstrap: resampling to see the wobble}
+
+How do you find out what would happen with a different dataset when you only have
+one? The \textbf{bootstrap} is the ingenious answer. Make a new pseudo-dataset by
+drawing 71 molecules \emph{with replacement} from your 71 --- so some appear twice,
+some not at all. It is a plausible ``alternative universe'' dataset built from the
+data you have. Do the whole feature selection on it. Repeat 200 times, and watch how
+much the selected set jumps around.
+
+\begin{analogy}
+You cannot re-run history, but you can shuffle a deck made of your own cards. The
+bootstrap re-deals your 71 molecules into 200 new hands (with repeats) and asks
+``how differently would the story turn out?'' If the 24 descriptors are robust, they
+keep reappearing across hands. If they are luck, each hand picks its own favourites.
+\end{analogy}
+
+\section{Measuring agreement: Jaccard and Kuncheva}
+
+Two ways to quantify ``how much do the selected sets overlap across bootstraps.''
+
+\begin{keyidea}
+\textbf{Jaccard index} of two sets: $J = \dfrac{|A\cap B|}{|A\cup B|}$ (the same
+overlap ratio as Tanimoto, \S\ref{sec:tanimoto}). Average it over all pairs of
+bootstrap selections. $1$ = always the same set, $0$ = never any overlap.\\[0.3em]
+\textbf{Kuncheva index}: like Jaccard but \emph{chance-corrected} --- it subtracts
+the overlap you would expect just from two random subsets of the same size drawn
+from 4175 descriptors. $1$ = identical, $0$ = no better than random agreement.
+\end{keyidea}
+
+\begin{intuition}[Why chance-correct]
+If you pick 24 descriptors from 4175 twice at random, you will share a few just by
+luck. Raw overlap therefore looks non-zero even for random selectors. The Kuncheva
+index removes that baseline, so a value near 0 honestly means ``no more consistent
+than random.'' It is the stricter, fairer judge.
+\end{intuition}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.64\linewidth]{fig_selection_stability.pdf}
+\caption{How often each of the paper's 24 descriptors is re-selected across 200
+bootstrap datasets. Green = stable ($\ge 80\%$), blue = moderate ($\ge 50\%$),
+red = rarely re-selected. Only two descriptors clear the green bar.}
+\label{fig:sg-stab}
+\end{figure}
+
+The verdict (Figure~\ref{fig:sg-stab}): mean pairwise Jaccard $=0.20$, Kuncheva
+$=0.32$. Two bootstrap datasets share only about a fifth of their selected
+descriptors. Of the paper's 24, only \textbf{two} reappear in at least 80\% of
+resamples, and nine in at least half.
+
+\begin{takeaway}
+The specific 24 descriptors are largely an artefact of which 71 molecules happened
+to be in the dataset, so reading deep chemical meaning into each one is unsafe.
+There is a consolation, though: the descriptors that \emph{are} stable are the
+interpretable ones --- charge-surface and hydrogen-bonding descriptors --- exactly the
+properties the paper's chemical story invokes. The high-level story (gelation is
+about hydrogen bonding, charge, lipophilicity) survives; the claim that \emph{these
+particular} 24 descriptors are the right handle does not.
+\end{takeaway}
+
+\chapter{Does the choice of selector matter? Does no-selection win?}
+
+Holding the descriptors (alvaDesc) and model (logistic regression) fixed, the
+project swaps only the \emph{selection method} and measures honest AUC. Six
+selectors are compared, including LASSO (which selects by shrinking useless weights
+to exactly zero), mutual information (an information-theoretic relevance score), a
+variance filter, and --- importantly --- \emph{no selection at all} (just a
+regularised model on all 4175 descriptors).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{fig_selector_sensitivity.pdf}
+\caption{Honest AUC for six feature-selection methods. The paper's rank-sum filter
+(red) is among the weakest; LASSO and even using no selection at all score highest.
+The spread across methods (0.13 AUC) is as large as the leakage effect itself.}
+\label{fig:sg-sel}
+\end{figure}
+
+Two lessons from Figure~\ref{fig:sg-sel}:
+
+\begin{itemize}[leftmargin=1.4em]
+\item The selector \emph{does} matter: honest AUC ranges from 0.64 to 0.77, a
+spread as big as the leak.
+\item The paper's rank-sum filter is one of the \emph{worst}. LASSO, elastic net,
+and simply \emph{not selecting} (regularised logistic regression on all 4175
+descriptors) all do better.
+\end{itemize}
+
+\begin{intuition}[Why ``no selection'' can beat selection]
+This feels backwards --- surely trimming noise helps? But regularisation already
+handles noise gracefully: it shrinks useless descriptors' weights toward zero
+without the violence of deleting them, and it does so \emph{inside} the fold, so it
+cannot leak. Hard selection, by contrast, makes an all-or-nothing choice on scant
+data and (in the paper's case) does so with a peek at the labels. The elaborate
+three-step cascade was thus not only the source of the leak; it was a worse tool
+than the humble regulariser it could have replaced. Sometimes the fix for a leaky,
+fragile step is to delete the step.
+\end{intuition}
+
+\chapter{Do fingerprints beat the commercial descriptors? (Representation)}
+
+The paper's descriptors come from alvaDesc, expensive commercial software. Would
+free, open-source representations --- RDKit descriptors, Mordred, the fingerprint
+families of Part II --- do as well? Each is evaluated from its full feature set under
+the same honest nested CV, so alvaDesc gets no head start from pre-selection.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.80\linewidth]{fig_representation_grid.pdf}
+\caption{Best honest AUC for each molecular representation. The commercial alvaDesc
+(dotted line) sits mid-pack; an open 150-descriptor RDKit set and the RDKit
+fingerprint edge ahead. All representations cluster between 0.67 and 0.77.}
+\label{fig:sg-repr}
+\end{figure}
+
+Three findings from Figure~\ref{fig:sg-repr}:
+
+\begin{enumerate}[leftmargin=1.4em]
+\item Fingerprints and simple descriptors \emph{modestly} beat alvaDesc: the top
+two (an RDKit fingerprint, 0.768, and 150 RDKit 2D descriptors, 0.767) both exceed
+alvaDesc's 0.713, which lands sixth.
+\item But the differences are small --- everything sits in 0.67--0.77. No
+representation escapes a ceiling. The representation is \emph{not} the bottleneck.
+\item The best representation is free and interpretable: 150 RDKit descriptors, no
+licence needed. This matters for making new predictions on molecules outside the
+paper's precomputed set.
+\end{enumerate}
+
+\begin{takeaway}
+Swapping in fancier or fingerprint representations buys at most a few points of AUC
+and never breaks 0.77. Since the representation is not the limiting factor, the next
+chapter asks what is --- and the answer is simply the number of molecules. A
+practical bonus: an open-source representation matches the commercial one, so the
+screen can be extended without a licence.
+\end{takeaway}
+
+\chapter{What is the real bottleneck? Learning curves}
+
+A \textbf{learning curve} plots performance against the amount of training data. Its
+shape tells you whether you are limited by your \emph{method} or by your \emph{data}.
+
+The project draws 25 random subsamples at each size $n\in\{20,30,40,50,60,71\}$ and
+evaluates both the honest and the leaky pipeline on each.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_learning_curve.pdf}
+\caption{Left: honest (green) and leaky (red) accuracy versus dataset size. The
+honest curve climbs steadily and has not levelled off at $n=71$; the leaky curve is
+flat and high at every size. Right: honest AUC rising with $n$, and a power-law
+extrapolation of how much data 80\% accuracy would need.}
+\label{fig:sg-lc}
+\end{figure}
+
+\begin{intuition}[How to read a learning curve]
+If the curve has \emph{plateaued} --- flat at the right --- more data will not help;
+you are limited by the method, and you should change the model. If it is still
+\emph{rising} at your largest dataset, you are limited by data; the same method
+would do better with more molecules. Figure~\ref{fig:sg-lc} (green) is still rising
+at $n=71$. The message: collect more molecules, do not chase a fancier model.
+\end{intuition}
+
+\begin{intuition}[The most important single picture in the project]
+Look at the red (leaky) curve: it is \emph{flat} at $\sim$0.72 for every dataset
+size, and at $n=20$ it even claims an AUC of 0.93. A team using the leaky evaluation
+would conclude they had plenty of data --- because their score is already high at
+every size --- and would stop collecting molecules. The leak does not just inflate
+one number; it \emph{hides the data-hunger entirely}. The honest curve is the one
+that tells a laboratory the truth: keep collecting.
+\end{intuition}
+
+\section{Extrapolating with a power law}
+
+Fitting a curve of the form $\text{accuracy}(n) = a - b\,n^{-c}$ to the honest points
+and extending it suggests that reaching 80\% accuracy would need of order
+$10^3$--$10^4$ molecules.
+
+\begin{pitfall}[Do not over-read the extrapolated number]
+This estimate stretches a fit of six points two orders of magnitude beyond the data,
+and the fitted ceiling is not well determined. So ``$\sim$thousands of molecules''
+is an order-of-magnitude signpost, not a target. What is robust is the
+\emph{direction}: the curve is still climbing, so the honest path to a genuinely
+useful model runs through more labelled data, not through more descriptors or a
+cleverer algorithm. Reporting the number honestly means reporting its uncertainty
+loudly.
+\end{pitfall}
+
+\begin{takeaway}
+Learning curves diagnose the bottleneck. Here the honest curve is still rising, so
+the problem is data-limited: more molecules would help, a fancier model would not.
+And the flat leaky curve is the sharpest illustration in the whole project of
+\emph{why} an honest evaluation matters --- leakage conceals the very fact that you
+need more data.
+\end{takeaway}
+
+% =====================================================================
+\part{Knowing when not to trust the model: uncertainty}
+\label{part:unc}
+% =====================================================================
+
+This is the part with the highest practical value. A model that predicts is useful;
+a model that also \emph{knows when it is likely to be wrong} is far more useful,
+because a chemist can then ignore the untrustworthy predictions and act on the rest.
+The central question: for the molecules where the model was actually wrong at the
+bench, would any uncertainty signal have warned us?
+
+\chapter{Confidence versus correctness: they are not the same}
+
+The model outputs a probability. It is tempting to read a probability near 1 or 0 as
+``confident, therefore probably right,'' and one near 0.5 as ``unsure.'' The single
+most important lesson of this part is that \textbf{confidence and correctness can
+come apart}, especially for molecules unlike the training set.
+
+\begin{analogy}
+A confident person can be confidently wrong. Someone who has only ever seen swans in
+one park may declare, with total certainty, that all swans are white --- and be
+wrong the moment they meet a black swan, precisely \emph{because} their confidence
+comes from limited experience. A model trained on 71 molecules is that person. Its
+confidence reflects what it has seen, not what is true, and it is most dangerously
+confident exactly where its experience runs out.
+\end{analogy}
+
+Two very different notions of ``uncertain'' will compete throughout this part:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Boundary distance} (confidence): how far the predicted probability is
+from 0.5. Near 0.5 = the model is on the fence.
+\item \textbf{Domain distance} (novelty): how far the molecule is from anything in
+the training set. Far away = the model is extrapolating, whatever its probability
+says.
+\end{itemize}
+
+The project's key finding is that these two disagree about which molecules to
+distrust, and that the second one is the right guide for a screening task.
+
+\chapter{Calibration: are the probabilities honest?}
+
+A model is \textbf{well-calibrated} if its stated probabilities match reality: among
+all the molecules it calls ``70\% likely to gel,'' about 70\% should actually gel.
+Calibration is not accuracy --- a model can rank perfectly yet quote wrong
+probabilities, or quote honest probabilities while ranking weakly.
+
+\begin{analogy}
+A trustworthy weather forecaster is calibrated: on the days they say ``30\% chance
+of rain,'' it rains about 30\% of the time. If it actually rains on 70\% of their
+``30\%'' days, their numbers are useless even if they always know a storm is coming.
+Calibration asks whether the model's probabilities mean what they say.
+\end{analogy}
+
+Three tools measure it:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Reliability diagram}: bin predictions by their stated probability,
+then plot stated probability against the actual gelation fraction in each bin.
+Perfect calibration lies on the diagonal.
+\item \textbf{Brier score} $= \frac{1}{n}\sum (p_i - y_i)^2$: the mean squared gap
+between predicted probability and the 0/1 truth. Lower is better; it rewards being
+both correct and honest about confidence.
+\item \textbf{Expected calibration error (ECE)}: the average distance of the
+reliability diagram from the diagonal --- one number for ``how far off are the
+probabilities.''
+\end{itemize}
+
+On the 71 molecules the honest model is reasonably calibrated (Brier 0.22, ECE 0.08,
+reliability roughly on the diagonal). \emph{In-distribution}, its probabilities can
+be trusted.
+
+\chapter{Conformal prediction: a guarantee, not a hope}
+
+Calibration is a statement about averages. \textbf{Conformal prediction} makes a
+stronger, per-prediction promise, and it is one of the most elegant ideas in modern
+statistics. Instead of a single label, it outputs a \emph{set} of labels with a
+coverage guarantee.
+
+\begin{intuition}[The core idea]
+For a new molecule, ask of each possible label: ``if this were the true label, how
+strange would this molecule look compared with my training examples?'' Measure
+strangeness by a \emph{nonconformity score} (e.g.\ $1 - $ the model's probability
+for that label). Keep every label that is not stranger than, say, 90\% of the
+training cases. The kept labels form the prediction set. The mathematics guarantees
+that the true label lands in the set at least 90\% of the time --- \emph{whatever}
+the model, \emph{whatever} the data distribution, with only the mild assumption that
+new molecules resemble old ones (exchangeability).
+\end{intuition}
+
+The prediction set is where the honesty lives:
+\begin{itemize}[leftmargin=1.4em]
+\item $\{\text{gelator}\}$ or $\{\text{non-gelator}\}$: a confident single call.
+\item $\{\text{both}\}$: ``I cannot distinguish'' --- the model refuses to commit.
+\item $\{\}$ (empty): ``this molecule is unlike anything I know'' --- both labels
+look too strange.
+\end{itemize}
+
+\begin{analogy}
+An honest doctor, unsure between two diagnoses, says ``it is one of these two'' rather
+than guessing one and sounding sure. A very unusual presentation might prompt ``this
+matches nothing I have seen --- refer to a specialist.'' Conformal prediction gives the
+model that professional humility, with a mathematical promise about how often the
+truth is inside the set it names.
+\end{analogy}
+
+With only 71 molecules there is no room to hold out a separate calibration set, so
+the project uses cross-validation-based conformal variants (which recycle the data
+folds) and the class-conditional (Mondrian) version, which guarantees coverage
+separately for gelators and non-gelators. The measured coverage (0.91 and 0.92
+against a 0.90 target) confirms the guarantee holds in practice.
+
+\begin{takeaway}
+Conformal prediction converts a point prediction into a set with a coverage
+guarantee. Its practical gift is the ability to say ``both'' (abstain) or ``neither''
+(out of my depth) instead of forcing a confident-sounding guess. For a small,
+uncertain dataset like this one, that humility is exactly what a decision-maker
+needs.
+\end{takeaway}
+
+\chapter{Applicability domain: the map of where the model may speak}
+
+\textbf{Applicability domain} (AD) is the region of chemical space where a model's
+predictions can be trusted --- roughly, ``near enough to the training molecules.''
+Outside it, the model is extrapolating and its outputs are guesses dressed as
+predictions. Three complementary rulers measure ``how far outside'':
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Leverage} (the Williams criterion): a measure, from the geometry of
+the descriptor space, of how far a molecule sits from the centre of the training
+cloud. Large leverage = far out. The conventional warning threshold is
+$h^\ast = 3p/n$, where $p$ is the number of descriptors and $n$ the training size.
+\item \textbf{$k$-nearest-neighbour distance}: the average distance (in standardised
+descriptor space) to the five closest training molecules. Far from your neighbours
+= out of domain.
+\item \textbf{Structural novelty} $= 1 - $ (largest Tanimoto similarity to any
+training molecule). This uses fingerprints, not descriptors, so it captures
+\emph{structural} unfamiliarity directly.
+\end{itemize}
+
+\begin{intuition}[Distance from the boundary vs distance from home]
+Return to the two notions of uncertainty. Confidence measures distance from the
+\emph{decision boundary} (am I on the fence?). Applicability domain measures distance
+from \emph{home} (have I wandered somewhere I have never been?). A molecule can sit
+far from the boundary --- the model is sure --- while also sitting far from home ---
+the model has no business being sure. That combination, confident and far from home,
+is where confident-but-wrong predictions live. AD is built to catch exactly them.
+\end{intuition}
+
+\begin{pitfall}[Most of the screen is extrapolation]
+Applying the leverage criterion to the 7257 PubChem candidates, only about
+\emph{22\%} fall within the domain, and only about \emph{9\%} pass both the leverage
+and novelty tests. By this measure the model is extrapolating on most of the screen,
+though a real minority sits inside the training domain. This is not a flaw in the
+analysis; it is the true situation, and it reframes the paper's 20-out-of-24 bench
+result. The right reading is not ``the model is reliable'' but ``the model
+extrapolated on most of these molecules and got 20 of 24 right, with its misses among
+its furthest reaches.''
+
+\emph{(An earlier draft of this guide said the \emph{entire} screen was
+extrapolation, with median leverage 178. That was a scaling bug: the candidate
+descriptors had been read from a pre-scaled file and standardised a second time. With
+the raw file, median leverage is 2 and the numbers above hold. The lesson --- that a
+sanity check on descriptor scale matters --- is itself worth keeping.)}
+\end{pitfall}
+
+\chapter{Selective prediction: trading coverage for accuracy}
+
+If the model can rank its own predictions by trustworthiness, a user can choose to
+answer only the most trustworthy fraction and \emph{abstain} on the rest. The
+trade-off is drawn by a \textbf{risk--coverage curve}: as you cover fewer molecules
+(answer only the most confident), the error rate on those you do answer should fall.
+
+On the 71 molecules, abstaining on the least-confident 40\% raises accuracy on the
+remaining 60\% from 0.62 to 0.74. \emph{In-distribution}, confidence-based abstention
+works well.
+
+\begin{analogy}
+A student who answers only the questions they are sure of, and leaves the rest blank,
+scores higher on what they attempt. Selective prediction is that strategy for a
+model: skip the shaky calls, and the calls you keep are more reliable. The
+risk--coverage curve shows how much accuracy you buy for each question you skip.
+\end{analogy}
+
+\chapter{The key experiment: would uncertainty have caught the errors?}
+
+Now the payoff. The paper tested 24 molecules at the bench and got four wrong. Those
+four are a rare gift: genuine, prospective mistakes with known answers. The question
+is sharp and pre-registered in spirit: computing each uncertainty signal \emph{without
+looking at which four were wrong}, does any signal flag them?
+
+Each signal is scored as an \textbf{error-detector} using AUC (here, the probability
+that a real error is ranked as more uncertain than a correct call). AUC $=0.5$ means
+the signal is useless at spotting errors; higher is better.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_uncertainty.pdf}
+\caption{Left: each external molecule placed by its predicted probability
+(horizontal) and its structural novelty (vertical); the four bench errors are the red
+diamonds. They spread across the probability axis (confidence does not separate them)
+but tend to sit high in novelty. Centre: in-distribution, abstaining by confidence
+lowers the error rate. Right: the honest model's calibration.}
+\label{fig:sg-unc}
+\end{figure}
+
+The results, from Figure~\ref{fig:sg-unc} (left) and the scoring:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Confidence fails.} As an error-detector, distance-from-0.5 scores
+AUC $=0.29$ --- \emph{below} chance. The model was, if anything, \emph{more}
+confident on its errors (mean $|p-0.5|=0.293$) than on its correct calls (0.253).
+Following the probability would have actively misled.
+\item \textbf{Structural novelty helps, imperfectly.} Novelty (distance from home)
+is the best signal, AUC $=0.74$: the errors are, on average, more structurally novel
+than the correct calls. But it is not a clean separator --- ranked by novelty the
+four errors sit at positions 3, 5, 10 and 11 out of 23, and the two \emph{most} novel
+molecules are actually correct predictions. So novelty carries real information about
+where the model fails, but would not, alone, have singled out exactly these four.
+\end{itemize}
+
+\begin{intuition}[Why this is the whole story in one contrast]
+The two notions of uncertainty make opposite predictions here, and reality sides with
+one of them. Confidence (boundary distance) says the errors were sure things --- and
+is wrong. Novelty (distance from home) says the errors were molecules the model had
+no business judging --- and is partly right. For a screening task, where most
+candidates are unlike the training set, this is decisive: the
+probability the model prints is not the number to trust; the distance from its
+training data is. A screen should carry a novelty flag on every prediction, and the
+riskiest recommendations are the confident, far-from-home ones.
+\end{intuition}
+
+\begin{intuition}[Why the two regimes differ]
+Note the apparent contradiction: in-distribution (the 71 molecules), confidence-based
+abstention \emph{worked} (0.62 $\to$ 0.74); out-of-distribution (the four external
+errors), confidence \emph{failed} (AUC 0.29). Both are true, and together they make a
+coherent rule. When new molecules resemble the training set, the probability is
+meaningful and confidence is a fine guide. When they do not --- which is the entire
+deployment regime of a database screen --- the probability becomes untethered from
+correctness, and only distance-from-home carries information. The paper's actual use
+of the model (screening PubChem) is the second regime, so the uncertainty measure it
+needs is precisely the one it never computed.
+\end{intuition}
+
+\begin{takeaway}
+The answer to the project's most valuable question: uncertainty estimates \emph{can}
+help identify untrustworthy predictions, but \emph{which} estimate matters. The
+model's own confidence is worse than useless for its real errors; structural distance
+from the training set is the signal that carries the information --- imperfectly, on
+only four errors, but in the right direction and validated on genuine prospective
+mistakes. The honest, defensible recommendation is small but real: attach a
+distance-from-training flag to every screening prediction, and treat confident,
+structurally novel candidates as the ones most likely to disappoint.
+\end{takeaway}
+
+% =====================================================================
+\part{Making new predictions, honestly}
+% =====================================================================
+
+\chapter{Re-scoring the candidates with humility}
+
+The final step of the original study screened 7257 PubChem molecules and ranked
+them by predicted probability. The project redoes this with the honest,
+recalibrated model and --- the important addition --- attaches an applicability-domain
+judgement to every candidate, so the output states where it may be believed.
+
+Three moves make the screen honest:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Recalibration.} The raw probabilities are passed through an
+\emph{isotonic} recalibration fitted on the honest out-of-fold predictions, so the
+numbers mean closer to what they say. (Isotonic regression fits a
+monotonic step-function mapping raw scores to calibrated probabilities.)
+\item \textbf{An applicability-domain flag} (leverage and novelty) on each molecule,
+so a user sees not just ``how likely'' but ``how far from home.''
+\item \textbf{Two lists instead of one.} A \emph{ranked shortlist} of molecules that
+are both high-probability and relatively close to the training set, and a companion
+\emph{do-not-trust list} of high-probability but structurally distant molecules --- the
+ones the model is most confident about and, per Part~\ref{part:unc}, most likely
+wrong about.
+\end{itemize}
+
+\begin{intuition}[Why ship a ``do-not-trust'' list at all]
+It seems odd to publish a list of predictions you are warning against. But this is
+the honest product of the uncertainty analysis: a screen that names its own blind
+spots is more useful, and far more credible, than one that hides them. The most
+dangerous recommendation a screen can make is a confident one about a molecule
+unlike anything it has seen; surfacing those explicitly turns a hidden risk into a
+labelled one.
+\end{intuition}
+
+\begin{pitfall}[The composite score's weights are a choice, not a law]
+The shortlist ranks by a 50/50 blend of calibrated probability and closeness-to-home.
+Why 50/50? Because there is no bench outcome on this candidate pool to tune a weight
+against, so any other split would smuggle in an unjustified preference. The list is
+therefore ``high on both,'' not an optimised score, and both raw columns are shipped
+so a chemist can re-weight to taste. Being explicit that a number was \emph{chosen},
+not \emph{derived}, is part of honest reporting.
+\end{pitfall}
+
+Re-ranking with the recalibrated model moves the list substantially: the honest
+top-10\% overlaps the paper's top-10\% by only about a third, and --- consistent with
+the AD analysis --- none of the top candidates is formally inside the applicability
+domain. The screen's real message is not any single molecule but the framing: these
+are ranked hypotheses, every one an extrapolation, to be tested first where
+plausibility and familiarity agree.
+
+% =====================================================================
+\part{The statistics behind the honesty}
+% =====================================================================
+
+Several small statistical tools do quiet but essential work throughout. This part
+collects them, from scratch, so the numbers in the earlier chapters are fully
+grounded.
+
+\chapter{Confidence intervals: honest error bars}
+
+A single accuracy like 0.645 is a point estimate from 71 molecules; it would come
+out differently with a different 71. A \textbf{confidence interval} is the range of
+values consistent with the data --- the honest error bar. The width of that bar is as
+important as the centre, and mis-stating it is one of the paper's issues.
+
+\begin{keyidea}[Why $n=71$ forces a wide bar]
+For a proportion (like accuracy) estimated from $n$ independent examples, the
+standard error is roughly $\sqrt{p(1-p)/n}$. With $p=0.71$, $n=71$: $\sqrt{0.71\times
+0.29/71}\approx 0.054$, so a 95\% interval spans about $\pm 0.11$ --- roughly
+$0.60$ to $0.82$. Seventy-one examples simply cannot pin an accuracy more tightly
+than that.
+\end{keyidea}
+
+\begin{pitfall}[The paper's interval is about five times too narrow]
+The paper quotes 0.69--0.73, computed as the standard error \emph{across the 50
+repeated-CV folds}. But those 50 folds reuse the same 71 molecules ten times over,
+so they are far from independent; their spread measures the stability of the
+averaging procedure, not the uncertainty from having only 71 molecules. The honest
+interval, computed by resampling the \emph{molecules} (not the folds), is about
+$0.52$--$0.74$ --- five times wider, and reaching below the 0.535 baseline. The lesson:
+a confidence interval must reflect uncertainty in the thing you actually care about
+(which molecules you sampled), not an easier-to-compute proxy.
+\end{pitfall}
+
+Two honest ways to get the interval:
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Wilson interval}: a formula for a proportion's confidence interval
+that behaves well for small $n$ and probabilities near 0 or 1 (better than the naive
+$p\pm 1.96\,\text{SE}$).
+\item \textbf{Bootstrap interval}: resample the 71 molecules with replacement many
+times, recompute the accuracy each time, and take the middle 95\% of those values.
+It makes no formula assumptions --- just lets the data show their own wobble. (Same
+bootstrap idea as the selection-stability chapter, applied to a score instead of a
+feature set.)
+\end{itemize}
+
+\chapter{The multiple-comparisons trap}
+
+Test one descriptor at $p<0.05$ and a false positive is unlikely. Test 4175, and
+false positives are guaranteed.
+
+\begin{keyidea}
+At significance threshold $\alpha$, testing $m$ independent features, the expected
+number of false positives under ``no real signal'' is $m\times\alpha$. Here $4175
+\times 0.05 \approx 209$.
+\end{keyidea}
+
+\begin{analogy}
+Buy one lottery ticket and winning is near-impossible. Buy 4175 tickets and you will
+almost certainly hold a ``winner'' --- but that proves nothing about your luck, only
+about how many tickets you bought. The rank-sum filter bought 4175 tickets; that it
+found 144 ``significant'' descriptors (fewer than the $\sim$209 chance alone
+predicts) is, if anything, evidence \emph{against} a strong univariate signal, not
+for one.
+\end{analogy}
+
+The proper remedy is a multiple-comparisons correction (e.g.\ Benjamini--Hochberg,
+which controls the fraction of your ``discoveries'' that are false). The paper
+applied none, which is why the honest re-analysis treats step 1 of the cascade as
+providing no evidence of real signal on its own.
+
+\chapter{The two rank-based tests, in one page}
+
+Both feature-selection filters rest on \emph{rank-based} statistics --- they use the
+order of values, not the raw numbers, which makes them robust to outliers and to the
+odd scales that molecular descriptors come in.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Wilcoxon rank-sum test} (step 1): pool the 71 values of a descriptor,
+rank them 1 to 71, and compare the total rank of the gelators to what you would
+expect if gelators and non-gelators were interchangeable. A big discrepancy gives a
+small $p$-value. It answers ``do these two groups have systematically different
+values for this descriptor?'' without assuming any particular distribution.
+\item \textbf{Spearman correlation} (step 2): the ordinary correlation coefficient
+computed on ranks instead of raw values. It measures whether two descriptors move
+together \emph{monotonically} (as one rises the other tends to rise), catching
+curved relationships that ordinary (Pearson) correlation would miss. Descriptor pairs
+with $|\rho|>0.8$ are treated as redundant, and one is dropped.
+\end{itemize}
+
+\begin{intuition}[Why rank-based, and why it matters for speed]
+Molecular descriptors span wild scales --- some are counts (0, 1, 2), some are tiny
+decimals, some have extreme outliers. Ranking flattens all that: it only asks
+``which is bigger,'' so a single monstrous value cannot dominate. The project also
+rewrote the rank-sum test to run on all 4175 descriptors at once using matrix
+operations rather than a Python loop, which made the 1000-shuffle permutation test
+(which recomputes the filter thousands of times) fast enough to run --- a good example
+of a statistical choice and an engineering choice meeting.
+\end{intuition}
+
+% =====================================================================
+\part{The code, engineered for trust}
+% =====================================================================
+
+Good science on a computer is not just correct maths; it is code arranged so that
+mistakes are hard to make and results are easy to reproduce. This part walks through
+the strategies that matter, using the actual project code.
+
+\chapter{The shape of the project}
+
+The repository separates concerns cleanly:
+
+\begin{itemize}[leftmargin=1.4em]
+\item \code{src/nhgpm/} --- an importable library of reusable pieces: data loaders,
+the feature-selection transformers, the faithful (leaky) pipeline, the honest
+pipeline, the representations, and the uncertainty tools.
+\item \code{experiments/} --- numbered scripts (\code{00\_} to \code{06\_}) that each
+run one stage and write results to disk. Runnable one at a time, in order.
+\item \code{results/} --- tables, metrics and figures, all generated by scripts,
+never edited by hand.
+\item \code{docs/} --- the running record: assumptions, deviations, a bug log, and a
+dated lab notebook.
+\end{itemize}
+
+\begin{intuition}[Why library-versus-scripts matters]
+The reusable logic lives in one place (\code{src/}), so the honest pipeline and the
+leaky pipeline and the learning-curve experiment all call the \emph{same} tested
+code rather than each re-implementing feature selection slightly differently. A
+comparison is only fair if both sides run identical machinery; putting that machinery
+in a shared library is how you guarantee it. When the leak ladder and the permutation
+test agree on the leak's size, part of why you believe them is that they share code.
+\end{intuition}
+
+\chapter{Feature selection as swappable Lego bricks}
+
+The cleanest idea in the code is to write each feature-selection step as an object
+with two methods --- \code{fit} (learn from data) and \code{transform} (apply what was
+learned) --- exactly the interface scikit-learn uses. This is what makes the prefix
+trick of Part~\ref{part:leak} possible.
+
+\begin{lstlisting}
+class RankSumFilter:
+    def __init__(self, alpha=0.05, min_keep=5):
+        self.alpha = alpha
+    def fit(self, X, y):
+        p = ranksum_pvalues(X.values, y)      # a p-value per descriptor
+        self.columns_ = X.columns[p < self.alpha]   # remember what to keep
+        return self
+    def transform(self, X):
+        return X[self.columns_]               # apply the remembered choice
+\end{lstlisting}
+
+\begin{intuition}[Why the fit/transform split is the whole game]
+The separation of ``learn'' from ``apply'' is precisely what prevents leakage. Inside
+a fold you \code{fit} on the training molecules --- the filter learns which columns to
+keep from \emph{them only} --- and then \code{transform} the test molecules --- merely
+applying that choice, learning nothing new from them. A leak is nothing more than a
+\code{fit} that saw data it should not have. By making every step a fit/transform
+object, the code can place the fit wherever honesty requires, and the prefix ladder
+is just ``call fit on the whole dataset for the first $k$ steps, and inside the fold
+for the rest.''
+\end{intuition}
+
+\section{Vectorising the rank-sum test}
+
+The naive rank-sum filter loops over 4175 descriptors, calling a statistics function
+each time. Inside a 1000-shuffle permutation test, that loop runs millions of times
+--- too slow. The project rewrites it to compute all 4175 $p$-values at once with
+array operations (rank every column together, sum the ranks of one group, convert to
+a $z$-score and a $p$-value in a single vectorised pass):
+
+\begin{lstlisting}
+def ranksum_pvalues(X, y):          # all 4175 p-values in one shot
+    ranks = np.apply_along_axis(rankdata, 0, X)   # rank each column
+    s = ranks[y == 0].sum(axis=0)                 # rank-sum of one group
+    z = (s - expected) / std                      # normal approximation
+    return 2.0 * ndtr(-np.abs(z))                 # two-sided p-values
+\end{lstlisting}
+
+This matches the original library function to machine precision (verified) while
+running about twenty-five times faster --- the difference between a permutation test
+that finishes in half an hour and one that does not finish at all.
+
+\begin{takeaway}
+Writing each step as a fit/transform object does double duty: it prevents leakage (by
+letting you control exactly what each step sees) and it makes the code composable (the
+same objects build the honest pipeline, the leaky pipeline, and every rung of the
+ladder). Vectorising the hot inner function is what makes the honest, permutation-based
+checks computationally affordable.
+\end{takeaway}
+
+\chapter{Reproducibility: making the numbers regenerable}
+
+A result you cannot regenerate is a rumour. The project treats reproducibility as an
+engineering requirement, not an afterthought.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Provenance and checksums.} Every input file is downloaded once, its
+SHA-256 fingerprint recorded in a manifest, and never touched again. A checksum is a
+short code computed from a file's contents; if even one byte changes, the code
+changes, so it proves the data used are exactly the data described. Nothing downstream
+touches the network.
+\item \textbf{Fixed random seeds.} Anything random --- fold splits, bootstrap draws,
+label shuffles --- is given a fixed \emph{seed}, so ``random'' becomes repeatable: the
+same run produces the same numbers on any machine. A seed is the starting point of the
+pseudo-random-number generator; fixing it fixes the whole sequence.
+\item \textbf{Reporting over many seeds.} For a 71-molecule dataset, one random split
+is noisy, so scores are averaged over many repeats. The single-seed number is never
+trusted on its own.
+\item \textbf{Result files, not hand-typed numbers.} Every figure and table is
+written by a script into \code{results/}, and the manuscript's numbers were
+cross-checked against those files. No number in the write-up was typed by hand from
+memory.
+\end{itemize}
+
+\begin{analogy}
+Think of a good lab notebook in a wet lab: every reagent's lot number recorded, every
+procedure dated, nothing done that could not be repeated by someone else from the
+notes alone. Checksums are the lot numbers, seeds are the exact quantities, and the
+scripts are the protocol. Computational science earns the same trust the same way ---
+by making the whole path from raw data to figure re-runnable by a stranger.
+\end{analogy}
+
+\begin{takeaway}
+Reproducibility is bought with boring discipline: checksum the inputs, seed the
+randomness, average over many seeds, generate every number by script, and write down
+every assumption. None of it is glamorous, and all of it is why the corrected numbers
+in this project can be believed over the originals.
+\end{takeaway}
+
+% =====================================================================
+\part{Bugs, surprises, and how they were caught}
+% =====================================================================
+
+Real analysis is not a clean march to a result; it is a sequence of small surprises,
+each of which is either a bug to fix or a finding to keep. Recording them honestly is
+part of the science. Here are the ones worth learning from.
+
+\chapter{Discrepancies in the original work}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Two dead hyperparameters.} The logistic-regression search tuned
+\code{l1\_ratio} and \code{max\_iter}, both of which had no effect (\S on tuning).
+The software warned about one; the code had silenced all warnings. \emph{Lesson:
+silencing warnings hides real problems.}
+\item \textbf{A confidence interval five times too narrow} --- computed across
+correlated folds rather than across molecules.
+\item \textbf{An unstated baseline.} The 0.535 majority-class accuracy --- the number
+the whole result must beat --- appears nowhere in the paper.
+\item \textbf{Small internal contradictions.} Two tables disagree on the number of
+descriptors selected; a supplementary column is mislabelled; the descriptor count is
+given as both 5666 and 5566 in different places. None changes the science, but each
+is the kind of thing a careful reproduction surfaces.
+\end{itemize}
+
+\chapter{Problems met during the reproduction, and their fixes}
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{A newer library changed behaviour.} The current scikit-learn refuses a
+parameter combination the old one silently ignored. The fix preserved the original's
+\emph{effective} behaviour (the parameter had done nothing anyway) while keeping the
+search trajectory identical --- a deliberate, documented deviation rather than a silent
+one.
+\item \textbf{The permutation test crashed under shuffled labels.} With random labels,
+the honest filter often found almost nothing significant, leaving too few descriptors
+for the next step. This was not a bug to paper over but a \emph{correct} behaviour ---
+an honest pipeline starves itself of features when there is no signal --- so the fix
+was to let the step keep whatever survived and carry on.
+\item \textbf{Parsing a Word table.} The bench results lived in a \code{.docx} table;
+a naive text extraction pulled in formatting tags. A more careful parse recovered the
+24 molecules cleanly. Mundane, but half of real data work is wrestling data out of the
+format someone else stored it in.
+\end{itemize}
+
+\chapter{Errors caught in the write-up itself}
+
+The most important lesson: mistakes survive into late drafts, and only re-derivation
+catches them.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{A figure titled with the opposite of its data.} A chart claiming
+performance was ``insensitive to the selector'' sat directly above bars showing a
+0.13 spread. The title was corrected to match the data. \emph{A figure and its caption
+must be checked against each other, not written from memory.}
+\item \textbf{An over-claim about the errors.} An early draft said the four bench
+errors were ``the two most novel molecules.'' Re-deriving from the per-molecule
+numbers showed the errors ranked 3rd, 5th, 10th and 11th in novelty, and that the two
+\emph{most} novel molecules were correct predictions. The claim was corrected to the
+honest ``more novel on average, imperfectly.''
+\item \textbf{Invisible plot labels.} On one chart the per-step numbers were being
+drawn below the axis and never appeared; on another, an artefactual extrapolated
+number was shown without its caveat. Both were fixed so the figures neither hide nor
+overstate.
+\end{itemize}
+
+\begin{takeaway}
+The through-line of every one of these: honesty is not a one-time virtue but a
+process. Read the warnings. Check the figure against its data. Re-derive the claim
+from the numbers rather than trusting an earlier sentence. A made-up reason is worse
+than an admitted ``I do not know'' --- and the single place in this project where the
+cause of a discrepancy could not be pinned down (why one of the paper's cells scored
+so low) is stated as exactly that, rather than dressed in a guess.
+\end{takeaway}
+
+% =====================================================================
+\part{The whole story on one page}
+% =====================================================================
+
+\chapter*{Putting it together}
+\addcontentsline{toc}{chapter}{Putting it together}
+
+If you remember nothing else, remember this chain.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.4em]
+\item A chemist wants to know which molecules turn water to gel. Gelation is a
+collective property, hard to read off one molecule, so a model that merely beats
+guessing is already useful.
+\item Molecules become numbers via descriptors or fingerprints; the data are 71
+molecules described by 4175 numbers --- far more columns than rows, which invites
+overfitting.
+\item The original model reproduces exactly, including its headline 0.71 accuracy.
+\item But that 0.71 was measured with a leak: feature selection peeked at all the
+labels before cross-validation. Done honestly (selection inside the fold), the
+accuracy is 0.645, with an interval five times wider than reported, and almost the
+entire gap is one step --- the univariate filter.
+\item The model is still real: a permutation test shows it beats chance
+($p=0.002$ on AUC). The correction is to the \emph{size and certainty} of the claim,
+not its existence. And the same permutation test shows a leaky pipeline scores above
+chance on pure noise, confirming the leak a second way.
+\item The 24 ``important'' descriptors are largely a lottery of which molecules were
+sampled; an open-source representation matches the commercial one; and the accuracy
+is still rising at 71 molecules, so the true bottleneck is data, not method --- a fact
+the leak had hidden.
+\item The most useful result: for the four molecules the model got wrong at the
+bench, its confidence gave no warning (worse than chance), but structural distance
+from its training set did (imperfectly). A screen should therefore trust
+distance-from-home over the printed probability, and flag its own blind spots.
+\end{enumerate}
+
+The one-sentence moral: \emph{the hard part of machine learning on small scientific
+datasets is not building a model that scores well, but measuring honestly how much
+it really knows --- and knowing when it does not know.}
+
+% =====================================================================
+\appendix
+\part*{Appendix}
+\addcontentsline{toc}{part}{Appendix}
+% =====================================================================
+
+\chapter{Glossary of every term}
+\addcontentsline{toc}{chapter}{Glossary}
+
+\begin{description}[style=nextline,leftmargin=0em,itemsep=0.3em]
+\item[Accuracy] Fraction of predictions that are correct. Compare always to the
+majority-class baseline (0.535 here).
+\item[Applicability domain (AD)] The region of chemical space near enough to the
+training molecules that predictions can be trusted. Measured by leverage, kNN
+distance, or structural novelty.
+\item[AUC (area under the ROC curve)] The probability that a random gelator is scored
+above a random non-gelator. 0.5 = chance, 1 = perfect ranking; threshold-free.
+\item[Bootstrap] Resampling the dataset with replacement to simulate ``alternative''
+datasets and see how much a result (a score, a selected feature set) wobbles.
+\item[Brier score] Mean squared difference between predicted probabilities and 0/1
+outcomes; lower is better-calibrated.
+\item[Calibration] Whether stated probabilities match reality (of the ``70\%''
+predictions, do 70\% happen?).
+\item[Classification] Predicting a category (gelator / non-gelator) rather than a
+number.
+\item[Conformal prediction] A method that outputs a \emph{set} of labels with a
+guaranteed coverage rate, enabling ``I abstain'' and ``out of my depth'' answers.
+\item[Confidence interval] The range of values consistent with the data; the honest
+error bar. Width reflects how few examples you have.
+\item[Cross-validation ($k$-fold)] Splitting data into $k$ parts, training on $k-1$
+and testing on the held-out one, rotating through all $k$; averages out the
+luck-of-the-split.
+\item[Data leakage] Test information sneaking into training (e.g.\ selecting features
+using all labels before splitting), producing falsely good scores.
+\item[Descriptor] A number computed from a molecule's structure (weight, atom counts,
+surface-charge areas, connectivity indices\dots).
+\item[ECE (expected calibration error)] Average gap between a reliability diagram and
+the perfect-calibration diagonal.
+\item[Fingerprint (ECFP4, MACCS\dots)] A bit-vector marking which small substructures
+a molecule contains; the basis of Tanimoto similarity.
+\item[Feature] An input number the model may use; a column of the data table.
+\item[Feature selection] Choosing which columns (descriptors) to keep. Here a
+three-step cascade: rank-sum filter $\to$ correlation filter $\to$ recursive
+elimination.
+\item[Gelator] A molecule that causes a liquid to gel by self-assembling into a
+fibrous network.
+\item[Hydrogel] A gel whose liquid is water; here formed by supramolecular
+(non-covalent, reversible) self-assembly.
+\item[Hyperparameter] A setting fixed before training (regularisation $C$, tree
+depth), as opposed to a parameter learned from data.
+\item[Jaccard index] Overlap ratio of two sets, $|A\cap B|/|A\cup B|$; used for
+selection stability. Same formula as Tanimoto.
+\item[Kuncheva index] A chance-corrected version of the Jaccard index for feature-set
+stability.
+\item[Label] The answer being predicted; here 1 (gelator) or 0 (non-gelator).
+\item[Learning curve] Performance versus dataset size; a rising curve means more data
+would help, a flat one means the method is the limit.
+\item[Leverage (Williams)] A geometric measure of how far a molecule sits from the
+centre of the training cloud; warning threshold $3p/n$.
+\item[Logistic regression] A linear classifier: weighted sum of features passed
+through a sigmoid to give a probability. The project's best model.
+\item[Majority-class baseline] Always predicting the commoner class; the floor any
+useful model must beat (0.535 here).
+\item[Nested cross-validation] Cross-validation with an inner loop for selection and
+tuning and an outer loop, untouched by those, for scoring; the honest protocol.
+\item[Novelty] $1 - $ the largest Tanimoto similarity to any training molecule; how
+structurally unfamiliar a molecule is.
+\item[Nucleoside] A nucleobase joined to a sugar (e.g.\ guanosine); the molecular
+family studied here.
+\item[Null hypothesis] The assumption of ``no real effect,'' against which a result
+is tested (here, by shuffling labels).
+\item[Overfitting] Learning the training examples' noise, so the model fails on new
+data; the central danger of a 71-row, 4175-column table.
+\item[Parameter] A number learned from data during training (e.g.\ logistic-regression
+weights).
+\item[Permutation test] Repeatedly shuffling the labels to build a ``no-signal''
+distribution, then asking how lucky the real result would have to be.
+\item[Precision] Of the molecules called gelators, the fraction that really are (few
+false alarms).
+\item[$p$-value] The chance of a result at least as extreme as observed, if the null
+hypothesis were true. Small = surprising under ``no effect.''
+\item[Recall] Of the real gelators, the fraction caught (few misses).
+\item[Regularisation] Penalising large weights to keep a model simple and resist
+overfitting; strength set by $C$.
+\item[Reliability diagram] Plot of predicted probability against observed frequency;
+calibration is the diagonal.
+\item[Representation] The way molecules are turned into numbers (a particular
+descriptor set or fingerprint).
+\item[ROC curve] Trade-off of true-positive against false-positive rate as the
+decision threshold varies; summarised by AUC.
+\item[Selective prediction] Answering only the most trustworthy fraction and
+abstaining on the rest; drawn by a risk--coverage curve.
+\item[Sigmoid] The S-shaped function $1/(1+e^{-z})$ mapping any number to a
+probability in $(0,1)$.
+\item[SMILES] A text encoding of a molecule's structure (e.g.\ \code{CC(=O)O}).
+\item[Spearman correlation] Correlation computed on ranks; catches monotonic
+relationships and resists outliers. Used to drop redundant descriptors.
+\item[Stratified] Keeping the class ratio (gelator:non-gelator) fixed across folds or
+subsamples.
+\item[Supervised learning] Learning from examples whose correct answers (labels) are
+known.
+\item[Tanimoto similarity] Shared-bit ratio of two fingerprints, $|A\cap B|/|A\cup
+B|$; 1 = identical structure, 0 = nothing in common.
+\item[Wilcoxon rank-sum test] A rank-based test of whether two groups have
+systematically different values for a feature; step 1 of the selection cascade.
+\item[Wilson interval] A small-sample confidence interval for a proportion,
+better-behaved than the naive formula.
+\item[Winner's curse] Reporting the best of many tried settings makes that best look
+better than it is; the maximum of noisy numbers is biased upward.
+\item[XGBoost / random forest] Ensembles of decision trees; powerful on large data,
+but out-performed by logistic regression on these 71 molecules.
+\end{description}
+
+\vfill
+\begin{center}
+\small\itshape
+End of study companion. Return to any chapter via the table of contents; use this
+glossary as a quick reference. Every number cited here can be regenerated from the
+project's \code{results/} directory.
+\end{center}
+
+% APPEND-HERE
+\end{document}

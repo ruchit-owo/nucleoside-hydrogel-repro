@@ -1,0 +1,61 @@
+call,name,country,price_rank,fair_rank_mkt,VG_mkt,rank_base,rank_end,R,R_fund
+undervalued in 2019,University of Basel,Switzerland,160.0,27.0,0.88,89.0,110.0,-0.04,-0.25
+undervalued in 2019,King Fahd University of Petroleum and Minerals,Saudi Arabia,577.0,220.0,0.82,468.0,174.0,0.86,0.86
+undervalued in 2019,University of Geneva,Switzerland,174.0,43.0,0.73,145.0,163.0,-0.05,-0.12
+undervalued in 2019,Radboud University,Netherlands,216.0,64.0,0.69,132.0,160.0,-0.08,-0.17
+undervalued in 2019,Harvard University,United States,5.0,1.0,0.66,3.0,6.0,-0.48,-0.34
+undervalued in 2019,Vanderbilt University,United States,184.0,57.0,0.64,108.0,92.0,0.06,-0.41
+undervalued in 2019,University of Copenhagen,Denmark,93.0,25.0,0.61,81.0,81.0,0.05,-0.18
+undervalued in 2019,Claude Bernard Lyon 1 University,France,508.0,250.0,0.59,532.0,620.0,-0.27,-0.51
+undervalued in 2019,Graz University of Technology,Austria,592.0,314.0,0.59,512.0,381.0,0.45,-0.97
+undervalued in 2019,Dalian University of Technology,China,597.0,320.0,0.59,630.0,332.0,0.57,0.41
+undervalued in 2019,Rensselaer Polytechnic Institute,United States,429.0,199.0,0.58,486.0,558.0,-0.16,-0.39
+undervalued in 2019,Brandeis University,United States,415.0,202.0,0.55,235.0,468.0,-0.32,-1.1
+undervalued in 2019,Tianjin University,China,484.0,251.0,0.54,461.0,197.0,0.5,0.56
+undervalued in 2019,Technion - Israel Institute of Technology,Israel,313.0,139.0,0.54,380.0,315.0,0.16,-0.47
+undervalued in 2019,University of Utah,United States,289.0,127.0,0.53,232.0,243.0,0.01,-0.73
+undervalued in 2019,Case Western Reserve University,United States,208.0,83.0,0.53,117.0,148.0,-0.08,-0.44
+undervalued in 2019,Washington University in St. Louis,United States,107.0,37.0,0.52,50.0,66.0,-0.11,-0.31
+undervalued in 2019,University of Innsbruck,Austria,392.0,208.0,0.48,371.0,303.0,0.07,-0.06
+undervalued in 2019,Colorado School of Mines,United States,385.0,204.0,0.47,401.0,458.0,-0.01,-0.88
+undervalued in 2019,National Technical University of Athens,Greece,591.0,367.0,0.46,717.0,700.0,0.17,-0.13
+undervalued in 2019,Technical University of Denmark,Denmark,180.0,81.0,0.45,179.0,109.0,0.28,-0.48
+undervalued in 2019,"University of Tennessee, Knoxville",United States,400.0,222.0,0.45,316.0,483.0,-0.28,-0.63
+undervalued in 2019,"Royal Veterinary College, University of London",United Kingdom,550.0,339.0,0.45,433.0,525.0,-0.11,0.2
+undervalued in 2019,University of Southern Denmark,Denmark,443.0,257.0,0.44,270.0,271.0,0.05,-0.0
+undervalued in 2019,KTH Royal Institute of Technology,Sweden,162.0,73.0,0.44,230.0,105.0,0.35,0.14
+undervalued in 2019,Ecole Polytechnique Fédérale de Lausanne,Switzerland,49.0,18.0,0.43,43.0,36.0,0.1,-0.21
+undervalued in 2019,University of Pavia,Italy,462.5,279.0,0.42,435.0,388.0,0.12,0.03
+undervalued in 2019,Erasmus University Rotterdam,Netherlands,112.0,49.0,0.42,72.0,108.0,-0.21,-0.31
+undervalued in 2019,University of Aveiro,Portugal,561.0,364.0,0.41,635.0,644.0,0.03,-0.24
+undervalued in 2019,Ghent University,Belgium,129.0,59.0,0.41,99.0,116.0,-0.08,-0.43
+overvalued in 2019,Bauman Moscow State Technical University,Russia,489.0,1166.0,-1.59,448.0,544.0,0.32,0.86
+overvalued in 2019,Université Paris I - Panthéon-Sorbonne,France,279.0,920.0,-1.34,667.0,704.0,-0.25,-0.19
+overvalued in 2019,Howard University,United States,327.0,967.0,-1.33,219.0,826.0,-0.86,-0.31
+overvalued in 2019,HSE University,Russia,252.0,802.0,-1.16,280.0,573.0,-0.5,0.01
+overvalued in 2019,al-Farabi Kazakh National University,Kazakhstan,599.0,1103.0,-1.14,961.0,998.0,-0.06,1.53
+overvalued in 2019,University of Passau,Germany,238.0,745.0,-1.09,300.0,571.0,-0.53,-0.47
+overvalued in 2019,Humboldt-Universität zu Berlin,Germany,61.0,321.0,-0.99,79.0,91.0,-0.16,0.22
+overvalued in 2019,Oxford Brookes University,United Kingdom,388.0,841.0,-0.91,566.0,670.0,-0.2,-0.01
+overvalued in 2019,London School of Economics and Political Science,United Kingdom,30.0,178.0,-0.91,27.0,47.0,-0.28,-0.48
+overvalued in 2019,Nova Southeastern University,United States,503.0,945.0,-0.89,278.0,896.0,-0.86,0.02
+overvalued in 2019,Pontificia Universidad Javeriana,Colombia,579.0,991.0,-0.85,409.0,1175.0,-0.71,-0.3
+overvalued in 2019,Novosibirsk State University,Russia,297.5,700.0,-0.84,611.0,978.0,-0.74,-0.35
+overvalued in 2019,American University,United States,360.0,756.0,-0.8,408.0,651.0,-0.46,-0.47
+overvalued in 2019,"Kazan Federal University, Volga",Russia,566.0,957.0,-0.8,689.0,872.0,-0.13,0.0
+overvalued in 2019,"University of Nevada, Las Vegas",United States,402.0,774.0,-0.74,676.0,582.0,-0.03,-0.3
+overvalued in 2019,American University in Cairo,Egypt,495.0,868.0,-0.74,832.0,671.0,0.21,0.44
+overvalued in 2019,"National University of Ireland, Maynooth",Ireland,435.0,803.0,-0.73,429.0,499.0,-0.07,0.26
+overvalued in 2019,Waseda University,Japan,341.0,673.0,-0.68,771.0,690.0,0.01,-0.05
+overvalued in 2019,Tomsk State University,Russia,351.0,678.0,-0.67,500.0,679.0,-0.22,-0.44
+overvalued in 2019,University of Mannheim,Germany,153.0,386.0,-0.65,139.0,222.0,-0.34,-0.55
+overvalued in 2019,Freie Universität Berlin,Germany,82.0,246.0,-0.65,114.0,113.0,-0.13,0.05
+overvalued in 2019,Macau University of Science and Technology,China,424.0,748.0,-0.64,242.0,263.0,0.1,0.64
+overvalued in 2019,College of William and Mary,United States,281.5,573.0,-0.64,263.0,735.0,-0.79,-0.76
+overvalued in 2019,Ca' Foscari University of Venice,Italy,582.0,900.0,-0.64,653.0,448.0,0.31,-0.01
+overvalued in 2019,University of Indonesia,Indonesia,391.0,708.0,-0.64,780.0,611.0,0.17,0.53
+overvalued in 2019,Universiti Kebangsaan Malaysia,Malaysia,342.0,648.0,-0.63,601.0,312.0,0.55,0.93
+overvalued in 2019,National Taiwan University of Science and Technology,Taiwan,294.0,587.0,-0.63,516.0,422.0,-0.02,-0.11
+overvalued in 2019,IMT Atlantique Bretagne Pays de la Loire,France,276.0,555.0,-0.62,335.0,435.0,-0.1,-0.08
+overvalued in 2019,University of Bologna,Italy,127.0,316.0,-0.6,162.0,111.0,0.25,-0.11
+overvalued in 2019,Universiti Sains Malaysia,Malaysia,324.0,608.0,-0.6,660.0,322.0,0.51,0.69

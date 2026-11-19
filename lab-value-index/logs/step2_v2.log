@@ -1,0 +1,92 @@
+using your API key
+91158 candidates, 68989 already checked, 222 batches to go
+batch 1/222
+batch 51/222
+batch 101/222
+batch 151/222
+batch 201/222
+all batches done
+candidates 91158 records -> 91041 people after ORCID merge (117 merged)
+{'not PI': 39568, 'PI': 33631, 'possible PI': 17842}
+PI by country (top 15): {'CN': 12031, 'US': 4067, 'IN': 1692, 'JP': 1240, 'KR': 1159, 'DE': 1054, 'IT': 932, 'IR': 819, 'GB': 769, 'RU': 631, 'FR': 609, 'ES': 556, 'CA': 418, 'TR': 406, 'BR': 392}
+India: {'PI': 1692, 'possible PI': 672}
+long-span flags among PIs: 682
+using your API key
+top10_21_25: 125 batches to go
+  top10_21_25 1/125  (0 min)
+  top10_21_25 101/125  (7 min)
+budget exhausted during top10_21_25; rerun after the reset (midnight UTC)
+waiting up to 6.0 h for the budget reset
+using your API key
+top10_21_25: 18 batches to go
+  top10_21_25 1/18  (0 min)
+ca_16_20: 250 batches to go
+  ca_16_20 1/250  (1 min)
+  ca_16_20 101/250  (4 min)
+  ca_16_20 201/250  (7 min)
+top10_16_20: 125 batches to go
+  top10_16_20 1/125  (10 min)
+  top10_16_20 101/125  (12 min)
+top1_21_25: 125 batches to go
+  top1_21_25 1/125  (12 min)
+  top1_21_25 101/125  (14 min)
+ca_11_15: 250 batches to go
+  ca_11_15 1/250  (14 min)
+  ca_11_15 101/250  (16 min)
+  ca_11_15 201/250  (17 min)
+top10_11_15: 125 batches to go
+  top10_11_15 1/125  (18 min)
+  top10_11_15 101/125  (19 min)
+all metrics done
+people scored: 51473
+stage: {'new': 16803, 'established': 15085, 'early': 13117, 'senior': 6468}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 332, long span 1063
+corr(Q, PS) 0.32; corr(T, PS) -0.04; corr(Q, T) 0.52
+citation guard: measured 5038, ring flag 1700, watch 1211; concentration quartiles [0.075, 0.116, 0.182, 0.281]
+screen passes: 3064; top 300 by gap, countries {'CN': 213, 'IN': 12, 'US': 10, 'JP': 6, 'EG': 4, 'KR': 4, 'DE': 4, 'MX': 3, 'PL': 2, 'TR': 2, 'IQ': 2, 'PK': 2}
+p2c: using your API key
+p2c stage 1: 9921 PIs in pool, 402 list calls to go
+  list 1/402 (0 min)
+  list 101/402 (1 min)
+  list 201/402 (3 min)
+  list 301/402 (4 min)
+  list 401/402 (5 min)
+p2c stage 2: 5147 guard calls to go
+  guard 1/5147 (5 min)
+  guard 251/5147 (9 min)
+  guard 501/5147 (12 min)
+  guard 751/5147 (15 min)
+  guard 1001/5147 (18 min)
+  guard 1251/5147 (22 min)
+  guard 1501/5147 (26 min)
+  guard 1751/5147 (30 min)
+  guard 2001/5147 (34 min)
+  guard 2251/5147 (38 min)
+  guard 2501/5147 (44 min)
+  guard 2751/5147 (51 min)
+  guard 3001/5147 (56 min)
+  guard 3251/5147 (62 min)
+  guard 3501/5147 (66 min)
+  guard 3751/5147 (70 min)
+  guard 4001/5147 (75 min)
+  guard 4251/5147 (80 min)
+  guard 4501/5147 (84 min)
+  guard 4751/5147 (88 min)
+  guard 5001/5147 (92 min)
+p2c done
+people scored: 51473
+stage: {'new': 16803, 'established': 15085, 'early': 13117, 'senior': 6468}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 332, long span 1063
+corr(Q, PS) 0.32; corr(T, PS) -0.04; corr(Q, T) 0.52
+citation guard: measured 10185, ring flag 3295, watch 2419; concentration quartiles [0.073, 0.112, 0.176, 0.272]
+screen passes: 6473; top 300 by gap, countries {'CN': 200, 'IN': 16, 'US': 11, 'EG': 6, 'JP': 5, 'MX': 4, 'BG': 4, 'PL': 3, 'IR': 3, 'GB': 3, 'DE': 3, 'PT': 3}
+step 2 complete
+people scored: 51473
+stage: {'new': 16803, 'established': 15085, 'early': 13117, 'senior': 6468}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 332, long span 1063
+corr(Q, PS) 0.32; corr(T, PS) -0.04; corr(Q, T) 0.52
+citation guard: measured 10185, ring flag 843, watch 758; concentration quartiles [0.073, 0.112, 0.176, 0.272]
+screen passes: 8781; top 300 by gap, countries {'CN': 163, 'IN': 22, 'US': 14, 'TR': 11, 'IR': 8, 'EG': 7, 'MX': 5, 'BG': 5, 'IQ': 4, 'JP': 4, 'PL': 3, 'GB': 3}

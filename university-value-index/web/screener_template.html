@@ -1,0 +1,586 @@
+<meta charset="utf-8">
+<title>University Value Screener</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a stock screener. Header and filter rail on top, one wide table that scrolls inside its own frame,
+   blue = under-hyped (fair value above price), orange = over-hyped, grey = fairly priced. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunk: #eef1f4;
+  --ink: #142030;
+  --ink-2: #44526a;
+  --muted: #6c7889;
+  --line: #dce2e9;
+  --line-strong: #c3ccd7;
+  --under: #1d5fa6;
+  --under-soft: #d9e7f6;
+  --over: #b9531a;
+  --over-soft: #f8e1d2;
+  --hold: #e7eaee;
+  --on-strong: #ffffff;
+  --focus: #1d5fa6;
+  --warn-ink: #8a4a00;
+  --warn-soft: #fdf0d8;
+  --f-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131a; --surface: #151c26; --sunk: #1b2430; --ink: #e5eaf0; --ink-2: #aeb9c6; --muted: #808c9b;
+    --line: #253142; --line-strong: #344357; --under: #7fb2ec; --under-soft: #1c3550; --over: #f09a62; --over-soft: #4a2a17;
+    --hold: #263040; --on-strong: #0e131a; --focus: #7fb2ec; --warn-ink: #f3c27a; --warn-soft: #3d2c12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131a; --surface: #151c26; --sunk: #1b2430; --ink: #e5eaf0; --ink-2: #aeb9c6; --muted: #808c9b;
+  --line: #253142; --line-strong: #344357; --under: #7fb2ec; --under-soft: #1c3550; --over: #f09a62; --over-soft: #4a2a17;
+  --hold: #263040; --on-strong: #0e131a; --focus: #7fb2ec; --warn-ink: #f3c27a; --warn-soft: #3d2c12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-sans); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1480px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* header */
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--f-cond); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-family: var(--f-cond); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.lede { margin: 0; max-width: 72ch; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+details.howto { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+details.howto > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.howto > summary::before { content: "+"; font-family: var(--f-mono); color: var(--muted); width: 1ch; }
+details.howto[open] > summary::before { content: "−"; }
+.howto-body { padding: 0 14px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; color: var(--ink-2); }
+.howto-body dl { margin: 0; display: grid; gap: 6px; }
+.howto-body dt { font-weight: 600; color: var(--ink); }
+.howto-body dd { margin: 0 0 4px; }
+
+/* controls */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.row > .lbl { font-family: var(--f-cond); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 84px; }
+.search { flex: 1 1 260px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); }
+select { padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); max-width: 100%; }
+.num { width: 76px; padding: 7px 8px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); font-family: var(--f-mono); }
+.chip { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 999px; padding: 4px 11px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+.chip:hover { border-color: var(--ink-2); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.toggle input { accent-color: var(--under); width: 15px; height: 15px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px 24px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset { border: 1px dashed var(--line-strong); background: var(--sunk); border-radius: 6px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+.preset:hover { border-style: solid; border-color: var(--ink-2); }
+.preset.reset { background: transparent; }
+
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tab { border: 0; background: none; padding: 9px 14px; cursor: pointer; font-family: var(--f-cond); font-weight: 600; font-size: 14px; color: var(--muted);
+  border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+.status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; color: var(--ink-2); font-size: 13px; }
+.status b { font-family: var(--f-mono); font-weight: 500; color: var(--ink); }
+.btn { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.btn:hover { border-color: var(--ink-2); }
+
+/* table */
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 76vh; min-width: 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: middle; }
+th { position: sticky; top: 0; z-index: 2; background: var(--sunk); font-family: var(--f-cond); font-weight: 600; font-size: 12.5px; color: var(--ink-2);
+  vertical-align: bottom; white-space: normal; min-width: 72px; max-width: 132px; line-height: 1.2; }
+th button { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: flex-end; text-align: inherit; }
+th button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+th .arr { font-family: var(--f-mono); font-size: 11px; color: var(--muted); min-width: 1ch; }
+th[aria-sort] { color: var(--ink); }
+th[aria-sort] .arr { color: var(--ink); }
+th.l, td.l { text-align: left; }
+th.stick, td.stick { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+th.stick { z-index: 3; background: var(--sunk); min-width: 220px; max-width: none; }
+td.stick { border-right: 1px solid var(--line); }
+tbody tr:hover td { background: var(--sunk); }
+tbody tr:hover td.stick { background: var(--sunk); }
+td { font-family: var(--f-mono); font-size: 13px; }
+td.l { font-family: var(--f-sans); font-size: 13.5px; }
+.uname { all: unset; cursor: pointer; font-weight: 500; max-width: 300px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; }
+.uname:hover { text-decoration: underline; }
+.uname:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.mark { font-family: var(--f-cond); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--under); margin-left: 6px; font-weight: 600; }
+.na { color: var(--muted); }
+.band { color: var(--ink-2); }
+.band::before { content: "~"; color: var(--muted); }
+
+.pill { display: inline-block; border-radius: 4px; padding: 2px 8px; font-family: var(--f-sans); font-size: 12.5px; font-weight: 500; }
+.r-Buy { background: var(--under); color: var(--on-strong); }
+.r-Accumulate { background: var(--under-soft); color: var(--ink); }
+.r-Hold { background: var(--hold); color: var(--ink); }
+.r-Reduce { background: var(--over-soft); color: var(--ink); }
+.r-Avoid { background: var(--over); color: var(--on-strong); }
+.v-u { color: var(--under); font-weight: 500; }
+.v-o { color: var(--over); font-weight: 500; }
+
+.gap { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.gbar { position: relative; width: 44px; height: 8px; background: var(--sunk); border-radius: 2px; flex: none; }
+.gbar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--line-strong); }
+.gbar i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.gbar i.p { left: 50%; background: var(--under); }
+.gbar i.n { right: 50%; background: var(--over); }
+
+.pil { display: block; text-align: right; border-radius: 3px; padding: 1px 4px; }
+.flags { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: flex-start; }
+.flag { font-family: var(--f-sans); font-size: 11.5px; border-radius: 4px; padding: 1px 6px; background: var(--warn-soft); color: var(--warn-ink); white-space: nowrap; }
+.flag::before { content: "▲ "; font-size: 9px; }
+
+/* detail row */
+tr.detail td { background: var(--sunk); white-space: normal; text-align: left; font-family: var(--f-sans); padding: 14px 16px 18px; }
+tr.detail:hover td { background: var(--sunk); }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px 28px; width: min(1200px, calc(100vw - 80px)); position: sticky; left: 16px; }
+.dgrid h3 { margin: 0 0 6px; font-family: var(--f-cond); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; font-size: 13px; }
+.kv > span:nth-child(odd) { color: var(--ink-2); }
+.kv > span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
+.pbar { display: grid; grid-template-columns: 82px 1fr 30px; gap: 8px; align-items: center; font-size: 13px; }
+.pbar .track { height: 8px; background: var(--surface); border-radius: 2px; overflow: hidden; border: 1px solid var(--line); }
+.pbar .track i { display: block; height: 100%; background: var(--under); }
+.pbar span:last-child { font-family: var(--f-mono); text-align: right; }
+.dnote { color: var(--ink-2); font-size: 13px; }
+.dnote a { color: var(--under); }
+
+.more { display: flex; justify-content: center; padding: 12px; }
+.empty { padding: 32px 16px; text-align: center; color: var(--ink-2); }
+footer { color: var(--muted); font-size: 12.5px; max-width: 90ch; display: grid; gap: 6px; }
+.copybox { width: 100%; height: 120px; font-family: var(--f-mono); font-size: 12px; }
+
+@media (max-width: 640px) {
+  .row > .lbl { min-width: 100%; }
+  th.stick { min-width: 160px; }
+  .uname { max-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">University Value Index · scorecard formed November 2026</div>
+    <h1>University Value Screener</h1>
+    <p class="lede">1,862 research universities, priced like stocks. The <strong>price</strong> is how highly rankings and reputation rate a university. The <strong>fair value</strong> is what its research output, talent, funding and growth would justify. When fair value is above price, the university is under-hyped.</p>
+    <div class="legend" aria-label="Colour key">
+      <span><i class="sw" style="background:var(--under)"></i>Under-hyped: fundamentals ahead of reputation</span>
+      <span><i class="sw" style="background:var(--over)"></i>Over-hyped: reputation ahead of fundamentals</span>
+      <span><i class="sw" style="background:var(--hold);border:1px solid var(--line-strong)"></i>Fairly priced</span>
+    </div>
+  </header>
+
+  <details class="howto" id="howto">
+    <summary>How to read the columns</summary>
+    <div class="howto-body">
+      <dl>
+        <dt>Price rank</dt><dd>Rank by market perception: THE score, QS rank and QS academic reputation. 1 is the most famous.</dd>
+        <dt>Fair rank</dt><dd>Where 25 measures of research quality, scale, growth, talent, money, collaboration, outcomes and national R&amp;D say it should rank.</dd>
+        <dt>Valuation gap</dt><dd>Fair value minus price, in standard deviations. Positive means under-hyped. Backtested: a gap formed on 2019 data predicted 2020–2026 re-rating (rank correlation 0.17).</dd>
+      </dl>
+      <dl>
+        <dt>Expected re-rating</dt><dd>The model's forecast of how much the price will move over 3 years. Growth, scale and national R&amp;D drive it.</dd>
+        <dt>Student score</dt><dd>0–100, for a materials student looking for a master's or internship: field quality 30%, field depth 15%, materials under-hype 12%, soft matter 10%, expected re-rating 10%, research intensity 10%, overall under-hype 8%, openness to international students 5%.</dd>
+        <dt>Rating</dt><dd>Buy, Accumulate, Hold, Reduce or Avoid, from the gap and expected re-rating together. About 10% Buy, 20% Accumulate, 40% Hold.</dd>
+      </dl>
+      <dl>
+        <dt>Materials gap</dt><dd>OpenAlex materials strength (top-10% papers, 2021–24) minus QS Materials standing. Backtested on QS 2023 → 2026: 0.26. Universities whose strength is not confirmed by ShanghaiRanking (Web of Science) get no positive gap.</dd>
+        <dt>~ ranks</dt><dd>QS and ShanghaiRanking publish bands below the top 100–150. "~175" is the middle of the 151–200 band.</dd>
+        <dt>EU funding signal</dt><dd>Europe only (ETER data). EU projects, ERC grants, third-party funding, PhD students and patents per academic, ranked within each country. 50 is the national middle.</dd>
+      </dl>
+    </div>
+  </details>
+
+  <section class="panel" aria-label="Filters">
+    <div class="row">
+      <input id="q" class="search" type="search" placeholder="Search university or country" aria-label="Search university or country" autocomplete="off">
+      <select id="country" aria-label="Country"><option value="">All countries</option></select>
+    </div>
+    <div class="row"><span class="lbl">Quick views</span>
+      <div class="presets" id="presets">
+        <button class="preset" data-preset="shortlist">Regional shortlist (60)</button>
+        <button class="preset" data-preset="pool">Student screen pool</button>
+        <button class="preset" data-preset="matconf">Materials: under-rated and confirmed</button>
+        <button class="preset" data-preset="hidden">Under-hyped mid and small caps</button>
+        <button class="preset" data-preset="europe">Europe by EU funding signal</button>
+        <button class="preset reset" data-preset="reset">Clear all filters</button>
+      </div>
+    </div>
+    <div class="row" id="f-region"><span class="lbl">Region</span></div>
+    <div class="fgrid">
+      <div class="row" id="f-tier"><span class="lbl">Cap tier</span></div>
+      <div class="row" id="f-rating"><span class="lbl">Rating</span></div>
+    </div>
+    <div class="row" id="f-val"><span class="lbl">Valuation</span></div>
+    <div class="row"><span class="lbl">Only</span>
+      <label class="toggle"><input type="checkbox" id="t-shortlist">Regional shortlist</label>
+      <label class="toggle"><input type="checkbox" id="t-pool">Student screen pool</label>
+      <label class="toggle"><input type="checkbox" id="t-mat">Has materials data</label>
+      <label class="toggle"><input type="checkbox" id="t-conf">Materials confirmed by Web of Science</label>
+      <label class="toggle"><input type="checkbox" id="t-noflag">No red flags</label>
+      <label class="toggle"><input type="checkbox" id="t-eu">Has EU funding data</label>
+    </div>
+    <div class="row"><span class="lbl">Price rank</span>
+      <input id="prmin" class="num" type="number" min="1" max="1862" placeholder="from" aria-label="Price rank from">
+      <span class="na">to</span>
+      <input id="prmax" class="num" type="number" min="1" max="1862" placeholder="to" aria-label="Price rank to">
+      <span class="lbl" style="min-width:auto;margin-left:12px">Student score ≥</span>
+      <input id="svsmin" class="num" type="number" min="0" max="100" placeholder="0" aria-label="Minimum student score">
+    </div>
+  </section>
+
+  <div>
+    <div class="tabs" role="tablist" id="tabs" aria-label="Column sets"></div>
+  </div>
+
+  <div class="status">
+    <div id="count" aria-live="polite"></div>
+    <div class="row" style="gap:8px">
+      <button class="btn" id="copy">Copy table as CSV</button>
+    </div>
+  </div>
+  <div id="copyfallback" hidden>
+    <p class="dnote">Your browser blocked the clipboard. Select the text below and copy it.</p>
+    <textarea class="copybox" id="copytext" readonly aria-label="CSV text"></textarea>
+  </div>
+
+  <div class="frame" id="frame">
+    <table id="tbl">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+    <div class="more" id="morewrap" hidden><button class="btn" id="more">Show 100 more</button></div>
+  </div>
+
+  <footer>
+    <div>Click a university's name for its full profile. Click a column header to sort; click again to reverse. Missing values always sort last.</div>
+    <div>Sources: THE 2012–2027, QS 2012–2027 and QS subject tables 2023–2026, ShanghaiRanking ARWU and subject rankings, CWUR, CWTS Leiden, OpenAlex, World Bank, ETER. Rankings are opinions; this screen is a starting list for your own reading, not a verdict on any department.</div>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/[];
+
+const RATING_ORDER = ["Buy", "Accumulate", "Hold", "Reduce", "Avoid"];
+const VAL_ORDER = ["Undervalued", "Slightly undervalued", "Fairly valued", "Slightly overvalued", "Overvalued"];
+const TIER_ORDER = ["Mega-cap", "Large-cap", "Mid-cap", "Small-cap", "Micro-cap"];
+const REGIONS = ["USA", "Anglo (ex-US)", "Continental Europe", "China", "East Asia (ex-China)", "India", "Middle East", "Rest of world"];
+const FLAG_LABEL = { surge: "Output surge", star: "Star-dependent", unusual: "Unusual profile",
+  fastmat: "Materials output >12%/yr", unconfirmed: "Not confirmed by Web of Science" };
+const FLAG_TIP = {
+  surge: "Paper output jumped sharply; check whether quality kept up.",
+  star: "A large share of its standing comes from a few highly cited researchers or prizes.",
+  unusual: "Its profile is far from universities with a similar price; read its numbers with care.",
+  fastmat: "Materials papers grew more than 12% a year. Shown as a warning only; it does not change the score.",
+  unconfirmed: "OpenAlex rates its materials research more than 30 percentile points above ShanghaiRanking (Web of Science). It gets no materials under-hype credit." };
+
+const COLS = {
+  name: { k: "n", label: "University", type: "name", dir: 1 },
+  country: { k: "c", label: "Country", type: "text", dir: 1 },
+  rating: { k: "g", label: "Rating", type: "rating", dir: 1, tip: "Buy, Accumulate, Hold, Reduce or Avoid" },
+  val: { k: "v", label: "Valuation", type: "valuation", dir: 1 },
+  tier: { k: "t", label: "Cap tier", type: "tier", dir: 1, tip: "Size of reputation: Mega-cap = top 25 by price" },
+  pr: { k: "pr", label: "Price rank", type: "rank", dir: 1, tip: "Rank by rankings and reputation. 1 = most famous" },
+  fm: { k: "fm", label: "Fair rank", type: "rank", dir: 1, tip: "Rank its fundamentals justify" },
+  fs: { k: "fs", label: "Student fair rank", type: "rank", dir: 1, tip: "Fair rank with student-oriented weights" },
+  gap: { k: "gap", label: "Valuation gap", type: "gap", dir: -1, tip: "Fair value minus price, in SD. Positive = under-hyped" },
+  a: { k: "a", label: "Expected re-rating", type: "signed", dir: -1, tip: "Forecast 3-year price change. Positive = expected to rise" },
+  svs: { k: "svs", label: "Student score", type: "score", dir: -1, tip: "Student Value Score, 0–100" },
+  style: { k: "st", label: "Style", type: "text", dir: 1 },
+  flags: { k: "fl", label: "Red flags", type: "flags", dir: -1 },
+  qsm: { k: "qsm", label: "QS Materials rank", type: "band", dir: 1, tip: "QS Materials Science 2026" },
+  mfr: { k: "mfr", label: "Materials strength rank", type: "rank", dir: 1, tip: "Rank by OpenAlex top-10% materials papers, 2021–24" },
+  gm: { k: "gm", label: "Shanghai Materials rank", type: "band", dir: 1, tip: "ShanghaiRanking Materials Science & Engineering, latest" },
+  vgm: { k: "vgm", label: "Materials gap", type: "gap", dir: -1, tip: "Materials strength minus QS Materials standing. Positive = under-rated" },
+  mn: { k: "mn", label: "Materials papers 2021–24", type: "int", dir: -1 },
+  ms: { k: "ms", label: "Materials in top 10%", type: "pct", dir: -1, tip: "Share of materials papers in the world's top 10% most cited" },
+  ss: { k: "ss", label: "Biomaterials + polymers in top 10%", type: "pct", dir: -1 },
+  mg: { k: "mg", label: "Materials output growth", type: "growth", dir: -1, tip: "Yearly growth of materials papers" },
+  qc: { k: "qc", label: "QS Chemistry", type: "band", dir: 1 },
+  qce: { k: "qce", label: "QS Chemical Eng.", type: "band", dir: 1 },
+  pq: { k: "pq", label: "Quality", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  psc: { k: "psc", label: "Scale", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pgr: { k: "pgr", label: "Growth", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pta: { k: "pta", label: "Talent", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pre: { k: "pre", label: "Resources", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pne: { k: "pne", label: "Network", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pou: { k: "pou", label: "Outcomes", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  pma: { k: "pma", label: "National R&D", type: "pillar", dir: -1, tip: "Percentile, 0–100" },
+  the: { k: "the", label: "THE rank", type: "band", dir: 1 },
+  arwu: { k: "arwu", label: "Shanghai (ARWU) rank", type: "band", dir: 1 },
+  cwur: { k: "cwur", label: "CWUR rank", type: "rank", dir: 1 },
+  pp10: { k: "pp10", label: "All papers in top 10%", type: "pct", dir: -1, tip: "CWTS Leiden, all fields" },
+  pse10: { k: "pse10", label: "Physical sci. + eng. in top 10%", type: "pct", dir: -1, tip: "CWTS Leiden" },
+  pp10x: { k: "pp10x", label: "Top-10% share, forecast change to 2029", type: "pts", dir: -1, tip: "Percentage points" },
+  mom: { k: "mom", label: "Price momentum, 3 yr", type: "signed", dir: -1 },
+  fte: { k: "fte", label: "Students (FTE)", type: "int", dir: -1 },
+  sps: { k: "sps", label: "Students per staff", type: "dec1", dir: 1 },
+  intl: { k: "intl", label: "International students", type: "pct0", dir: -1 },
+  eu: { k: "eu", label: "EU funding signal", type: "score0", dir: -1, tip: "Within-country percentile mix, 0–100" },
+  erc: { k: "erc", label: "ERC grants", type: "int", dir: -1 },
+  eufp: { k: "eufp", label: "EU projects", type: "int", dir: -1 },
+  phd: { k: "phd", label: "PhD students per academic", type: "dec2", dir: -1 },
+};
+const VIEWS = [
+  { id: "overview", label: "Overview", cols: ["name", "country", "rating", "val", "tier", "pr", "fm", "gap", "a", "svs", "flags"] },
+  { id: "materials", label: "Materials", cols: ["name", "country", "qsm", "mfr", "gm", "vgm", "mn", "ms", "ss", "mg", "qc", "qce", "svs", "flags"] },
+  { id: "pillars", label: "Fundamentals", cols: ["name", "country", "pr", "fm", "pq", "psc", "pgr", "pta", "pre", "pne", "pou", "pma"] },
+  { id: "rankings", label: "Rankings and size", cols: ["name", "country", "pr", "the", "arwu", "cwur", "pp10", "pse10", "pp10x", "mom", "fte", "sps", "intl"] },
+  { id: "europe", label: "Europe", cols: ["name", "country", "eu", "erc", "eufp", "phd", "pr", "fm", "gap", "rating", "svs"] },
+];
+
+const DEFAULT = () => ({ q: "", country: "", region: [], tier: [], rating: [], val: [], shortlist: false, pool: false, mat: false,
+  conf: false, noflag: false, eu: false, prmin: "", prmax: "", svsmin: "", view: "overview", sort: { col: "svs", dir: -1 } });
+let S = DEFAULT();
+try { const saved = JSON.parse(localStorage.getItem("uvi-screener-v1") || "null"); if (saved) S = Object.assign(DEFAULT(), saved); } catch (e) {}
+const save = () => { try { localStorage.setItem("uvi-screener-v1", JSON.stringify(S)); } catch (e) {} };
+
+let shown = 100, open = new Set();
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MINUS = "−";
+const sgn = (x, nd) => (x > 0 ? "+" : x < 0 ? MINUS : "") + Math.abs(x).toFixed(nd);
+const fmtInt = (x) => Math.round(x).toLocaleString("en-US");
+
+function sortVal(r, c) {
+  const v = r[c.k];
+  if (v === undefined || v === null) return null;
+  if (c.type === "rating") return RATING_ORDER.indexOf(v);
+  if (c.type === "valuation") return VAL_ORDER.indexOf(v);
+  if (c.type === "tier") return TIER_ORDER.indexOf(v);
+  if (c.type === "flags") return v.length;
+  return v;
+}
+
+function cell(r, id) {
+  const c = COLS[id], v = r[c.k];
+  const left = ["name", "text", "rating", "valuation", "tier", "flags"].includes(c.type);
+  const cls = (left ? "l" : "") + (id === "name" ? " stick" : "");
+  let h;
+  if (c.type === "name") {
+    h = `<button class="uname" data-ror="${r.ror}" aria-expanded="${open.has(r.ror)}" title="${esc(v)}">${esc(v)}</button>` +
+      (r.sl ? `<span class="mark" title="On the regional shortlist: ${esc(r.sl)}">shortlist</span>` : "");
+  } else if (id === "qsm" && v === undefined && r.mfr !== undefined) {
+    h = `<span class="na" title="In the materials comparison set but not in the QS Materials table">not listed</span>`;
+  } else if (v === undefined || v === null || (Array.isArray(v) && !v.length)) {
+    h = c.type === "flags" ? "" : `<span class="na">–</span>`;
+  } else switch (c.type) {
+    case "text": h = esc(v); break;
+    case "rating": h = `<span class="pill r-${v}">${v}</span>`; break;
+    case "valuation": h = `<span class="${v.includes("Under") || v.includes("under") ? "v-u" : v.includes("ver") ? "v-o" : ""}">${v}</span>`; break;
+    case "tier": h = v.replace("-cap", ""); break;
+    case "rank": h = fmtInt(v); break;
+    case "band": h = Number.isInteger(v) ? fmtInt(v) : `<span class="band" title="Middle of a published band">${fmtInt(Math.floor(v))}</span>`; break;
+    case "gap": {
+      const w = Math.min(Math.abs(v) / 1.8, 1) * 22;
+      h = `<span class="gap">${sgn(v, 2)}<span class="gbar" aria-hidden="true"><i class="${v >= 0 ? "p" : "n"}" style="width:${w.toFixed(1)}px"></i></span></span>`;
+      break; }
+    case "signed": h = sgn(v, 2); break;
+    case "score": h = v.toFixed(1); break;
+    case "score0": h = String(v); break;
+    case "int": h = fmtInt(v); break;
+    case "pct": h = v.toFixed(1) + "%"; break;
+    case "pct0": h = v + "%"; break;
+    case "growth": h = sgn(v, 1) + "%"; break;
+    case "pts": h = sgn(v, 2); break;
+    case "dec1": h = v.toFixed(1); break;
+    case "dec2": h = v.toFixed(2); break;
+    case "pillar": h = `<span class="pil" style="background:color-mix(in oklab, var(--under) ${Math.round(v * 0.32)}%, transparent)">${v}</span>`; break;
+    case "flags": h = `<span class="flags">${v.map((f) => `<span class="flag" title="${esc(FLAG_TIP[f])}">${FLAG_LABEL[f]}</span>`).join("")}</span>`; break;
+    default: h = esc(v);
+  }
+  return `<td class="${cls}">${h}</td>`;
+}
+
+function passes(r) {
+  if (S.q) { const q = S.q.toLowerCase(); if (!r.n.toLowerCase().includes(q) && !r.c.toLowerCase().includes(q)) return false; }
+  if (S.country && r.c !== S.country) return false;
+  if (S.region.length && !S.region.includes(r.r)) return false;
+  if (S.tier.length && !S.tier.includes(r.t)) return false;
+  if (S.rating.length && !S.rating.includes(r.g)) return false;
+  if (S.val.length && !S.val.includes(r.v)) return false;
+  if (S.shortlist && !r.sl) return false;
+  if (S.pool && !r.pool) return false;
+  if (S.mat && r.mfr === undefined) return false;
+  if (S.conf && (r.mfr === undefined || (r.fl || []).includes("unconfirmed"))) return false;
+  if (S.noflag && (r.fl || []).length) return false;
+  if (S.eu && r.eu === undefined) return false;
+  const lo = parseFloat(S.prmin), hi = parseFloat(S.prmax), sv = parseFloat(S.svsmin);
+  if (!isNaN(lo) && r.pr < lo) return false;
+  if (!isNaN(hi) && r.pr > hi) return false;
+  if (!isNaN(sv) && !(r.svs >= sv)) return false;
+  return true;
+}
+
+function rows() {
+  const c = COLS[S.sort.col] || COLS.svs, dir = S.sort.dir;
+  const out = DATA.filter(passes);
+  out.sort((a, b) => {
+    const x = sortVal(a, c), y = sortVal(b, c);
+    if (x === null && y === null) return a.pr - b.pr;
+    if (x === null) return 1;
+    if (y === null) return -1;
+    if (typeof x === "string") return dir * x.localeCompare(y);
+    return dir * (x - y) || a.pr - b.pr;
+  });
+  return out;
+}
+
+function kv(pairs) {
+  return `<div class="kv">${pairs.filter(([, v]) => v !== null).map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("")}</div>`;
+}
+function f(r, id) {
+  const c = COLS[id], v = r[c.k];
+  if (v === undefined || v === null) return null;
+  const tmp = cell(r, id);
+  return tmp.replace(/^<td[^>]*>|<\/td>$/g, "");
+}
+function detail(r, span) {
+  const pil = ["pq", "psc", "pgr", "pta", "pre", "pne", "pou", "pma"].map((id) => {
+    const v = r[COLS[id].k];
+    return v === undefined ? "" : `<div class="pbar"><span>${COLS[id].label}</span><span class="track"><i style="width:${v}%"></i></span><span>${v}</span></div>`;
+  }).join("");
+  const fl = (r.fl || []).map((x) => `<p class="dnote"><span class="flag">${FLAG_LABEL[x]}</span> ${esc(FLAG_TIP[x])}</p>`).join("");
+  return `<tr class="detail"><td colspan="${span}"><div class="dgrid">
+    <div><h3>Valuation</h3>${kv([["Region", esc(r.r)], ["Cap tier", r.t], ["Valuation", f(r, "val")], ["Rating", f(r, "rating")], ["Style", esc(r.st)],
+      ["Peer group", esc(r.cl)], ["Price rank", f(r, "pr")], ["Fair rank", f(r, "fm")], ["Student fair rank", f(r, "fs")],
+      ["Valuation gap", r.gap !== undefined ? sgn(r.gap, 2) : null], ["Student-weighted gap", r.gs !== undefined ? sgn(r.gs, 2) : null],
+      ["Expected re-rating", f(r, "a")], ["Student score", f(r, "svs")], ["Price momentum, 3 yr", f(r, "mom")]])}</div>
+    <div><h3>Fundamentals (percentile)</h3><div style="display:grid;gap:5px">${pil}</div></div>
+    <div><h3>Materials</h3>${kv([["QS Materials", f(r, "qsm") || (r.mfr !== undefined ? "not listed" : null)], ["Materials strength rank", f(r, "mfr")],
+      ["ShanghaiRanking Materials", f(r, "gm")], ["Materials gap", r.vgm !== undefined ? sgn(r.vgm, 2) : null], ["Papers 2021–24", f(r, "mn")],
+      ["In world top 10%", f(r, "ms")], ["Biomaterials + polymers top 10%", f(r, "ss")], ["Output growth / yr", f(r, "mg")],
+      ["QS Chemistry", f(r, "qc")], ["QS Chemical Eng.", f(r, "qce")]])}</div>
+    <div><h3>Rankings and size</h3>${kv([["THE", f(r, "the")], ["ARWU", f(r, "arwu")], ["CWUR", f(r, "cwur")], ["All papers in top 10%", f(r, "pp10")],
+      ["Phys. sci. + eng. top 10%", f(r, "pse10")], ["Top-10% forecast change", f(r, "pp10x")], ["Students (FTE)", f(r, "fte")],
+      ["Students per staff", f(r, "sps")], ["International students", f(r, "intl")]])}
+      ${r.eu !== undefined ? `<h3 style="margin-top:12px">Europe (ETER)</h3>${kv([["EU funding signal", f(r, "eu")], ["ERC grants", f(r, "erc")], ["EU projects", f(r, "eufp")], ["PhD per academic", f(r, "phd")]])}` : ""}</div>
+    <div style="grid-column:1/-1">${r.sl ? `<p class="dnote">On the regional shortlist for <strong>${esc(r.sl)}</strong>.</p>` : ""}${fl}
+      <p class="dnote">ROR record: <a href="https://ror.org/${r.ror}" target="_blank" rel="noopener">ror.org/${r.ror}</a></p></div>
+  </div></td></tr>`;
+}
+
+function render() {
+  const view = VIEWS.find((v) => v.id === S.view) || VIEWS[0];
+  // tabs
+  $("tabs").innerHTML = VIEWS.map((v) => `<button class="tab" role="tab" data-view="${v.id}" aria-selected="${v.id === view.id}">${v.label}</button>`).join("");
+  // head
+  $("head").innerHTML = view.cols.map((id) => {
+    const c = COLS[id], left = ["name", "text", "rating", "valuation", "tier", "flags"].includes(c.type);
+    const active = S.sort.col === id;
+    const arr = active ? (S.sort.dir === 1 ? "▲" : "▼") : "";
+    return `<th class="${left ? "l" : ""}${id === "name" ? " stick" : ""}" ${active ? `aria-sort="${S.sort.dir === 1 ? "ascending" : "descending"}"` : ""} ${c.tip ? `title="${esc(c.tip)}"` : ""}>` +
+      `<button data-sort="${id}">${c.label}<span class="arr">${arr}</span></button></th>`;
+  }).join("");
+  const R = rows();
+  const vis = R.slice(0, shown);
+  $("body").innerHTML = vis.length ? vis.map((r) => `<tr>${view.cols.map((id) => cell(r, id)).join("")}</tr>` + (open.has(r.ror) ? detail(r, view.cols.length) : "")).join("")
+    : `<tr><td colspan="${view.cols.length}" class="empty">No universities match these filters. Loosen one, or use “Clear all filters”.</td></tr>`;
+  $("morewrap").hidden = R.length <= shown;
+  $("more").textContent = `Show ${Math.min(100, R.length - shown)} more`;
+  $("count").innerHTML = `Showing <b>${Math.min(shown, R.length).toLocaleString("en-US")}</b> of <b>${R.length.toLocaleString("en-US")}</b> matching · ${DATA.length.toLocaleString("en-US")} universities in total`;
+  window.__rows = R; window.__view = view;
+}
+
+function syncControls() {
+  $("q").value = S.q; $("prmin").value = S.prmin; $("prmax").value = S.prmax; $("svsmin").value = S.svsmin;
+  ["shortlist", "pool", "mat", "conf", "noflag", "eu"].forEach((k) => { $("t-" + k).checked = !!S[k]; });
+  document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", S[b.dataset.f].includes(b.dataset.v)));
+  fillCountries();
+  $("country").value = S.country;
+}
+function fillCountries() {
+  const set = new Set(DATA.filter((r) => !S.region.length || S.region.includes(r.r)).map((r) => r.c));
+  const list = [...set].sort();
+  if (S.country && !set.has(S.country)) S.country = "";
+  $("country").innerHTML = `<option value="">All countries (${list.length})</option>` + list.map((c) => `<option>${esc(c)}</option>`).join("");
+  $("country").value = S.country;
+}
+function chips(id, key, values, labelFn) {
+  const el = $(id);
+  el.insertAdjacentHTML("beforeend", values.map((v) => `<button class="chip" data-f="${key}" data-v="${esc(v)}" aria-pressed="false">${labelFn ? labelFn(v) : esc(v)}</button>`).join(""));
+}
+function update() { shown = 100; save(); render(); }
+
+chips("f-region", "region", REGIONS);
+chips("f-tier", "tier", TIER_ORDER, (v) => v.replace("-cap", ""));
+chips("f-rating", "rating", RATING_ORDER);
+chips("f-val", "val", VAL_ORDER);
+
+document.addEventListener("click", (e) => {
+  const chip = e.target.closest(".chip");
+  if (chip) {
+    const arr = S[chip.dataset.f], v = chip.dataset.v, i = arr.indexOf(v);
+    i < 0 ? arr.push(v) : arr.splice(i, 1);
+    chip.setAttribute("aria-pressed", i < 0);
+    if (chip.dataset.f === "region") fillCountries();
+    return update();
+  }
+  const sb = e.target.closest("[data-sort]");
+  if (sb) {
+    const id = sb.dataset.sort;
+    S.sort = S.sort.col === id ? { col: id, dir: -S.sort.dir } : { col: id, dir: COLS[id].dir };
+    return update();
+  }
+  const tab = e.target.closest("[data-view]");
+  if (tab) {
+    S.view = tab.dataset.view;
+    const v = VIEWS.find((x) => x.id === S.view);
+    if (!v.cols.includes(S.sort.col)) S.sort = { col: { materials: "vgm", pillars: "fm", rankings: "pr", europe: "eu" }[S.view] || "svs", dir: S.view === "pillars" || S.view === "rankings" ? 1 : -1 };
+    return update();
+  }
+  const nm = e.target.closest(".uname");
+  if (nm) { const k = nm.dataset.ror; open.has(k) ? open.delete(k) : open.add(k); return render(); }
+  const p = e.target.closest("[data-preset]");
+  if (p) {
+    const base = DEFAULT();
+    const P = {
+      reset: {},
+      shortlist: { shortlist: true, sort: { col: "svs", dir: -1 } },
+      pool: { pool: true, sort: { col: "svs", dir: -1 } },
+      matconf: { conf: true, view: "materials", sort: { col: "vgm", dir: -1 } },
+      hidden: { tier: ["Mid-cap", "Small-cap"], val: ["Undervalued", "Slightly undervalued"], sort: { col: "gap", dir: -1 } },
+      europe: { eu: true, view: "europe", sort: { col: "eu", dir: -1 } },
+    }[p.dataset.preset];
+    S = Object.assign(base, P, { view: P.view || (p.dataset.preset === "reset" ? S.view : "overview") });
+    open.clear(); syncControls(); return update();
+  }
+});
+$("more").addEventListener("click", () => { shown += 100; render(); });
+let qt;
+$("q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); update(); }, 120); });
+$("country").addEventListener("change", (e) => { S.country = e.target.value; update(); });
+["prmin", "prmax", "svsmin"].forEach((k) => $(k).addEventListener("input", (e) => { S[k] = e.target.value; update(); }));
+["shortlist", "pool", "mat", "conf", "noflag", "eu"].forEach((k) => $("t-" + k).addEventListener("change", (e) => { S[k] = e.target.checked; update(); }));
+
+$("copy").addEventListener("click", () => {
+  const view = window.__view, R = window.__rows;
+  const q = (s) => /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  const lines = [view.cols.map((id) => q(COLS[id].label)).join(",")].concat(R.map((r) => view.cols.map((id) => {
+    const v = r[COLS[id].k];
+    if (v === undefined || v === null) return "";
+    if (Array.isArray(v)) return q(v.map((x) => FLAG_LABEL[x]).join("; "));
+    return q(String(v));
+  }).join(",")));
+  const text = lines.join("\n"), btn = $("copy");
+  const done = () => { btn.textContent = `Copied ${R.length} rows`; setTimeout(() => (btn.textContent = "Copy table as CSV"), 2000); };
+  const fallback = () => { $("copyfallback").hidden = false; const t = $("copytext"); t.value = text; t.focus(); t.select(); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (err) { fallback(); }
+});
+
+syncControls();
+render();
+</script>

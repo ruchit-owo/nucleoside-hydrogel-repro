@@ -1,0 +1,21 @@
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 1 list calls to go
+  list 1/1 (0 min)
+p2c stage 2: 12 guard calls to go
+  guard 1/12 (0 min)
+p2c done
+pool: 8760 PIs (6308 with >= 10 papers)
+retractions: 12 PIs, 1 batches
+independence: 6785 PIs, 808 list calls (+ partner look-ups)
+budget reserve reached (26 calls left); rerun after 00:05 UTC to continue
+2026-11-19 08:59 UTC: waiting 15.2 h for the budget reset
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8769 PIs (6313 with >= 10 papers)
+retractions: 13 PIs, 1 batches
+independence: 6795 PIs, 809 list calls (+ partner look-ups)
+budget reserve reached (23 calls left); rerun after 00:05 UTC to continue
+2026-11-19 12:40 UTC: p2d waiting 11.5 h for the budget reset

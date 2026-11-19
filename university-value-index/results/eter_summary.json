@@ -1,0 +1,13 @@
+{
+ "n_matched": 629,
+ "kept": [
+  "eufp_per_acad",
+  "third_party_share",
+  "private_share",
+  "phd_per_acad",
+  "erc_per_100_acad",
+  "patents_per_100_acad",
+  "students_per_acad"
+ ],
+ "backtest_n": 433
+}

@@ -1,0 +1,12 @@
+{
+ "headline_2023_3y": {
+  "formation": 2023,
+  "horizon_y": 3,
+  "signal": "gap_wos_guard",
+  "n": 604,
+  "IC": 0.25457884598782615,
+  "Q5_minus_Q1": 0.38838011666313194,
+  "t_beyond_price": 7.911650093819556
+ },
+ "pooled_mean_IC_gap_wos_guard": 0.2141253545086078
+}

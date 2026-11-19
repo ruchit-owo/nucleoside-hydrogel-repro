@@ -97,8 +97,8 @@ the deposited data, which establishes that any later difference is due to a
 change in method and not to a failure to reproduce. The second is to re-evaluate
 the model with feature selection inside the cross-validation loop, and to
 attribute the change to individual steps. The third is to ask how much the
-result depends on choices the original study fixed---the identity of the selected
-descriptors, the selection method, and the molecular representation---and how
+result depends on choices the original study fixed (the identity of the selected
+descriptors, the selection method, and the molecular representation), and how
 performance scales with the number of training molecules. The fourth is to ask
 whether an uncertainty estimate would have flagged the molecules on which the
 published model was later shown to be wrong. Throughout, an effort has been made to separate
@@ -120,8 +120,8 @@ values are removed.
 
 Because the alvaDesc descriptors were not recomputed here, the deposited
 matrix was checked for correspondence with the deposited structures. Ten descriptors that
-RDKit \cite{rdkit} computes under the same definitions---molecular weight,
-average atomic mass, and counts of atoms, bonds and individual elements---agree
+RDKit \cite{rdkit} computes under the same definitions (molecular weight,
+average atomic mass, and counts of atoms, bonds and individual elements) agree
 with the deposited values to the last digit for all 71 molecules. Exact
 agreement of molecular weight across every molecule rules out any misalignment
 between the structure list and the descriptor matrix. Three further descriptors
@@ -150,13 +150,13 @@ that touches the analysis concerns the logistic-regression \texttt{l1\_ratio}
 argument, which the original search varied but which had no effect there, since
 it is ignored under the \texttt{liblinear} solver with an $L_2$ penalty. In the
 newer version the same argument raises an error, so it was drawn during the
-hyperparameter search---to keep the search trajectory identical---but not passed
+hyperparameter search, to keep the search trajectory identical, but not passed
 to the estimator, which reproduces the original behaviour.
 
 \subsection{Leak-free evaluation}
 
-For the re-evaluation the whole pipeline---rank-sum filter, scaler, correlation
-filter, recursive feature elimination, and the classifier---was built so that
+For the re-evaluation the whole pipeline (rank-sum filter, scaler, correlation
+filter, recursive feature elimination, and the classifier) was built so that
 every data-dependent step is fitted inside each training fold and no test fold
 influences the features or the model. Performance was measured by nested
 cross-validation, with an outer $5\times10$ repeated stratified loop for
@@ -164,8 +164,8 @@ reporting and an inner loop for choosing the regularisation strength. The
 logistic-regression penalty $C$ was the only tuned hyperparameter, since the
 other two searched in the original study have no effect on this problem.
 
-The four steps that use the full dataset in the published pipeline---the filter,
-the scaler, the correlation filter and the feature elimination---form a prefix of
+The four steps that use the full dataset in the published pipeline (the filter,
+the scaler, the correlation filter and the feature elimination) form a prefix of
 the pipeline. This lets each be reintroduced one at a time. Fitting the leading
 $k$ steps on all 71 molecules and then cross-validating the honest remainder
 gives an ablation ladder in which the change at each rung is the contribution of
@@ -252,8 +252,10 @@ The optimal logistic-regression model reproduces closely. Its accuracy is
 0.953 against 0.95; the recursive elimination independently selects
 24 descriptors. (The paper's Table~1 tabulates only accuracy and AUC; recall and
 $F_1$ are given in its Results text, and precision is not reported, so the value
-of 0.664 obtained here has no published counterpart.) Two of the sixteen
-cells reproduce less well. The decision-tree model after feature elimination is
+of 0.664 obtained here has no published counterpart.)
+
+Two of the sixteen cells reproduce less well. The decision-tree model after
+feature elimination is
 reported at 0.59, below its own 40-descriptor value, whereas a value of
 0.686 is obtained here; the published number appears to reflect a particular elimination
 outcome and is not central to any conclusion. The random-forest cell on 144
@@ -273,8 +275,8 @@ standard error across the 50 repeated folds. The wider interval reaches below
 the majority-class baseline, so accuracy alone does not establish an effect.
 
 The ablation ladder (Table~\ref{tab:ladder}, Figure~\ref{fig:ladder}) locates
-the difference. Reintroducing the univariate filter---selecting which of the
-4175 descriptors to keep using all 71 labels---raises the accuracy by
+the difference. Reintroducing the univariate filter, which chooses among the
+4175 descriptors using all 71 labels, raises the accuracy by
 0.069, which is almost the entire gap. The scaler, the correlation filter
 and the feature-elimination step each change the accuracy by at most
 0.016, and the correlation filter is slightly favourable when removed.
@@ -352,8 +354,8 @@ the 24, which confirms that the reimplementation matches the original procedure.
 The identity of the selected descriptors is thus largely a property of which 71
 molecules happen to be in the dataset, and a chemical reading of the individual
 descriptors is not well supported. The two most stable descriptors are
-interpretable ones---a partial-charge surface-area descriptor and a
-hydrogen-bonding fragment count---and the stable group as a whole is dominated by
+interpretable ones: a partial-charge surface-area descriptor and a
+hydrogen-bonding fragment count. The stable group as a whole is dominated by
 descriptors related to charge, hydrogen bonding and lipophilicity, which are the
 properties the original study associated with gelation. The property-level
 account survives even though the specific 24 descriptors do not.
@@ -369,13 +371,24 @@ bootstrap resamples. Only two descriptors are recovered in at least
 
 The choice of selection method also matters more than one might expect. Holding
 the representation and classifier fixed, the leak-free AUC ranges from
-0.644 to 0.772 across six selectors, a spread as large as the leak
-itself. The univariate rank-sum filter used in the original study is among the
+0.644 to 0.772 across six selectors (Figure~\ref{fig:selector}), a spread
+as large as the leak itself. The univariate rank-sum filter used in the
+original study is among the
 weakest (AUC 0.675); $L_1$ selection, elastic-net selection, and using no
 selection at all (an $L_2$-regularised model on the full descriptor set) all do
 better. The three-step apparatus was therefore not only the source of the leak
 but also a comparatively poor selector, and a regularised model on the raw
 features would have avoided both problems.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_selector_sensitivity.pdf}
+\caption{Leak-free AUC for six feature-selection methods, with the
+representation and the classifier held fixed. The univariate rank-sum filter
+used in the original study is among the weakest, and the spread across selectors
+is as large as the leakage effect itself.}
+\label{fig:selector}
+\end{figure}
 
 \subsection{Open-source representations perform as well}
 
@@ -385,7 +398,9 @@ and the RDKit two-dimensional descriptors reach the highest values,
 0.768 and 0.767, and the alvaDesc set used in the original study
 sits sixth at 0.713. Six open representations match or exceed it, but all
 lie between 0.673 and 0.768, so no representation escapes the ceiling
-set by the small dataset. The 150 RDKit two-dimensional descriptors are of
+set by the small dataset.
+
+The 150 RDKit two-dimensional descriptors are of
 particular practical interest: they are interpretable, require no commercial
 software, and perform at least as well as the alvaDesc set, which makes them a
 usable basis for screening molecules that lie outside the deposited descriptor
@@ -472,8 +487,9 @@ chance: the model was, if anything, more confident on its errors
 is a moderate separator (AUC 0.67); nearest-neighbour distance is not
 (AUC 0.46). The novelty
 signal is the strongest (AUC 0.74, one-sided $p=0.072$): the errors
-are more structurally novel than the correct predictions on average. The
-separation is imperfect. Two of the four errors, xanthosine and the
+are more structurally novel than the correct predictions on average.
+
+The separation is imperfect. Two of the four errors, xanthosine and the
 dichlorobenzimidazole riboside, are among the more novel molecules, ranking third
 and fifth of the 23, but the two most novel molecules are correctly predicted,
 and the other two errors lie near the middle of the novelty range. With only four
@@ -532,7 +548,9 @@ criteria (about 22\% by leverage alone), consistent with the finding that most o
 the screen is extrapolation. The re-ranking therefore comes not from the
 probability but from the applicability domain: a composite score that trades
 recalibrated probability against relative closeness to the training set overlaps
-the original top decile by only 38.1\%. Two lists are reported rather than one: a
+the original top decile by only 38.1\%.
+
+Two lists are reported rather than one: a
 shortlist ranked by that composite, and a companion list of high-scoring but
 structurally distant molecules on which the model is confident but, by the
 evidence above, least likely to be correct. The equal weighting of probability
@@ -543,8 +561,8 @@ provided so that the weighting can be changed.
 \section{Discussion}
 
 The reproduction and the re-evaluation point in the same direction. The
-published pipeline does what the original study says it does---the numbers
-reproduce, in the case of the optimal model to three decimals---but the reported
+published pipeline does what the original study says it does, and the numbers
+reproduce, in the case of the optimal model to three decimals. The reported
 accuracy is an optimistic estimate of how the model would perform on unseen
 molecules. Moving feature selection inside the cross-validation lowers the
 accuracy from 0.71 to 0.645, and almost all of that change comes from
@@ -602,10 +620,12 @@ The nucleoside hydrogel model of Li et al.\ \cite{li2024} reproduces from the de
 data, and its optimal model reproduces to three decimal places. When feature
 selection is moved inside the cross-validation, the accuracy falls from
 0.71 to 0.645, with a confidence interval about five times wider than
-originally quoted, and a single step---the univariate filter applied to all
-labels---accounts for almost the whole difference. The model nonetheless
+originally quoted, and a single step, the univariate filter applied to all
+labels, accounts for almost the whole difference. The model nonetheless
 separates gelators from non-gelators above chance, so the correction concerns the
-size and certainty of the effect rather than its existence. The selected
+size and certainty of the effect rather than its existence.
+
+The selected
 descriptors are only weakly reproducible; an open-source representation performs
 as well as the commercial one; and the accuracy is still rising at $n=71$, so
 more labelled data, not a better model, is the main need. For deciding when to
