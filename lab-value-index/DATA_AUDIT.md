@@ -1100,12 +1100,15 @@ ordering labs is the only thing a lab-level outcome term would be for. With 9 la
 correlation above about +0.65, so this rules out a strong relation and nothing weaker; it is not evidence that
 the two disagree systematically.
 
-**Nothing from P7b enters any score, and no grade value enters the repo.** Writing the first version of
-`p7e_hand_read.csv` broke that rule within the hour: it carried the seven grades per named PI into `results/`.
-It now carries only what was readable — people the lab lists, undergraduates it names, alumni destinations it
-publishes, pages read, and a boolean per grade saying whether any evidence existed. `p7f_handread.txt` labels
-the graded labs A–E rather than naming them. The grade values themselves live only in
-`interim/p7e_profiles.csv` and `interim/p7e_reading.json` on D:, shown in the local screener and nowhere else — the same rule `p7_people_signals_pilot.csv` has always
+**Nothing from P7b enters any score, and this section's own rule was broken twice before it held.** First
+`p7e_hand_read.csv` carried the seven grade values per named PI; it now carries only what was readable — people
+the lab lists, undergraduates it names, alumni destinations it publishes, pages read, and a boolean per grade
+saying whether any evidence existed. Then both P7b tables were committed at all, when `.gitignore`'s standing
+rule is that a file with a `display_name` column is a published ranking of named people: `p7e_finalists.csv`
+and `p7e_hand_read.csv` are now ignored and untracked, and the commit after the mistake says so. What stays
+tracked is `results/p7f_handread.txt`, which labels the graded labs A–E and names nobody. The grade values
+live only in `interim/p7e_profiles.csv` and `interim/p7e_reading.json` on D:, shown in the local screener and
+nowhere else — the same rule `p7_people_signals_pilot.csv` has always
 followed. Hand-read alumni are appended to `p7_alumni_rows.csv` in its existing anonymous schema with source
 `lab page (P7b)`: role, year left, category, destination organisation, confidence. No name, no profile link,
 no OpenAlex id. 62 such rows were added; a check for the specific trainee names seen on the pages, and for any

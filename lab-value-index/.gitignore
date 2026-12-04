@@ -21,6 +21,15 @@ results/p9d_project_targets.csv
 results/p9c_action_*.md
 results/p9d_project_targets.md
 
+# Added 5 Dec 2026: P7b's two tables. Both have `display_name` as the first column,
+# so both are shortlists of named professors under the rule above, and p7e_hand_read
+# additionally says how much each named PI publishes about their own students. They
+# were committed once by mistake and removed in the next commit. The analysis that
+# rests on them, results/p7f_handread.txt, labels the graded labs A-E and names
+# nobody, so it stays tracked.
+results/p7e_finalists.csv
+results/p7e_hand_read.csv
+
 # Added 3 Dec 2026: two more that slipped past the rule above. The screener page
 # carries all 7,261 PIs inline as JSON, so it is the ranking of named people in its
 # most complete form; its template holds no data and stays tracked. The access

@@ -781,8 +781,10 @@ P7c launch proxy's *level* turns out to be close to the real faculty rate (22.1%
 correcting REPORT section 4a's worry, while showing no sign of ranking labs the way their own alumni pages do.
 
 **Data handling, unchanged from 14c.** Graded judgements about named people stay on D: and in the local
-screener: `interim/p7e_profiles.csv` and `interim/p7e_reading.json`, never the repo. The cut and the lab-level
-aggregates are derived from committed files and go in `results/`. Alumni are one anonymous row each.
+screener: `interim/p7e_profiles.csv` and `interim/p7e_reading.json`, never the repo. `results/p7e_finalists.csv`
+and `results/p7e_hand_read.csv` are gitignored too, because both start with `display_name` and the standing
+rule is that such a file is a published ranking of named people. The only tracked P7b output is
+`results/p7f_handread.txt`, which labels the graded labs A–E. Alumni are one anonymous row each.
 
 **Decision 6 is still open and now blocks something.** Without confirmed LinkedIn private mode, reading a PI's
 profile would show the user's name to people they plan to email, so 14a's encouragement counter was taken from
