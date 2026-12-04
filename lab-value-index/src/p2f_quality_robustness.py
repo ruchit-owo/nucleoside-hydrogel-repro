@@ -175,12 +175,21 @@ def main(argv=None):
     ap.add_argument("--n-top", type=int, default=400)
     ap.add_argument("--n-ctrl", type=int, default=400)
     ap.add_argument("--reserve", type=int, default=40)
+    ap.add_argument("--shortlist", action="store_true",
+                    help="fetch the P9 shortlist instead of the top/control sample, so the "
+                         "individual-researcher label of p2i covers the labs actually being "
+                         "written to. Same cache, same fields, grp='shortlist'.")
     a = ap.parse_args(argv)
     STATE["reserve"], STATE["remaining"] = a.reserve, None
     key = openalex_key()
     S.params = {"api_key": key} if key else {}
     u = pd.read_parquet(INTERIM / "pi_scores_prelim.parquet")
-    smp = sample(u, a.n_top, a.n_ctrl)
+    if a.shortlist:
+        sl = pd.read_csv(RESULTS / "p9_shortlist_internship.csv")
+        ids = set(sl[sl.shortlist].id)
+        smp = u[u.id.isin(ids)].assign(grp="shortlist")
+    else:
+        smp = sample(u, a.n_top, a.n_ctrl)
     path = INTERIM / "p2f_quality.jsonl"
     done = {d["key"] for d in read_jsonl(path)}
     todo = [r for r in smp.itertuples() if r.key not in done]

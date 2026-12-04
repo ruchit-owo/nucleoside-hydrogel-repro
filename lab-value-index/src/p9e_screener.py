@@ -88,6 +88,15 @@ def main():
                         + 30 * d.fit_pct.fillna(0) / 100
                         + 30 * d.reach_pct / 100)
 
+    # Audit item 39: say which entries are individual researchers rather than labs.
+    solo = {r["key"]: r["unit_type"] for r in
+            (json.loads(l) for l in (INTERIM / "p2i_solo.jsonl").open(encoding="utf-8"))}         if (INTERIM / "p2i_solo.jsonl").exists() else {}
+    # The shortlist CSV carries the OpenAlex id; the caches are keyed by ORCID where one
+    # exists, so the label has to be joined through the scores table.
+    id2key = pd.read_parquet(INTERIM / "pi_scores_prelim.parquet", columns=["id", "key"])
+    d = d.merge(id2key.drop_duplicates("id"), on="id", how="left")
+    d["unit_type"] = d.key.map(solo)
+
     p7 = pilot_records()
     rows = []
     for k, r in enumerate(d.itertuples()):
@@ -103,6 +112,7 @@ def main():
             "lr": lst(r.live_routes), "nd": None if pd.isna(r.next_deadline) else r.next_deadline,
             "br": None if pd.isna(r.blocked_routes) else str(r.blocked_routes)[:200],
             "w": lst(str(r.watches).replace(",", ";")) if isinstance(r.watches, str) else [],
+            "ut": getattr(r, "unit_type", None) if isinstance(getattr(r, "unit_type", None), str) else None,
             "sl": bool(r.shortlist), "pl": bool(r.pilot_enriched),
             "oa": str(r.id).rsplit("/", 1)[-1] if isinstance(r.id, str) else None,
             "or": r.orcid if isinstance(r.orcid, str) else None,

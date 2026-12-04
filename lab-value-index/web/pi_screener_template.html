@@ -274,6 +274,7 @@ const COLS = [
   { k: "c", label: "Country", type: "text", cls: "l" },
   { k: "sg", label: "Stage", type: "text", cls: "l" },
   { k: "tr", label: "Tier", type: "tier", cls: "l" },
+  { k: "ut", label: "Unit", type: "unit", cls: "l", tip: "Is this a lab? From byline position on corresponding-author papers 2021-25. Audit item 39: the index was ranking individual researchers as labs" },
   { k: "ps", label: "Pitch", type: "n1", tip: "Project-first score: computational share, topic fit, reachability" },
   { k: "is", label: "Internship", type: "n1", tip: "Partial: 57% of the intended weight is measured" },
   { k: "gp", label: "Gap", type: "gap", tip: "Output minus institutional standing, percentile within stage" },
@@ -358,6 +359,14 @@ function cell(r, col) {
   switch (col.type) {
     case "name": return '<button type="button" data-k="' + esc(r.k) + '">' + esc(r.n) + "</button>";
     case "tier": return '<span class="tag">' + (r.tr === "A measured" ? "A" : "B") + "</span>";
+    case "unit": {
+      // "unmeasured" is shown, never blanked: most of the pool has no byline data and
+      // silently printing "lab" would make exactly the claim audit item 39 objected to.
+      if (!r.ut) return '<span class="na" title="no byline data for this PI">not measured</span>';
+      if (r.ut === "individual") return '<span class="tag stop" title="corresponding and first author on 70%+ of papers: a researcher without a group, not a lab head">Individual</span>';
+      if (r.ut === "small group") return '<span class="tag hold" title="high first-author share or fewer than 25 distinct co-authors">Small group</span>';
+      return '<span class="tag">Lab</span>';
+    }
     case "n1": return n1(r[col.k]);
     case "n0": return n0(r[col.k]);
     case "pct": return pct(r[col.k]);
