@@ -1,6 +1,6 @@
 # Lab Value Index: analysis plan
 
-Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). Remaining: P7 at scale, P7b, a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
+Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). P7 at scale ran on 5 Dec (section 24): mentorship and capacity are now measured for all 370 shortlisted labs and both were declined as score terms, so coverage stays 0.57. Remaining: P7b on a narrow cut, a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
 
 Status (23 Nov 2026): P1 done (91,158 candidates after the v2 nanomedicine topics); P2 scoring done, citation guard recalibrated, P2d integrity checks complete over the whole pool (sections 16-27, `DATA_AUDIT.md`); P7 people-signal pilot on 35 target labs. Section 15 (career tracks) added 19 Nov. Round 5 of the audit (21 Nov) finished every OpenAlex pass: the current-lab recount over the whole screen (6,229 PIs), same-institution and co-corresponding over the whole pool, then `p2f`, `p2g` and `p2h`. Measured screen 5,393. Group size does not drive the score (Spearman -0.21 against the gap), journal capture does not occur in this slice, and the labelled-vs-control separation settled at 22.9% against 13.1% once both sides had data (sections 25-27, `DATA_AUDIT.md`). P9 then ran early, ahead of P4-P6, because summer-2027 internship programmes close in December-February: `src/p9_shortlist.py` gives 370 reachable, topic-matched candidates across two evidence tiers at 57% score coverage (section 17); P9b then settled access (section 18): only 25 of the 370 have a live programme route, every India-specific bilateral route for summer 2027 has closed, and the earliest live deadline is ETH on 16 December 2026. P9d then re-ranked the shortlist for project-first outreach (section 19), which is the chosen approach: a small working project sent to the lab rather than an email. P9e builds the screener page itself (section 20): web/pi_screener.html, 7,261 labs, local only. Builds on the University Value Index (`../university-value-index/`) and on the draft report `deep-research-report(1).md` (the "LFAI" draft).
 
@@ -727,3 +727,28 @@ is not approximated.
 
 Both are documented in sections 31 of `DATA_AUDIT.md`, including the `first_year` bug that silently disabled
 the shrinkage rule for recently independent PIs.
+
+## 24. P7 at scale (added 5 December 2026)
+
+`src/p7c_people_at_scale.py` measures mentorship (M), capacity (C) and trainee outcomes (O) from OpenAlex
+co-authorship for 795 labs, including all 370 shortlisted, at about 3 calls per PI. `src/p7d_mentorship_validation.py`
+tests them. Section 32 of `DATA_AUDIT.md` has the numbers; the decisions are:
+
+- **M is displayed, not weighted.** Trainee first-author papers predict a trainee becoming independent, and the
+  within-lab test is the strong form of that claim: +0.174 on 1,594 trainees in 212 labs, every lab-level
+  confound held fixed. At lab level the same measure gives +0.095 (p = 0.13) and +0.092 beyond Q. The score is
+  applied to labs, so the 20 points section 11 reserves for M stay unspent.
+- **C is declined in both directions.** Lab papers per year predicts the launch rate at +0.181 beyond Q
+  (p = 0.003), which is the opposite of the sign section 11 intends, since capacity is meant to reward a lab
+  with time for a student. Entering it positively would pay twice for productivity and would lean on a launch
+  proxy a paper count can buy.
+- **O is not scored at all.** 144 of the 370 shortlisted have no departed trainee, because the shortlist is
+  deliberately early-career. Scoring those zero would punish a lab for being new, which is what the
+  career-stage peer groups exist to prevent.
+- **Score coverage stays 0.57**, not 0.87. The pillars are measured; they are not in the score, and coverage
+  reports the latter.
+
+Section 7's two arms are now settled differently than planned: the walk-forward formation dates stay unbuilt,
+but O3 has run once, on a sample that could carry it. The methods section 14 lists that need a person reading
+lab pages — encouragement counts, roster roles, alumni pages, intake evidence — remain P7b work on a narrow cut,
+and the P7c result is the argument for keeping that cut narrow.

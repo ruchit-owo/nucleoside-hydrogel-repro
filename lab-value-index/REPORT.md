@@ -28,14 +28,16 @@ That framing makes a prediction, and section 4 is about whether it came true.
 | P4 Adaptability | partial, by choice | 4 of 6 measures, shortlist only; not in the score |
 | P5 Perception | built, declined | honours and Wikipedia measured, then rejected on coverage |
 | P6 Backtest | done, one formation date | the central result of this report |
-| P7 Enrichment | pilot only | people signals for 36 labs of an intended ~300 |
-| P7b Due diligence | not started | — |
+| P7 Enrichment | done at scale, declined | mentorship and capacity for 795 labs incl. all 370 shortlisted; neither weighted |
+| P7b Due diligence | not started | the hand-read signals: alumni pages, roster roles, encouragement |
 | P8 Multi-PI units | done | 363 institution-local units from shared papers |
 | P9 Scores and screener | done | 6,520 screened, 370 shortlisted, local screener page |
 | P10 Report | this file | — |
 
-Two phases are deliberately incomplete rather than unfinished. P4 is on the shortlist because it costs five
-API calls per PI and changes no ranking. P5 was built in full and then not used, which section 5 explains.
+Three phases are deliberately incomplete rather than unfinished. P4 is on the shortlist because it costs five
+API calls per PI and changes no ranking. P5 was built in full and then not used, which section 5 explains. P7
+was then built at scale and also not used, which section 4a explains, and that is the strongest of the three
+cases because P7 held 30 of the internship score's 100 points.
 
 ## 3. What the score is
 
@@ -100,6 +102,45 @@ for the United States against 0.300 for India and 0.352 for Japan.
 **Rescoring moved less than that sweep suggests.** Old and new FS correlate at 0.96, the screen keeps 86.4% of
 its members, 291 of the top 370 by gap survive, and the project-first list keeps 24 of its top 40 with its
 first entry unchanged. The index was wrong in a way that cost accuracy without rearranging the answer.
+
+## 4a. Mentorship, which was the point of the whole exercise
+
+Mentorship and capacity hold 30 of the internship score's 100 points, and until 5 December they were unmeasured,
+which is why every shortlist row carries `score_coverage = 0.57`. They are now measured for 795 labs, including
+all 370 shortlisted, from OpenAlex co-authorship alone. Neither entered the score.
+
+**The shortlist could not test itself.** On shortlisted PIs every trainee's first-author window begins in 2021
+or later, and 144 of the 370 have no departed trainee at all, because P9 deliberately selected reachable,
+early-career people. So a second sample was drawn at random from screened PIs who already had a lab in 2011-15,
+where trainees exist who have had time to launch.
+
+**Within a lab, first-author papers predict independence.** Among 2,050 departed trainees whose first-author
+window began 2012-16, the share now corresponding on their own work rises from 31.5% at two first-author papers
+to 51.3% at five or more. Comparing each trainee only with their own lab-mates — which holds the lab's quality,
+field, country and authorship habits fixed — gives +0.174 on 1,594 trainees in 212 labs at p < 0.0001. Years in
+the lab explain none of it. This replicates the EMBL cohort finding the measure was chosen for, at 1.45x rather
+than their 3.2x.
+
+**Across labs it predicts nothing.** A lab's trainee first-author rate against its own 2012-16 launch rate is
++0.095 (p = 0.126, n = 263), and +0.092 with quality removed. A lab generous with first authorship across the
+board does not launch a larger share of its trainees. Both facts are true, and the score is applied to labs.
+
+**Capacity came out significant with the wrong sign.** Lab papers per year predicts the launch rate at +0.181
+beyond quality, p = 0.003 — a stronger lab-level signal than quality itself. But capacity exists in the plan to
+reward a lab that has time for a student, so a busy lab is supposed to score lower. Entering it with the
+intended sign would make the score worse on the only evidence available; entering it positively would pay twice
+for productivity, and would lean on a proxy a paper count can buy, since a high-output lab hands more papers to
+more people and more papers make a two-paper bar easier to clear.
+
+**So coverage stays at 0.57, not 0.87.** Coverage means how much of the intended score the number rests on, not
+how many pillars have a column in a file. Both measures are in the screener with the correlation that
+disqualified each one in its tooltip, because a number worth looking at is not the same as a number worth
+scoring. What P7 at scale bought is not the missing 30 points but the knowledge that OpenAlex cannot sell them,
+which is worth having before anyone reads lab pages for 300 labs by hand.
+
+The measure that bounds all of this is "launched" itself: corresponding author on at least two papers in 2024-26
+in the PI's subfields. That is a bibliometric proxy for independence, not a faculty post, and a base rate near a
+third is far above any real faculty rate.
 
 ## 5. Integrity, and three things that are not there
 
@@ -166,16 +207,17 @@ mostly rank labs by whether a volunteer had written the PI up.
 
 ## 7. Limits
 
-**Validation.** One formation date, so nothing here shows stability over time. Three of PLAN's five backtest
-outcomes are untested: trainee launches and industry outcomes need the P7 enrichment at scale, and testing
+**Validation.** One formation date, so nothing here shows stability over time. Of PLAN's five backtest
+outcomes, O3 has now run once (section 4a) and industry outcomes remain untested, while testing
 whether integrity flags predict later retractions would be circular, since the flags and the retractions come
 from one snapshot. Institution and country are current rather than 2020, so a PI who moved is scored at the
 new place.
 
 **Coverage.** Corresponding-author metadata covers about 75% of in-scope articles in 2016-20 and 83% in
 2021-25, so every growth figure rises a little for reasons that have nothing to do with labs. Byline data
-exists for 1,281 PIs of 51,473. People signals exist for 36 labs. Duplicate records under different DOIs are
-not collapsed, which inflates paper counts and flows into the 30% count term in Q.
+exists for 1,281 PIs of 51,473. Mentorship and capacity now exist for 795 labs, including all 370 shortlisted,
+but are not in any score (section 4a); the hand-read people signals still exist for only 36. Duplicate records
+under different DOIs are not collapsed, which inflates paper counts and flows into the 30% count term in Q.
 
 **The leadership proxy.** Corresponding authorship stands in for running a lab. It under-identifies women as
 lab heads, and published work shows that gap widening with country-level gender inequality. This is a
@@ -201,9 +243,14 @@ In order of how much they would move:
    walk-forward and say whether +0.056 is stable or a 2020 accident.
 2. **Real re-rating events for O2.** Highly Cited listings, ERC and equivalent grants, academy elections.
    Without them the under-valuation thesis stays an idea with a failed proxy test.
-3. **P7 at scale.** Mentorship, capacity and trainee outcomes are 43% of the intended internship weight and
-   are the part a student actually lives with. Everything in section 6 is a shortlist for that work.
-4. **Duplicate-DOI collapse**, which would lower paper counts unevenly and may matter most for exactly the
+3. **A launch measure a paper count cannot buy.** Section 4a's whole result is bounded by using "corresponding
+   author on two papers" as independence. Faculty appointments, from a source such as a national academic
+   register, would settle both the mentorship question and the capacity sign conflict, and no amount of
+   OpenAlex data substitutes for them.
+4. **P7b on a narrow cut.** The mentorship signals a person has to read — alumni pages, roster roles, how a PI
+   writes about their students — are the part a student actually lives with, and section 4a is the argument
+   that they cannot be got in bulk. Everything in section 6 is a shortlist for that reading.
+5. **Duplicate-DOI collapse**, which would lower paper counts unevenly and may matter most for exactly the
    high-output profiles the integrity checks look at.
 
 ## 9. Reproducing it
@@ -220,6 +267,9 @@ python src/p6_backtest.py             # the validation               (offline)
 python src/p9_shortlist.py && python src/p9b_access.py && python src/p9d_project_targets.py
 python src/p4_adaptability.py         # shortlist only               (API)
 python src/p5_perception.py           # Wikidata, outside the budget
+python src/p7c_people_at_scale.py --arm validation   # 2011-15 labs, ~3 calls per PI
+python src/p7c_people_at_scale.py --arm shortlist    # the 370
+python src/p7d_mentorship_validation.py              # the M and C tests  (offline)
 python src/p9e_screener.py            # the local page
 ```
 

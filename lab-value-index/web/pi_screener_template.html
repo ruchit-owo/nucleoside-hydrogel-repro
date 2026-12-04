@@ -284,6 +284,11 @@ const COLS = [
   { k: "lv", label: "Letter", type: "n0", tip: "Institutional standing percentile" },
   { k: "pp", label: "Lab papers", type: "n0", tip: "Corresponding-author articles 2021-25 at the current lab" },
   { k: "st", label: "Style", type: "style", cls: "l", tip: "P4 adaptability, shortlist only: topic drift credited by quality, or for recently independent PIs the distance from their own early work" },
+  { k: "mt", label: "Trainees", type: "n0", tip: "P7c: distinct first-author trainees 2012-25 who shared an institution with the PI. Not in any score: trainee count is lab size (+0.85 against lab papers)" },
+  { k: "mf", label: "M", type: "n2", tip: "P7c mentorship: trainee first-author papers per trainee-year. Within a lab this predicts a trainee becoming independent (+0.174, n=1594); across labs it does not (+0.095, p=0.13), so it is shown and not scored" },
+  { k: "cp", label: "Per mentor", type: "n1", tip: "P7c capacity: trainees per senior mentor (PI plus anyone last author on 2+ lab papers there). Does not predict trainee launches (-0.03)" },
+  { k: "cl", label: "Load", type: "n1", tip: "P7c capacity: lab papers per active year. Predicts trainee launches at +0.181 beyond quality, which is the OPPOSITE sign to the one the internship pillar intends, so it is not scored. Read it as how busy the PI is" },
+  { k: "ol", label: "Launched", type: "text", tip: "P7c outcomes: departed trainees now corresponding author on 2+ papers in the PI's subfields, over departed trainees with a usable record. Blank means the lab is too young to have any" },
   { k: "ac", label: "Access", type: "access", cls: "l" },
   { k: "w", label: "Watches", type: "watch", cls: "l" },
 ];
@@ -299,6 +304,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const n1 = (v) => (v == null ? '<span class="na">&ndash;</span>' : v.toFixed(1));
 const n0 = (v) => (v == null ? '<span class="na">&ndash;</span>' : Math.round(v));
+const n2 = (v) => (v == null ? '<span class="na">&ndash;</span>' : v.toFixed(2));
 const pct = (v) => (v == null ? '<span class="na">&ndash;</span>' : Math.round(v * 100) + "%");
 
 function chips(host, values, labels, key) {
@@ -369,6 +375,7 @@ function cell(r, col) {
       return '<span class="tag">Lab</span>';
     }
     case "n1": return n1(r[col.k]);
+    case "n2": return n2(r[col.k]);
     case "n0": return n0(r[col.k]);
     case "pct": return pct(r[col.k]);
     case "gap": {

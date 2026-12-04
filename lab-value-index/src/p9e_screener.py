@@ -104,6 +104,21 @@ def main():
     else:
         d["A"] = d["style"] = d["drift"] = None
 
+    # P7c mentorship and capacity. Measured for the whole shortlist and for a validation
+    # sample, and deliberately not in any score: p7d found M does not predict trainee launches
+    # at lab level, and capacity predicts them with the opposite sign to the one the internship
+    # pillar intends. So they are shown as evidence to read, next to the scores they are not in.
+    if (INTERIM / "p7c_people.jsonl").exists():
+        pp = pd.DataFrame([json.loads(l) for l in
+                           (INTERIM / "p7c_people.jsonl").open(encoding="utf-8")
+                           if l.strip()]).drop_duplicates("key", keep="last")
+        d = d.merge(pp[["key", "n_trainees", "trainee_fa_per_ty", "trainees_per_mentor",
+                        "lab_papers_per_yr", "n_departed", "n_launched"]], on="key", how="left")
+    else:
+        for c in ("n_trainees", "trainee_fa_per_ty", "trainees_per_mentor",
+                  "lab_papers_per_yr", "n_departed", "n_launched"):
+            d[c] = None
+
     p7 = pilot_records()
     rows = []
     for k, r in enumerate(d.itertuples()):
@@ -122,6 +137,12 @@ def main():
             "ad": num(getattr(r, "A", None), 2),
             "st": getattr(r, "style", None) if isinstance(getattr(r, "style", None), str) and getattr(r, "style") else None,
             "ut": getattr(r, "unit_type", None) if isinstance(getattr(r, "unit_type", None), str) else None,
+            "mt": num(getattr(r, "n_trainees", None), 0),
+            "mf": num(getattr(r, "trainee_fa_per_ty", None), 2),
+            "cp": num(getattr(r, "trainees_per_mentor", None), 1),
+            "cl": num(getattr(r, "lab_papers_per_yr", None), 1),
+            "ol": (f"{int(r.n_launched)}/{int(r.n_departed)}"
+                   if pd.notna(getattr(r, "n_departed", None)) and r.n_departed else None),
             "sl": bool(r.shortlist), "pl": bool(r.pilot_enriched),
             "oa": str(r.id).rsplit("/", 1)[-1] if isinstance(r.id, str) else None,
             "or": r.orcid if isinstance(r.orcid, str) else None,
@@ -146,8 +167,12 @@ def main():
     out.write_text(html, encoding="utf-8")
 
     print("wrote %s" % out)
-    print("  %d labs, %d shortlisted, %d with people-signal data"
+    print("  %d labs, %d shortlisted, %d with the P7 pilot's hand-read people signals"
           % (len(rows), sum(1 for r in rows if r.get("sl")), sum(1 for r in rows if "p7" in r)))
+    print("  P7c mentorship and capacity: %d rows, %d of the shortlisted; a launch rate for %d"
+          % (sum(1 for r in rows if "mt" in r),
+             sum(1 for r in rows if r.get("sl") and "mt" in r),
+             sum(1 for r in rows if r.get("sl") and "ol" in r)))
     print("  %.1f MB" % (out.stat().st_size / 1e6))
     print("  with a live route: %d" % sum(1 for r in rows if r.get("lr")))
     print("  countries: %d" % d.country.nunique())

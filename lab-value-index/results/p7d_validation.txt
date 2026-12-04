@@ -1,0 +1,128 @@
+P7d: mentorship and capacity, measured at scale and tested
+
+--- coverage ---
+  shortlisted   labs measured  370   with a trainee-year denominator  322   median trainees 4   truncated at the page cap 0
+  2011-15 labs  labs measured  521   with a trainee-year denominator  515   median trainees 11   truncated at the page cap 0
+  all measured  labs measured  795   with a trainee-year denominator  741   median trainees 7   truncated at the page cap 0
+  anonymous trainee rows: 4485 (4033 usable, 452 merged identities)
+  of those, 2012-16 cohort: 2240 (2050 usable)
+
+--- 1. the EMBL replication: do first-author papers predict independence? ---
+departed trainees whose first-author window began 2012-2016, usable record: 2050
+  first-author papers in the lab -> share running their own group by 2026
+    2     n  912   launched  31.5%
+    3     n  514   launched  34.8%
+    4     n  265   launched  37.7%
+    5+    n  359   launched  51.3%
+  4+ papers against 2: 45.5% against 31.5%, rate ratio 1.45x, Fisher one-sided p = 0.0000
+  (EMBL's published figure on its own cohort is 3.2x)
+  Spearman(first-author papers, launched) +0.132 (p = 0.0000, n = 2050)
+  Spearman(years in the lab, launched)    +0.030 (p = 0.1814)
+  Spearman(first-author papers per year, launched) +0.093 (p = 0.0000)
+  The third line is the one to read: it is the first with tenure divided out,
+  and a measure that only says 'stayed longer' is not a measure of mentorship.
+  Mann-Whitney, launched vs not, on first-author papers: p = 0.0000 (medians 3 against 3)
+  within-lab (labs with >= 4 such trainees, n = 1594 in 212 labs): +0.174 (p = 0.0000)
+  This is the claim in its strongest form: the lab's own quality, field and
+  habits are held fixed, because each trainee is compared only with their
+  lab-mates.
+
+--- 2. O3 at lab level: does a lab's trainee first-author rate predict launches? ---
+validation labs with >= 3 usable 2012-16 trainees: 263 of 521
+  M: trainee first-author papers per trainee-year      +0.095  (p = 0.126, n = 263)
+     share of lab papers with a trainee first author   -0.006  (p = 0.917, n = 263)
+     trainee papers outside the lab's core subfields   -0.090  (p = 0.145, n = 263)
+  C: trainees per senior mentor                        -0.031  (p = 0.614, n = 263)
+  C: lab papers per year                               +0.261  (p = 0.000, n = 263)
+     number of trainees                                +0.200  (p = 0.001, n = 263)
+     measured quality Q, for comparison                +0.235  (p = 0.000, n = 263)
+
+  top fifth by M: launch rate 39.3% (n = 53); bottom fifth 33.8% (n = 53)
+
+--- 3. beyond measured quality, the test P6 applied to the trajectory term ---
+  Q alone against the launch rate            +0.235 (n = 263)
+  M alone against the launch rate            +0.095 (n = 263)
+  M (trainee first-author rate) with Q removed  +0.092 (p = 0.135, n = 263)
+  C (lab papers per year)      with Q removed  +0.181 (p = 0.003, n = 263)
+  C (trainees per senior mentor) with Q removed  -0.062 (p = 0.313, n = 263)
+  These are what each term would be paid for if it entered the score beside Q.
+
+--- 4. is M just lab size? ---
+  shortlisted (n = 322)
+    M against lab papers        +0.037   <- near 1 would mean M is size
+    trainee count against papers +0.835
+    M against quality Q          -0.033
+    M against the valuation gap  +0.106
+  2011-15 labs (n = 515)
+    M against lab papers        +0.229   <- near 1 would mean M is size
+    trainee count against papers +0.848
+    M against quality Q          +0.016
+    M against the valuation gap  +0.080
+
+--- what this adds to the shortlist ---
+shortlisted PIs measured: 370 of 370
+(some were also drawn into the validation sample; the arm label in the data says which sample fetched a lab, not what it is)
+  trainees                       median 4.00  10th 0.00  90th 18.00  missing 0
+  M (papers per trainee-year)    median 1.00  10th 0.67  90th 1.50  missing 48
+  trainees per senior mentor     median 2.35  10th 0.00  90th 10.00  missing 0
+  lab papers per year            median 2.67  10th 1.23  90th 7.81  missing 0
+  shortlisted labs with no departed trainee at all: 144 of 370
+  That last number is why O cannot be scored on the shortlist: a lab formed after
+  2019 has nobody who could have launched yet, and scoring it zero would punish it
+  for being new, which is the one thing the career-stage peer groups exist to stop.
+
+--- the decision, by PLAN section 7's rule ---
+PLAN section 11 reserves mentorship 20 points of the internship score and capacity
+10. The rule for spending them is the one P6 used on the trajectory term: a term
+earns weight by predicting the outcome better than what is already in the score.
+
+  M holds at trainee level and does not survive aggregation to labs.
+  The trainee-level claim is solid: the within-lab test, where each trainee is
+  compared only with their own lab-mates and every lab-level confound is therefore
+  held fixed, gives +0.174 on 1,594 trainees in 212 labs at p < 0.0001, stronger
+  than the pooled +0.132. Tenure explains none of it (+0.030, p = 0.18). So within
+  a lab, the trainee who gets more first-author papers does become independent more
+  often, which is EMBL's finding, at 1.45x rather than their 3.2x.
+  At lab level it vanishes: +0.095 (p = 0.13), and +0.092 with Q removed. A lab
+  that is generous with first authorship across the board does not launch a larger
+  share of its trainees. Both can be true at once, and the score is applied to
+  labs, not to trainees.
+  M is not lab size (+0.04 on the shortlist) and not quality (-0.03), so it is new
+  information -- just not information shown to predict the outcome for a lab.
+  -> M is displayed, not weighted. Same outcome as P4 adaptability, same reason.
+
+  C is significant at lab level and points the wrong way for the pillar's purpose.
+  Lab papers per year predicts the launch rate at +0.261, and +0.181 with Q removed
+  (p = 0.003) -- a stronger lab-level signal than quality itself. But PLAN section
+  11 wants capacity to reward a lab with time for a student, so a busy lab should
+  score *lower*. Entering C with the intended negative sign would make the score
+  worse on the only evidence there is.
+  Nor should it enter positively, for two reasons. It would pay a second time for
+  productivity, which Q already carries. And the launch proxy has a mechanical path
+  to it: a high-output lab hands more papers to more people, and more papers make
+  it easier to clear a bar defined as two corresponding-author papers. Until the
+  bar is something a paper count cannot buy -- a faculty appointment -- +0.181 is
+  not evidence about mentoring.
+  -> C is displayed, not weighted, and the sign conflict is recorded as the finding.
+
+  Score coverage therefore stays at 0.57 and does not rise to 0.87.
+  This is the honest reading: coverage means how much of the intended score the
+  number actually rests on, not how many pillars have a column in a file. P7 at
+  scale did not buy the missing 30 points. It established that OpenAlex alone
+  cannot buy them, which is worth knowing before a person spends weeks on lab
+  pages for 300 labs.
+
+--- limits of the launch measure, which bound everything above ---
+  'Launched' here means corresponding author on >= 2 papers in 2024-26 in the PI's
+  subfields. That is a bibliometric proxy for independence, not a faculty post, and
+  its base rate of about a third is far above any real faculty rate. It will count
+  senior postdocs and industry group leaders who correspond on their own work.
+  Trainees who left research entirely are category U, which is a real outcome here,
+  not a missing value -- but a trainee who moved to a non-publishing job is
+  indistinguishable from one who kept publishing under a name OpenAlex split.
+  452 of 4,485 rows were dropped as merged identities, and those are more likely to
+  be common names, which is a bias with a direction this project cannot measure.
+  First authorship is read from author_position, which is the order on the paper.
+  Fields that list authors alphabetically would read as noise; the pool's main
+  fields do not.
+

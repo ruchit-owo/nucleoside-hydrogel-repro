@@ -976,3 +976,66 @@ columns are kept per lab as evidence; `PS_prelim` stays the operational percepti
 
 Senior editorial roles, PLAN's fifth PS ingredient, has no open machine-readable source: mastheads are
 per-publisher HTML. PS has no editorial term and the report should say so rather than implying one.
+
+## 32. P7 at scale: mentorship and capacity measured, and both declined (5 December 2026)
+
+The pilot measured 38 labs by hand. P7c measures 795 from OpenAlex alone, 370 of them the whole internship
+shortlist, at 2,389 API calls and no name matching at all, because the shortlist already carries each PI's
+OpenAlex id. The ambiguity that cost the pilot several labs cannot arise here.
+
+**The shortlist cannot test itself, and the first trial run is what showed it.** On shortlisted PIs every
+trainee's first-author window begins in 2021 or later, so PLAN section 7's outcome O3 — trainees active
+2012-16, launched by 2025 — had an empty cohort. That is not a defect in the measurement; it is what the
+shortlist is. P9 selected reachable, mostly new and early-career PIs, and a lab formed in 2019 has nobody who
+could have launched yet. 144 of the 370 have no departed trainee at all. So a second arm was drawn: 450
+screened PIs at random (seed 20261204) with at least 6 corresponding-author papers in 2011-15, which is where
+the cohort exists. 521 labs ended up in that population once the two samples were combined.
+
+**The EMBL finding replicates at trainee level, and the within-lab form is the strongest version of it.**
+2,050 departed trainees whose first-author window began 2012-16 have a usable record. Launch rate rises with
+first-author papers in the lab: 31.5% at two papers, 34.8% at three, 37.7% at four, 51.3% at five or more;
+4+ against 2 is 1.45x at Fisher p < 0.0001. Years in the lab explain none of it (+0.030, p = 0.18), and the
+rate per year still predicts (+0.093). The cleanest test compares each trainee only with their own lab-mates,
+which holds the lab's quality, field, country and authorship habits fixed: **+0.174 on 1,594 trainees in 212
+labs, p < 0.0001**, stronger than the pooled +0.132. EMBL's own cohort gave 3.2x where this gives 1.45x.
+
+**It does not survive aggregation to labs, which is the level the score is applied at.** A lab's trainee
+first-author rate against its own 2012-16 launch rate is +0.095 (p = 0.126, n = 263 labs with at least three
+usable early trainees), and +0.092 with Q's linear part removed. Top fifth by M launches 39.3% against 33.8%
+for the bottom fifth. A lab generous with first authorship across the board does not launch a larger share of
+its trainees, and both facts can hold at once.
+
+**M is new information, just not validated information.** Against lab papers it is +0.037 on the shortlist and
++0.229 in the validation population, against Q it is -0.033, against the valuation gap +0.106. So it is
+neither size nor quality in disguise. Trainee *count*, by contrast, is almost pure size (+0.835 against lab
+papers) and must never be a score term.
+
+**Capacity is significant and points the wrong way for the pillar's purpose.** Lab papers per year predicts
+the launch rate at +0.261, and **+0.181 with Q removed at p = 0.003** — a stronger lab-level signal than
+quality itself. PLAN section 11 wants capacity to reward a lab that has time for a student, so a busy lab
+should score lower; entering C with that sign would make the score worse on the only evidence there is.
+Entering it positively is also wrong: it pays twice for productivity, and the launch proxy has a mechanical
+path to it, because a high-output lab hands more papers to more people and more papers make a two-paper bar
+easier to clear. Trainees per senior mentor predicts nothing (-0.031, and -0.062 beyond Q).
+
+**Both are displayed, neither is weighted, and score coverage stays at 0.57.** It does not rise to 0.87.
+Coverage means how much of the intended score the number rests on, not how many pillars have a column in a
+file. P7 at scale did not buy the missing 30 points; it established that OpenAlex alone cannot buy them, which
+is worth knowing before anyone spends weeks reading lab pages for 300 labs. The five columns are in the
+screener with the correlation that disqualified each one written into its tooltip.
+
+**What bounds all of the above.** "Launched" means corresponding author on at least 2 papers in 2024-26 in the
+PI's subfields: a bibliometric proxy for independence, not a faculty post, and its base rate of about a third
+is far above any real faculty rate, so it counts senior postdocs and industry group leaders who correspond on
+their own work. 452 of 4,485 trainee rows were dropped as merged identities, and merged records are more likely
+to be common names, a bias whose direction this project cannot measure. First authorship is read from
+`author_position`, the order on the paper, not a statement about who did the work.
+
+| # | Finding | Evidence | What was done |
+|---|---------|----------|---------------|
+| 52 | The shortlist cannot test its own mentorship measure | Every shortlisted lab's trainee windows begin 2021+; 144 of 370 have no departed trainee | A second arm of 521 labs that existed in 2011-15 was drawn to carry O3 |
+| 53 | Trainee first-author papers predict independence within a lab | +0.174 on 1,594 trainees in 212 labs, p < 0.0001; 1.45x for 4+ papers against 2 | Recorded as a replication of EMBL at about half the published effect |
+| 54 | The same measure predicts nothing at lab level | +0.095 (p = 0.13) against the lab launch rate, +0.092 beyond Q, n = 263 | M is displayed in the screener, not weighted |
+| 55 | Trainee count is lab size | Spearman +0.835 against lab papers | Never a score term; shown as a count only |
+| 56 | Capacity predicts trainee launches with the sign opposite to its purpose | Lab papers per year +0.181 beyond Q at p = 0.003, where the pillar wants busy labs scored lower | C declined in both directions; the conflict is the finding |
+| 57 | P7 at scale did not raise score coverage | M and C measured for all 370, neither weighted | Coverage stays 0.57 and REPORT.md says why |
