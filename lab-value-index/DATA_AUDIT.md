@@ -53,6 +53,9 @@ shares; no names. Code: `src/p2_scores.py`, `src/p2d_integrity.py`, `src/p7b_out
 | 43 | The index barely beats its own simplest input | Past quality alone IC 0.543 against FS 0.487 and Q 0.541; Q adds +0.056 beyond it | Stated. The index earns its keep on the margin, not the headline |
 | 44 | The valuation gap does not predict re-rating | gap_2020 against 2021-25 citation acceleration, rho +0.048, spread +0.071 | Open: the under-valuation thesis is unvalidated until O2 uses real re-rating events |
 | 45 | The score predicts small labs much worse than large ones | IC by size quartile 0.306, 0.429, 0.484, 0.618 | Open, and it points the wrong way: the shortlist favours small labs |
+| 46 | A proportional-to-size null for own-institution citations is wrong in kind | p2e2, with real 2015-25 institution output: 67.0% flagged, median expectation 0.8, 56.5% under 1 | Abandoned. Own-institution shares are percent-scale; any size null predicts sub-percent |
+| 47 | An empirical baseline works where both generative nulls failed | p2e3 flags 4.4%, and runs 2 of 27 labelled against 0 of 46 control (Fisher p 0.13) | Adopted as the replacement; direction right, power almost nil |
+| 48 | Detected multi-PI units look better than their peers, but only just | Median member FS percentile 0.929 inside a unit against 0.866 for other p2c-covered PIs | Stated with the right comparison group; against the whole pool it is selection |
 
 ## Effect on the shortlist
 
@@ -885,3 +888,54 @@ since the flags and the retractions come from one snapshot. Institution and coun
 2020, so a PI who moved is scored at the new place. And cohort A is established or senior by construction: the
 new and early-career PIs the shortlist is made of appear only in cohort B, which has no trajectory term at all
 and where Q adds +0.043 beyond past quality.
+
+---
+
+## 29. The own-institution check, after two failures and a change of method (4 December 2026)
+
+Section 24 left the CIDRE null model failing and named the repair: measure each institution's real citation
+output per subfield instead of estimating it inside our own thin topical slice. That repair was built (`p2e2`)
+and run on 941 institutions before the daily budget ran out, covering 3,560 PIs. **It was worse than what it
+replaced:** 67.0% flagged against 59.3%, median expectation 0.8, and 56.5% still under 1.
+
+The reason is worth recording, because it kills a whole family of fixes. Under any
+proportional-to-size null, the expected own-institution share of a PI's citations is roughly that
+institution's share of world output in the field, which is well under 1% almost everywhere. The measured
+share, over 7,195 PIs, has a median of **1.5%** and a 99th percentile of **18.2%**, produced by collaborators
+citing collaborators, colleagues citing colleagues, and the PI's own earlier papers. A null that predicts
+sub-percent cannot be calibrated into one that expects percent; it is wrong in kind, and a better size
+estimate would not have helped.
+
+So the generative model was dropped for an empirical baseline (`p2e3`). The question becomes whether a PI is
+unusual **for their own institution**: the own-institution citing share is compared with the distribution of
+that share among the other tested PIs at the same institution, falling back to country-by-subfield and then
+subfield when a group has fewer than ten. A flag needs both the 95th percentile and a robust z of 3, so a
+tight group cannot flag someone a hair above its median and a wide one cannot hide an outlier.
+
+It flags **4.4%**, against 59.3% and 67.0% for the two nulls, and it is nearly a subset of the old flag: 314
+of its 316 were flagged by p2e too, which is what a conservative version of the same idea should look like.
+On the labelled set it runs the right way at last, **2 of 27 against 0 of 46**, where p2e ran backwards. With
+samples that size the Fisher p is 0.13: the check is no longer refuted by the one external label available,
+and that is the whole claim. It is a flag for review, never a finding.
+
+## 30. Multi-PI units: what the data can see (4 December 2026)
+
+`p8_units.py` builds the network PLAN section 8 asks for from the only work-level data in the store, p2c's
+per-PI lists of best-cited works. 10,353 PIs carry such a list, two PIs sharing a work ID co-authored it, and
+edges are kept only within an institution. 2,623 same-institution edges give **363 units** of 3 to 25 members,
+holding 1,677 PIs, median size 4.
+
+Components above 25 members are dropped rather than reported: connected components merge any two groups that
+share one person, so at a large institution they grow into a single blob. A real community detection would
+split them and this does not attempt one.
+
+The result that needed correcting before it was written down: unit members have a median FS percentile of
+**0.929 against 0.866** for other PIs with works lists. Against the whole pool it would read 0.929 against
+0.530, which is selection and not a finding, because p2c only ran on PIs in the top quarter of FS and an edge
+can only exist between two already-strong people. The country mix, 267 of 363 units in China, follows p2c's
+coverage, which followed the gap ranking, and says nothing about where collaborative units are common.
+
+The curated half of PLAN section 8 is reported as coverage rather than scored. Several of the named institutes
+barely exist in this topic pool: AMOLF and the Arc Institute have no PIs here at all, the Crick has 2 and
+Janelia 1, while ICMS Eindhoven has 48, IISc 66 and 3D Matter Made to Order 46. An institute that is a unit by
+construction is only useful to this index if its people are in the pool, and for half this list they are not.

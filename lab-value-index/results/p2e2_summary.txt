@@ -1,0 +1,11 @@
+P2e2: CIDRE with real institution sizes (2015-2025 output), alpha 0.01
+
+PIs tested: 3560 (p2e tested 7195; the difference is institutions with no profile yet)
+flagged: 2385 (67.0%) -- p2e flagged 59.3%
+expected value: median 0.8, share under 1: 56.5% -- p2e had 56% under 1
+observed/expected ratio quartiles: [2.73, 7.64, 20.69, 167.25]
+
+agreement with the old flag: both 1859, only new 526, only old 46
+
+most flagged institutions: {"Sichuan University": 72, "Sun Yat-sen University": 45, "Shanghai Jiao Tong University": 43, "University of Science and Technology of China": 42, "Harbin Institute of Technology": 39, "Jilin University": 38, "Soochow University": 35, "Donghua University": 34, "Shandong University": 31, "Peking University": 30, "Tianjin University": 30, "Beijing Institute of Technology": 28}
+flagged by country: {"CN": 1303, "US": 293, "KR": 65, "IR": 59, "IN": 57, "DE": 48, "IT": 45, "GB": 44, "AU": 40, "HK": 38}

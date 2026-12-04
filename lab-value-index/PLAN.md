@@ -695,3 +695,18 @@ real re-rating events, which needs Wikidata and funder data this phase did not h
 The backtest also leaves a bias worth stating in the report: the score is least predictive for small labs
 (IC 0.306 in the smallest quartile against 0.618 in the largest), and the shortlist deliberately favours small
 labs, so the two work against each other.
+
+## 22. P2e2, P2e3 and P8 (added 4 December 2026)
+
+`src/p2e2_cidre_baseline.py` is kept although it failed, because it is the measurement that rules out a whole
+family of repairs: own-institution citing shares are percent-scale and any proportional-to-size null predicts
+sub-percent. `src/p2e3_cidre_empirical.py` replaces it, comparing each PI with the other tested PIs at their
+own institution. 4.4% flagged, and the labelled-set direction is right for the first time. Sections 29 of
+`DATA_AUDIT.md` has the numbers.
+
+`src/p8_units.py` does the detection half of P8 from shared best-cited papers: 363 institution-local units of
+3 to 25 members. The curated half of section 8 is reported as pool coverage, which is the only honest thing to
+do with it, since half the named institutes have one or two PIs in this topic pool or none at all.
+
+P8's output is deliberately not ranked beside single labs. The graph is a floor, so an absent unit is absent
+evidence, and one table holding both would read as a finding about who collaborates.

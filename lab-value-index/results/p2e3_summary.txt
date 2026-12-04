@@ -1,0 +1,35 @@
+P2e3: own-institution citing share against an empirical baseline
+
+PIs tested: 7195
+own-institution citing share s: median 0.015, 90th 0.070, 99th 0.182, max 0.429
+  (this is why the generative nulls failed: an expectation under 1% cannot meet a median of
+   1.5% that is produced by ordinary collaboration and self-citation)
+
+baseline used: {"institution": 3173, "country x subfield": 2248, "subfield": 1774}
+flagged: 316 (4.4%)  -- p2e flagged 59.3%, p2e2 67.0%
+
+agreement with p2e: both 314, only new 2, only p2e 3950
+agreement with flag_inst_cite (size-bin colleague share): both 85, only this 231, only that 280
+
+--- the test that decides whether it is worth keeping ---
+The labelled set is the 14 universities Meho and Akl name, against the four they
+use as a control. p2e ran backwards here: 11.9% labelled against 31.0% control.
+  labelled (14 universities)   n    27   flagged   7.4%   median s 0.014
+  control (4 universities)     n    46   flagged   0.0%   median s 0.012
+  everyone else                n  7122   flagged   4.4%   median s 0.015
+  2 of 27 labelled against 0 of 46 control; Fisher exact, one-sided, p = 0.134
+  The direction is right where p2e's was backwards, and that is all this shows.
+  With 27 and 46 PIs the test has almost no power, so it cannot confirm the check;
+  it can only say the check is no longer refuted by the one external label we have.
+
+--- what gets flagged ---
+most flagged institutions: {"Collaborative Innovation Center of Advanced Microstructures": 7, "Songshan Lake Materials Laboratory": 6, "Institute of Materials Research and Engineering": 6, "Beijing Forestry University": 5, "State Key Laboratory of Polymer Physics and Chemistry": 5, "The Wallace H. Coulter Department of Biomedical Engineering": 5, "Advanced Materials and BioEngineering Research": 4, "Zhejiang University": 4, "Oak Ridge National Laboratory": 3, "Institut Charles Gerhardt Montpellier": 3}
+flagged by country: {"CN": 123, "US": 49, "FR": 36, "IN": 12, "GB": 8, "DE": 7, "IT": 7, "SG": 6, "KR": 6, "ES": 6}
+in the screen and flagged: 175
+
+--- limits ---
+  Relative by construction: an institution where everybody exchanges citations
+  heavily has a normal baseline and nobody there is flagged. inst_level_watch is
+  the check for that case and stays separate.
+  The PI's own self-citations are inside the count; p2c measures those separately.
+  A flag is for review, never a finding, which is what the CIDRE authors say of theirs.
