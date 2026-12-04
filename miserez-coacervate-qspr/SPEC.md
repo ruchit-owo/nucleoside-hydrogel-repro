@@ -275,6 +275,24 @@ AI as a tutor, not a ghostwriter:
 
 Before sending anything, read it out loud. If it doesn't sound like me, rewrite it.
 
+**Shared rules in `WRITING_RULES.md`** (the prose, typesetting and figure rules for anything longer than an
+email; companion to `EMAIL_RULES.md` and `SUMMARY_RULES.md`). The five that bind hardest:
+
+- **Evidence outranks fluency.** Never invent a number, a quotation, a date, a citation or an interpretation to
+  close a gap. Write `[GAP: what is missing, and what I have to do about it]` and keep writing around it.
+- **Certainty lock.** A hedge in the source stays a hedge here: "is consistent with" never becomes
+  "demonstrates", "reduced" never becomes "improved". Models inflate certainty 1.5 to 2 times more often than
+  they soften it and it compounds on every pass, so every modal word gets re-read against the source after any
+  editing.
+- **Delete the trailing `-ing` clause.** "..., underscoring the need for...", "..., thereby enabling...". About
+  five times the human rate, and the strongest single tell in 2026. State the consequence as its own evidenced
+  sentence, or drop it and lose nothing.
+- **Every relative number keeps its comparator in the same sentence.** "AUC 0.65 across families against 0.96
+  within them", never "a significant drop".
+- **Nothing ships unlooked-at.** Vector figure drawn at its exact final width, `pdf.fonttype = 42`, no
+  bar-and-SEM on a continuous distribution, no second y-axis, Okabe-Ito plus a second encoding; then render the
+  page to PNG and look at it, because text extraction shows none of those faults.
+
 ---
 
 ## 10. Risks
