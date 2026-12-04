@@ -1,6 +1,6 @@
 # Lab Value Index: analysis plan
 
-Status (19 Nov 2026): P1 done (91,158 candidates after the v2 nanomedicine topics); P2 scoring done, citation guard recalibrated, P2d integrity checks running (section 16, `DATA_AUDIT.md`); P7 people-signal pilot on 35 target labs. Section 15 (career tracks) added 19 Nov. Builds on the University Value Index (`../university-value-index/`) and on the draft report `deep-research-report(1).md` (the "LFAI" draft).
+Status (23 Nov 2026): P1 done (91,158 candidates after the v2 nanomedicine topics); P2 scoring done, citation guard recalibrated, P2d integrity checks complete over the whole pool (sections 16-27, `DATA_AUDIT.md`); P7 people-signal pilot on 35 target labs. Section 15 (career tracks) added 19 Nov. Round 5 of the audit (21 Nov) finished every OpenAlex pass: the current-lab recount over the whole screen (6,229 PIs), same-institution and co-corresponding over the whole pool, then `p2f`, `p2g` and `p2h`. Measured screen 5,393. Group size does not drive the score (Spearman -0.21 against the gap), journal capture does not occur in this slice, and the labelled-vs-control separation settled at 22.9% against 13.1% once both sides had data (sections 25-27, `DATA_AUDIT.md`). P9 then ran early, ahead of P4-P6, because summer-2027 internship programmes close in December-February: `src/p9_shortlist.py` gives 370 reachable, topic-matched candidates across two evidence tiers at 57% score coverage (section 17); P9b then settled access (section 18): only 25 of the 370 have a live programme route, every India-specific bilateral route for summer 2027 has closed, and the earliest live deadline is ETH on 16 December 2026. P9d then re-ranked the shortlist for project-first outreach (section 19), which is the chosen approach: a small working project sent to the lab rather than an email. P9e builds the screener page itself (section 20): web/pi_screener.html, 7,261 labs, local only. Builds on the University Value Index (`../university-value-index/`) and on the draft report `deep-research-report(1).md` (the "LFAI" draft).
 
 ## 0. What this index is for
 
@@ -254,7 +254,7 @@ PS is used only for the valuation gap and for letter value. It never enters the 
 | P7 Shortlist enrichment (~300) | Roster size, roles, background, grants, instruments, intern evidence; **encouragement counter (14a)**; **alumni outcomes (14b, 15a): one anonymous row per former member** plus lab-level aggregates; industry variables (15b) | Coverage and confidence per lab; no names or profile links on disk |
 | P7b Due diligence (~30–50 finalists) | One profile per PI: news, interviews, own writing, LinkedIn and Bluesky activity, alumni destinations in aggregate, startups and patents, rubric grades (section 14) | Each grade cites the posts or articles it rests on |
 | P8 Multi-PI units | Units table | — |
-| P9 Scores and screener | Valuation, role scores, styles; a sortable page like the university screener, with a **career-track switch** (Academia / Industry / Balanced), an academia-vs-industry quadrant chart, and a **PI profile panel listing every former member's destination** (section 15e) | Stays local; not published |
+| P9 Scores and screener (internship cut run early, 23 Nov) | Valuation, role scores, styles; a sortable page like the university screener, with a **career-track switch** (Academia / Industry / Balanced), an academia-vs-industry quadrant chart, and a **PI profile panel listing every former member's destination** (section 15e) | Stays local; not published |
 | P10 Report | `REPORT.md` with a limits section | — |
 
 Code reuse: the OpenAlex batch client, rank-normal scoring and backtest harness from `university-value-index/src/`.
@@ -456,5 +456,221 @@ The full audit against the data-acquisition guide is in `DATA_AUDIT.md`. What it
 - **Institution-level citations.** Watch only, pending `src/p2e_cidre.py`, a CIDRE-style Poisson null model (Kojaku, Livan and Masuda, *Sci. Rep.* 2021) of expected citations from an institution to its own PI given institution appetite and the PI's subfield. Needs the citing-institution vectors that P2d began storing on 19 Nov; no extra API calls.
 - **Mentorship (pillar M) is now evidence-led.** Trainee first-author output is the validated predictor of later independence (EMBL cohort: 3.2x; PI-prediction models rank first-author counts top, middle-author counts low), while a mentor's funding, publication rate and h-index showed no significant effect on trainee outcomes. So M stays on trainee first-author papers per trainee-year, PS stays out of FS, and alumni winning their own fellowships should be added to the outcome measure. No validated bibliometric composite for supervision quality exists; the one prominent attempt was retracted. Section 14 stands.
 - **Quality-pillar robustness (added 19 Nov, round 2).** `src/p2f_quality_robustness.py` tests the indicator Q rests on: recomputed top-10% counts against the pipeline's own, the share of top-10% papers against an FWCI-based alternative (the top-10% share is known to be more classification-sensitive than mean-normalised scores), and each PI's share of MDPI, Hindawi and Frontiers papers against matched controls (those publishers had the highest measured impact inflation in 2022). Top 400 of the screen plus 400 controls, one call per PI.
+
+- **Journal capture (added 20 Nov, round 3).** `src/p2g_venue_capture.py` applies Scanff et al.'s nepotistic-journal
+  measure (PLOS Biology 2021) from the author's side: one grouped call per distinct main journal gives its 2021-25
+  article count and its most prolific author's share, against which each PI's own share of that journal is read.
+  Flagged only when the journal is large enough to judge and carries a fifth of the PI's output. Report only for now.
+- **The flags' own sensitivity (added 20 Nov, round 3).** `src/p2h_positive_control.py` runs every flag over an
+  institution with a published external finding about its citation practice, plus institutions without one, and
+  reports each check's coverage beside its rate. First result: the check aimed at the reported mechanism has data for
+  2 of that institution's 15 measured PIs, so the control is not yet scoreable. Extended the same day to the 14
+  universities named by Meho and Akl (QSS 2025) plus that study's own 4-university control group: 109 measured PIs
+  against 85. The checks do discriminate (any excluding flag 22.0% against 10.6%; the screen admits 17.4% against
+  41.2%), and the control group exposed two rules pointed the wrong way, now fixed - see sections 19-20 of the audit.
+- **Two exclusion rules corrected (20 Nov).** `flag_long_span` (career over 50 years, meant to catch merged records)
+  fired on 8.2% of the elite control group and 0% of the labelled set: it was selecting seniority. Only a span over
+  75 years now excludes (`flag_merged`, 79 people); the rest stay in the screen as `long_span_watch`. Underneath it,
+  `first_year` turned out to be contaminated by the Unix epoch - 168 records start in exactly 1970 - which also
+  mis-assigned career stage, inside which the valuation gap is ranked. 1970 is now read as missing. Measured screen
+  5,940 -> 5,985; the top 300 kept 298 places.
+- **Institution assignment (20 Nov, round 4).** The gap score is output minus institutional standing, so a wrong
+  institution corrupts it in the direction that produces a recommendation. Counting concurrent affiliations cannot
+  detect that (92% of the screen has 2+, 53% across 2+ countries: the list is byline-derived), but P2d's
+  current-lab recount can, and it was only being run for PIs who looked like they had moved. It now runs for the
+  whole screen, movers first then by gap, about 5,600 calls. P2d's check order also changed: the same-institution
+  pass runs first, being the only check p2h can score against the external label.
+- **Two diagnostics folded into `p2f` at no extra API cost (20 Nov).** Where the PI sits in their own byline, since
+  corresponding authorship is a weak leadership proxy; and distinct co-authors per PI as a group-size proxy, since
+  group size tracks paper volume far more than impact (Cook et al., PeerJ 2015). Both report only.
+- **Round 5 (21 Nov): the passes completed, and what that changed.** The recount ran to 6,229 PIs, leaving 1,288
+  scored on current-lab papers only and 2,730 outside the screen still carrying previous-lab output, labelled as
+  such. Measured screen 5,985 -> 5,393. Three results came out of the diagnostics. Group size does not drive the
+  score: distinct co-authors correlate 0.71 with paper count but -0.21 with the valuation gap and 0.07-0.09 with the
+  quality terms, which closes the largest open risk to the construct. Journal capture is absent here: median journal
+  PPMP 0.008 against Scanff et al.'s 0.029, and the capture flag fires on none of 942 PIs. And 18 PIs (1.9%) are
+  corresponding *and* first author on 70%+ of papers with 20 median co-authors against 72 - individual researchers
+  the index is currently ranking as labs, which the screener must label rather than the scorer exclude. The
+  labelled-vs-control separation fell from 22.0% vs 10.6% to 22.9% vs 13.1% once both sides had data; the earlier
+  figure was an artefact of processing order.
+- **Still open after round 5.** CIDRE needs per-institution subfield baselines to be usable (one query per
+  institution-subfield pair) and stays out of the screen until then; duplicate DOIs are not collapsed; and p2h
+  cannot score eight of the checks because the labelled institutions' staff are mostly outside our topic pool, which
+  no further calls will change.
 - **Universe limit.** OpenAlex is broader and more linguistically balanced than Scopus and WoS but has weaker metadata, and some emerging countries are proportionally less represented in it. Country breakdowns in the output describe our sample, not national research systems.
 - **P2d budget.** About 1 call per PI for the same-institution check and the recount; the rest of the pool continues after each daily reset (`python src/p2d_integrity.py`, resumable), then rerun `p2_scores.py`.
+
+## 17. The internship shortlist: P9, run early (added 23 Nov 2026)
+
+`src/p9_shortlist.py`. Summer-2027 programmes close between December and February, so the index has to produce an
+applicable list now rather than after P4 and P6. It writes `results/p9_shortlist_internship.csv` (the whole measured
+screen, ranked) and `results/p9_shortlist_summary.txt`. No API calls.
+
+**Reachability is a column, not a filter applied to the ranking,** and it has four values: `program country` (a
+well-established funded route, 20 countries), `second tier` (routes exist but are fewer or university-run, so each
+needs checking per lab: HK, TW, NZ, IE, PT, CZ, PL, GR, TR), `india domestic` (not abroad, so not the stated goal,
+but the fallback) and `other`. Every PI stays in the CSV; `shortlist` marks the ones taken. The 3,796 Chinese labs
+are outside the reachable groups because of that constraint, not because of their scores. Edit the country lists,
+not the score.
+
+**Two tiers, because the early-signal list is where a new PI is.** Tier A is the measured screen, 10 or more
+corresponding-author papers, 5,393 PIs. Tier B is the early-signal list, 6-9 papers, 1,868 PIs of whom 707 are new
+and 490 early-career. Tier B was excluded from the first version, which was wrong for this role: a new PI has both
+the time and the reason to take an undergraduate, and the least evidence to judge them on. That trade is now
+explicit rather than hidden behind an evidence threshold. Percentiles are ranked within stage **and** tier, so a
+tier-B score is never compared with a tier-A one.
+
+**The shortlist is top-N per (tier, reachability) group,** set in `N_PER_GROUP`, so no group is crowded out by
+another: 150 + 40 + 30 for tier A across program, second-tier and domestic, and 100 + 25 + 25 for tier B. 370 PIs
+in total out of a 7,261 pool.
+
+**The score is partial and says so.** Of the 105 raw weight points in the internship column of section 6, 60 are
+measured: Q (20), T (15), letter value (15, PS as the proxy) and fit (10). Mentorship, capacity, adaptability,
+resources, stability and outcomes need P4 and P7, so every row carries `score_coverage = 0.57`. This is a candidate
+list for enrichment, not a ranking to apply from.
+
+**Letter value and the valuation gap pull in opposite directions,** and both are reported rather than collapsed. The
+gap rewards low institutional standing, which is the point of the index; an internship letter is worth more from a
+recognised institution. The shortlist's median gap percentile is 69, not 99, and Spearman between the internship
+score and the gap is about -0.06, so the two views are close to independent. Use the gap to find undervalued labs
+and the internship score to decide what eight weeks there would be worth.
+
+**Fit is the repository's own topics.** `FIT_TOPICS` lists the OpenAlex topics of the work already done here -
+nucleoside hydrogels, coacervate and adhesive QSPR, the LCST model, aggregation kinetics, ML in materials - so fit
+means overlap with what can already be written about in an application. The first version used the universe's own
+core/extended split, which saturated at 100 for half the pool and therefore contributed nothing; the topic-overlap
+version gives a shortlist median of 31% against 0% across the screen, and it changed the top of the list.
+
+**What it produced.** 370 PIs: US 120, IN 55, HK 31, KR 19, DE 17, SG 14, GB 13, TW 13, CH 11, NL 10, AU 9, CA 8.
+117 early, 98 established, 91 new, 64 senior; median 14 current-lab papers. 108 carry at least one watch, shown and
+not excluded, and none is one of the 18 individual researchers p2f identified. 19 are already covered by the P7
+pilot, so 351 have no people-signal evidence.
+
+Tier B earns its place on inspection: its top is dominated by new PIs doing machine learning for materials and
+chemistry and computational mechanics, which is the closest match in the whole pool to the work already in this
+repository, and every one of them was absent from the first version.
+
+One caveat on tier B that the stage column resolves: thin evidence means few corresponding-author papers **in our
+topics**, not a small lab, so 671 of its 1,868 are established or senior PIs whose main work lies outside the
+universe. The highest-fit PI on the whole shortlist is one of them, an established adhesion chemist with 0.84 of
+their topic counts in the repository's own topics. Read the stage column, not the tier, to tell a new PI from an
+established one with a side interest.
+
+**Next, and it is the deciding step: Access.** Section 6 keeps access out of the score deliberately - it is a yes/no
+plus notes. Whether a lab can take an outside undergraduate, through which programme, and with what funding is what
+actually determines where to apply, and none of it is in OpenAlex. That means P7b-style enrichment on a narrower cut
+than 150, probably the top 40-50, reusing the pilot's `intake_evidence` field.
+
+## 18. Access: the deciding filter (added 23 Nov 2026)
+
+`src/p9b_access.py` plus the hand-researched table `data/access_programmes.csv` (18 programmes, each with a source
+URL and the date it was checked). Section 6 keeps access out of the role score on purpose, as a yes/no plus notes.
+Output: `results/p9b_access.csv` and `results/p9b_access_summary.txt`.
+
+**Only 25 of the 370 shortlisted labs have a live programme route, 7%.** By route: CUHK SURP 10, NTU Global Connect
+6, KAIST KAI-X 5, Amgen Scholars Asia at NUS 3, ETH SSRF 1. By country: HK 10, SG 9, KR 5, CH 1.
+
+**Every India-specific bilateral programme for summer 2027 has already closed.** Mitacs Globalink closed 16 September
+2026 (confirmed on the Mitacs page, no late submissions, and the India route now runs through AICTE and may be
+restricted to B.Tech and B.E. degrees); Khorana around 7 October; DAAD WISE around 1-10 November; S.N. Bose in the
+autumn, and it needs an IISc nomination earlier still. The next cycle for all of them is summer 2028, which is the
+one to plan for properly rather than scramble at.
+
+**Two routes are structurally shut, not late.** DAAD RISE Germany is only for undergraduates at North American,
+British and Irish universities, which removes the main funded route into all 17 German labs. Amgen Scholars US and
+NSF REU both require US citizenship or permanent residency. That last one matters most: the 120 US labs are the
+largest block on the shortlist and have the weakest access, with Caltech SURF the exception that takes international
+students on campus.
+
+**Still live, soonest first.** ETH SSRF on **16 December 2026** (CHF 4,000 plus travel, all nationalities, but run by
+the Computer Science department, so a computational project qualifies and wet-lab work does not); Caltech SURF around
+22 February 2027 (open since 1 November, international students eligible on campus, visiting students need a GPA of
+2.5/4.0, which 8.4/10 clears); Amgen Scholars Asia at Kyoto and NUS, whose Asia track accepts enrolment at any Asian
+university; KAIST KAI-X, expected to open in January 2027, whose 2026 rule of 3rd and 4th-year overseas undergraduates
+in the natural sciences fits exactly; CUHK SURP and NTU Global Connect, both around mid-February on aggregator
+estimates. NTU Global Connect states graduation in 2026 or 2027, so a 2028 graduation probably falls outside it: one
+email settles that before any effort goes in.
+
+**Verified, 23 Nov: one of the two live leads evaporated and the other changed shape**
+(`results/p9c_action_eth_caltech.md`). ETH SSRF is confirmed open to 16 December 2026 at 13:00 CET, CHF 4,000 plus
+travel and visa, and a spring-2028 graduation qualifies - but it places fellows in a **Department of Computer
+Science** group, and none of the nine ETH labs in our pool is one, because the pool is built from topics D-INFK does
+not publish in. The first `p9b` run counted it as a route for the one shortlisted ETH lab; that was wrong, and the
+programme table now has a `dept_required` column so an institution-wide name cannot stand in for a department-wide
+reality. Live routes fell from 25 to 24. Caltech SURF is confirmed real: 22 February 2027, awards 1 April, 10 weeks
+in person, visiting students need GPA 2.5/4.0, international students eligible on campus with the visa handled after
+the award. Its binding constraint is not the date but the mentor, who must agree in advance **and contribute
+financially to the award**, so the operative deadline is mid-January. Caltech's generative-AI policy applies to the
+proposal and this project is covered by it.
+
+**The route-first view is the part worth keeping.** `route_first()` inverts the search: for each live programme it
+lists everyone in the pool at that institution, shortlisted or not. That found what the lab-first shortlist missed -
+Caltech has four pool PIs and none reached the shortlist, including a mechanics and metamaterials lab and an
+autonomous materials-discovery lab, while the one open US route is at Caltech. ETH has nine, one shortlisted,
+including a lab already in the P7 pilot at fit 0.53.
+
+**So the honest conclusion.** For most of this shortlist there is no form to fill in, and the route is a personal
+email to the PI asking whether they have grant money for a visiting undergraduate and can support a visa. That is
+how a lot of these internships actually happen, and it is where the index earns its keep: not by finding a
+programme, but by deciding whom to write to. The next step is a per-lab intake check on a narrow set - does the group
+page mention interns, visiting or project students - reusing the pilot's `intake_evidence` field, and only for the
+labs where the email is actually going to be sent.
+
+## 19. Project-first targets (added 23 Nov 2026)
+
+`src/p9d_project_targets.py`, output `results/p9d_project_targets.csv` and the written-up
+`results/p9d_project_targets.md`. The brief changed: the approach is a small working project sent to a lab, not a
+cold email, so the selection question changed with it. Not "what is this lab worth" (P9) and not "is there a
+programme" (P9b), but **can something be built that this lab will recognise, before having access to anything of
+theirs**. That is a measurable property of the lab: 40% share of output in computational topics (keyword match on
+topic names), 30% topic overlap with this repository, 30% reachability from career stage and group size, since new
+PIs in small groups read their own mail.
+
+**38 of the top 40 are new or early-career, and only 2 of the 40 have a live programme route.** Both facts support
+the mode: project-first outreach does not need a programme, and it is aimed at the people most likely to answer.
+Median computational share is 0.46 on the targets against 0.00 across the shortlist.
+
+Recent titles for the top 30 were pulled from OpenAlex (about 30 calls) so each target shows what there is to build
+against, with author counts, because a three-author paper means the PI is still at the bench. Four were picked to
+act on: Tu C. Le at RMIT, whose own 2026 paper is machine learning for adhesion assessment and is therefore the
+adhesive QSPR project in a lab; Siddhant Kumar at Delft, learning constitutive behaviour with input-convex networks;
+Francesca Grisoni at Eindhoven, whose two-author 2025 paper on evaluation choices distorting outcomes is the subject
+of the leakage audit; and N. M. Anoop Krishnan at IIT Delhi, who needs no visa.
+
+**The list also caught one of our own failures, which is the useful part.** The 26th-ranked target's 2025-26 output
+is a 25-author battery review, a consensus-algorithm paper and a bibliometric study of public-administration
+journals. That is not a research line, it is what a merged OpenAlex author record looks like, and it is exactly the
+failure mode section 24 of the audit documents. A high score is a pointer to check, never a verdict, and the write-up
+says so by name.
+
+## 20. The PI screener page (added 23 Nov 2026)
+
+`src/p9e_screener.py` fills `web/pi_screener_template.html` and writes `web/pi_screener.html`: 7,261 labs, 2.3 MB,
+one compact record each. Built the same way as the university screener and sharing its design tokens, so the two read
+as a family.
+
+**What is on it.** A sortable, filterable table of the whole pool with the shortlist on by default: pitch score,
+internship score, valuation gap, topic fit, computational share, quality and letter-value percentiles, lab papers,
+access verdict and watches. Quick views for the shortlist, the project-first targets, labs with a live route, closest
+to our own topics, India, and no watches. Click a name for the full record, including the P7 people signals where
+they exist - intake evidence, alumni coverage and destination shares, the encouragement rate - and an explicit "not
+in the pilot, so the score is partial" note where they do not, which is 7,223 of the 7,261.
+
+**The chart is the tension, not a decoration.** Valuation gap across, internship score up, coloured by access route.
+It shows what section 17 argued in prose: the two views are nearly independent (Spearman about -0.06), so a lab in
+the top right is rare. Three colours, all from the sibling page's existing palette rather than a new one, because the
+dataviz skill's validator was not available on this machine to check a new set; nothing is identified by colour
+alone, since the same facts are columns in the table.
+
+**Two rules the page enforces rather than states.** Alumni appear only as shares and counts - no name, link or
+OpenAlex id for any former member, in the page or in the data behind it. And the page stays local: it ranks named
+researchers on 57% of the intended evidence, so the footer says in plain words that it is a reading list for one
+student's own decisions and not something to publish or share. The coverage caveat sits above the table, not in a
+footnote.
+
+**Checked, and what was not.** The template's own JavaScript was exercised in the browser with real records pushed
+into it: sorting, every filter and preset, the profile dialog, the CSV copy and the scatter all behave, with no
+console errors, in light and dark. The 2.3 MB build itself could not be opened in the pane, which cannot load
+`file://`, so it was verified structurally instead - one script block, no `</script>` or line-separator characters in
+the data, every placeholder replaced, and the data line parses as JSON. The generator now escapes those sequences so
+that stays true as the data changes.

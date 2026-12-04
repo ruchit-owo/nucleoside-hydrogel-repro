@@ -1,4 +1,4 @@
-# Data audit: where the Lab Value Index data can mislead (19 Nov 2026)
+# Data audit: where the Lab Value Index data can mislead (19-23 Nov 2026)
 
 This audit checks the index's data against the data-acquisition guide (`lab_value_index_data_acquisition.md`, 19 Nov).
 Each finding gives the evidence from our own data, what changed, and what is still open. All numbers are counts or
@@ -10,7 +10,7 @@ shares; no names. Code: `src/p2_scores.py`, `src/p2d_integrity.py`, `src/p7b_out
 |---|---|---|---|
 | 1 | Labs with very few papers topped the shortlist | 93 of the top 300 had < 10 lab papers in 2021–25 | Fixed: evidence tiers |
 | 2 | The proposed reputation floor would have cut good labs and missed the real problem | It would remove IISER Mohali, Kolkata, Bhopal and Tirupati; Saveetha sits at the 41st percentile | Dropped |
-| 3 | Institution-wide citation schemes passed the citation guard | Saveetha PIs at gap percentiles 0.96 and 1.00 | Fixed: same-institution check (1,671 of 8,781 pool PIs so far, top first) |
+| 3 | Institution-wide citation schemes passed the citation guard | Saveetha PIs at gap percentiles 0.96 and 1.00 | Fixed: same-institution check, complete at 8,809 measured PIs |
 | 4 | Output from a previous lab credited to the new one | 15% of the pool moved in 2021–25; 22% of the top 300 | Fixed where recounted |
 | 5 | "PIs" who lead a sub-group inside a senior PI's lab | 141 of the top 2,000 checked (7.1%) | Flagged, now corrected for national authorship convention |
 | 6 | Retracted papers ignored | 392 pool PIs have a retraction as corresponding author; 71 have two or more | Flagged |
@@ -24,19 +24,47 @@ shares; no names. Code: `src/p2_scores.py`, `src/p2d_integrity.py`, `src/p7b_out
 | 14 | The quality pillar rests entirely on one indicator that is known to be classification-sensitive | Switching field classification can move a top-10% share by over 5 points | Test written (`p2f`), runs on the next budget |
 | 15 | Mega-journal and special-issue publishing can inflate that indicator | MDPI and Hindawi had the highest measured impact inflation of any publisher in 2022 | Same test; our top 300 is the profile most exposed |
 | 16 | OpenAlex's breadth comes with weaker metadata than Scopus or WoS | Documented trade-off; coverage differs by country, language and field | Documented as a limit of the universe |
+| 17 | No flag has a measured sensitivity, and the one institution with an external verdict is mostly unmeasured | The check aimed at its reported mechanism has data for 2 of its 15 measured PIs | `p2h` written as a standing control; finishing the same-institution pass is now the priority |
+| 18 | Corresponding authorship is a weaker leadership proxy than the index assumes | The corresponding author was the last author in only about a third of Scopus articles in 2020-21 | `p2f` now records the PI's own byline position |
+| 19 | A PI whose main journal is effectively theirs can manufacture both pillars | Scanff et al.: median journal PPMP 2.9%, top 5% at 10.6%+, most prolific author on the board in 61% of outliers | `p2g` written: one grouped call per distinct main journal |
+| 20 | Part of the score is group size rather than research strength | Cook et al.: group size correlates 0.43 with paper output, far more weakly with citations per year | `p2f` now counts distinct co-authors and authors per paper |
+| 21 | The two citation indicators cannot both be ground truth | Community reports of OpenAlex FWCI 3.4 where 1.4 recomputes, and a non-standard percentile formula | Cross-check kept in `p2f`; neither treated as truth |
+| 22 | Cloned and withdrawn journal records reach the graph | 300+ cloned journals catalogued by Retraction Watch; 67 hijacked journals entered Scopus since 2013 | `p2f` now counts papers with no venue or a withdrawn placeholder |
+| 23 | Two of the six exclusion rules were measuring seniority and a date artefact, not manipulation | `flag_long_span` fired on 8.2% of the labelled study's elite control group and 0% of its 14 named universities | Split into a hard merged-record flag and a watch; separation went from 22% vs 16.5% to 22% vs 10.6% |
+| 24 | `first_year` is contaminated by the Unix epoch, and career stage is assigned from it | 168 records start in exactly 1970 where 1969 holds 57 and 1971 holds 73 | 1970 read as missing; 100 PIs restaged out of the senior cohort |
+| 25 | The corresponding-author proxy under-identifies women as lab heads | The gap between male and female first authors grows with country-level gender inequality | Documented as a directional bias on who enters the pool; gender not inferred |
+| 26 | The universe is built from a topic model of modest accuracy | OpenAlex reports top-1 accuracy 0.53 on average, 0.73 for top-3 | Documented; authors are selected on topic counts over many works, which averages the noise |
+| 27 | `is_retracted` flattens several kinds of Crossref update into one boolean | About 2,300 works were marked retracted when they had corrections or expressions of concern | Error direction is false positives, so one retraction stays a watch and only 2+ exclude |
+| 28 | A wrong institution corrupts the gap score in the direction that produces a recommendation | Gingras: 82% of Saudi Arabia's highly cited researchers listed its institutions only as a secondary affiliation | The recount widened from movers to the whole screen; complete at 6,229 PIs (row 35) |
+| 29 | Counting concurrent affiliations cannot detect that | 92% of the screen has 2+ affiliations in 2021-25 and 53% in 2+ countries; the list is byline-derived | Negative result, recorded so no flag is built on it |
+| 30 | The same-institution pass ran last of the five checks | It is the only check p2h can score against the external label | `p2d` reordered to run it first |
+| 31 | Our exclusion rate is far below a comparable commercial one | Clarivate excluded 23% of Highly Cited Researcher candidates at its qualitative stage in 2024, against our 8.3% | Documented: the screen is conservative by design, and clears no one |
+| 32 | Preprint and published versions are separate works in OpenAlex | One study found duplicates were 14% of its initial work list | Mostly shut by filtering `type:article`; a normalised-DOI collapse is still not done |
+| 33 | The CIDRE null model is mis-specified on a topical slice and runs backwards | Flags 59.2% of PIs; 11.9% of the labelled set against 31.0% of its elite control group | Kept out of the screen; `p2e` now warns ahead of its own numbers |
+| 34 | Completing the two passes removed 592 PIs the rules always implied | Sub-group flags 141 -> 830, same-institution 90 -> 440 with full data | Screen 5,985 -> 5,393 |
+| 35 | The current-lab recount is now complete, not queued | 6,229 PIs recounted; 1,288 scored on current-lab papers only, 2,730 outside the screen still carry previous-lab output | Done; the uncounted carry the label rather than a guess |
+| 36 | The labelled-vs-control separation is weaker than partial data suggested | Any excluding flag 22.9% vs 13.1% (was 22.0% vs 10.6%); the screen admits 17.4% vs 38.1% | Restated as measured; the earlier figure was an artefact of which side had data |
+| 37 | p2h cannot score eight of the checks, and more calls will not help | Sub-group and same-institution data for 19% of the labelled PIs, CIDRE for 17% | Structural: those institutions' staff are mostly outside our topic pool. Said in p2h's verdict |
+| 38 | Group size does not drive the score | Spearman(distinct co-authors, gap) -0.21; with the quality terms 0.07 and 0.09; with paper count 0.71 | Measured and clean; the largest open risk to the construct is closed |
+| 39 | 1.9% of the sample are individual researchers, not labs | Corresponding and first author on 70%+ of papers; 20 median co-authors against 72; 16 of the 18 in the top group | Open: the screener should name them rather than call them labs |
+| 40 | Journal capture does not occur in this slice | Median journal PPMP 0.008 against the 0.029 Scanff et al. report; the capture flag fires on 0 of 942 PIs | Negative result; the check stays in the chain |
+| 41 | Heavy publishing in watch-list venues is rare here and unrelated to quality | 4 of 942 PIs (0.4%) at 30%+; correlation with the share of top-10% papers 0.02 | Negative result; watch kept, no score correction |
 
 ## Effect on the shortlist
 
-Re-scored with every change (same base rules as before: FS in the top 25% of stage, citation guard clean):
-- **Main screen:** 5,940 PIs (8,781 before), plus 2,469 on the early-signal list. 299 of the new top 300 have had every check.
-- **Old top 300:** about 130 drop out: 99 have too few current-lab papers, the rest are sub-groups, same-institution outliers or PIs with two or more retractions.
+Re-scored with every change and every pass complete (same base rules as before: FS in the top 25% of stage, citation
+guard clean):
+- **Main screen:** 5,393 PIs (5,985 before the passes completed, 8,781 before the integrity checks), plus 1,868 on
+  the early-signal list. 293 of the top 300 have had every check.
 - **New top 300:**
-  - Median of 19 current-lab papers.
-  - 83 are at institutions in the bottom 10% for reputation (141 before). Some low reputation is expected, because finding under-valued labs is the point.
-  - 32 are scored on current-lab papers only.
-  - 26 carry one retraction (shown, not excluded).
-  - 22 are on the sub-group watch and 20 are co-led units.
-- **India:** 145 PIs pass, 34 of them at IISc, IITs or IISERs, plus 75 on the early-signal list.
+  - Median of 19 current-lab papers in 2021-25.
+  - 89 are at institutions in the bottom 10% for reputation. Some low reputation is expected, because finding
+    under-valued labs is the point.
+  - 36 are scored on current-lab papers only, after the recount.
+  - 25 carry one retraction (shown, not excluded).
+  - 13 are on the sub-group watch and 17 are co-led units.
+  - By country: CN 195, IN 13, US 9, EG 6, TR 5, JP 5. The concentration is discussed in section 11.
+- **India:** 140 PIs pass, 33 of them at IISc, IITs or IISERs, plus 71 on the early-signal list.
 
 ## 1. Paper minimum → evidence tiers
 
@@ -368,6 +396,435 @@ Practical consequences, none fixable from here:
 - The index should be read as a ranking of labs visible in OpenAlex's English-language core, not of all labs.
 - Any country comparison in the output carries this bias, so country breakdowns are reported as descriptions of our
   sample, never as statements about national research systems.
+
+## 14. The flags have no measured sensitivity, and the one case with a verdict is mostly unmeasured
+
+Every check in P2 was built from a published method and tuned on our own distributions. None had been tested against a
+case where someone else has already reached a conclusion, so "141 PIs flagged" was a number without units.
+
+There is one usable label. In 2023 Science and Retraction Watch reported that Saveetha Institute of Medical and
+Technical Sciences inflated its citation score through extreme self-citation, with undergraduate papers central to the
+scheme; the institute disputed the finding, while Elsevier and Clarivate said they were examining its citation
+patterns. Retraction Watch returned to it in February 2025, and a January 2025 Quantitative Science Studies study
+named it among institutions with questionable authorship practices. The pool holds 30 of its PIs, 24 of them scored as
+PI and 15 with measured evidence.
+
+What the checks say, from `src/p2h_positive_control.py`:
+
+| | Saveetha, measured PIs | rest of the pool | data available for |
+|---|---|---|---|
+| any hard flag | 20% | 10.1% | varies by check |
+| `prolific_watch` (40+ papers in a year) | 26.7% | 7.7% | 100% |
+| `flag_cite_ring` | 6.7%, 1 of the 5 with data | 3.5% | 33% |
+| `flag_inst_cite` | 6.7%, 1 of the 2 with data | 0.4% | 13% |
+| passes the measured screen | 3 of 15, 20% | 29% | - |
+
+Three things follow, and only the first is reassuring.
+
+**The author-level citation guard structurally cannot see this scheme.** Saveetha's PIs sit *below* the pool median on
+both of its inputs: self-citation 2.4% against 3.2%, citing-author concentration 5.7% against 9.8%. That is consistent
+with the reported mechanism, which is faculty cited by their own students' separate papers. That is an
+institution-level pattern, so the author-level guard is the wrong instrument and its silence here is not a failure.
+
+**The right instrument has almost no data.** `flag_inst_cite` ran for 2 of the 15 and fired on 1 of those 2. Pool-wide
+it has data for 1,581 of 20,455 measured PIs, under 8%. The CIDRE null model, aimed at the same question, has none at
+all yet. So the positive control cannot be scored, and a 0% rate on a check with 13% coverage is missing data, not a
+clean bill of health. This reorders the remaining work: the same-institution pass is no longer one check among five,
+it is the only one with any external ground truth, so it finishes first.
+
+**What is keeping them out is mostly not the integrity flags.** Of the 15 measured, 3 are flagged; the rest fail the
+fundamental-strength floor that the screen applies before any flag is consulted. The screen works here, but it works
+through the strength requirement, not through fraud detection.
+
+For specificity the same flags were run over institutions with no such public finding: IISc passes 2 of 42 measured
+PIs (5%), IIT Bombay 2 of 18 (11%), ETH Zurich 7 of 25 (28%), Zhejiang University 149 of 284 (52%). `flag_cite_ring`
+fires on 8% at ETH Zurich against 6.7% at the labelled institution, so that flag is not separating them either. One
+labelled institution is a sample of one; this is a floor on what the checks can be said to do, not a validation.
+
+## 15. Corresponding authorship is a weaker leadership proxy than the index assumes
+
+The index treats a corresponding-author paper as a paper the PI led. The literature is less comfortable with that.
+Mattsson and colleagues surveyed group leaders across seven fields and eleven locations and found that leaders listed
+first usually do correspond, while for leaders listed last the share who correspond varies considerably by field and
+by country (Scientometrics 2013, doi:10.1007/s11192-013-1083-8). Across Scopus, the corresponding author was the last
+author in only about a third of 2020-21 articles, and the convention has moved: the share of papers where the
+corresponding author is also the first author has fallen from 88% to 46% while last-author correspondence has
+quadrupled. A supervisor may sign last while a student corresponds, which puts trainees into a pool of PIs.
+
+The country-stratified sub-group check (section 5) already handles one half of this, the multiple-corresponding-author
+convention. The other half is position, which costs nothing to measure: `p2f` now reads `authorships` from works it
+was already paging through and records where the PI sits in their own byline. The report groups PIs who are
+corresponding *and* first author on 70% or more of their papers and compares their top-10% share and co-author count
+against the rest, because that profile is an individual researcher or a self-submitting postdoc rather than a group
+head. This is a diagnostic, not a flag: being an individual researcher is not misconduct, it is a different thing from
+what the index claims to rank.
+
+## 16. Journal capture: the PI side of a measure that exists at journal level
+
+Scanff, Naudet and colleagues measured the Percentage of Papers by the Most Prolific author for 5,468 biomedical
+journals over 2015-2019 (PLOS Biology 2021, doi:10.1371/journal.pbio.3001133). The median was 2.9% and the top 5% of
+journals reached 10.6% or more. In their outlier sample the most prolific author sat on the editorial board in 61% of
+the journals that published board lists, a quarter of them as editor-in-chief, and papers by prolific authors appeared
+markedly faster.
+
+The index is exposed from the other side. A PI publishing most of their work in a journal they effectively control
+accumulates top-10% papers inside a citation pool they help set, and both pillars then measure position rather than
+research. Neither the size-decile check nor CIDRE can see it: both look at citing institutions.
+
+`src/p2g_venue_capture.py` asks one question of each sampled PI's most-used journal, in one grouped call: how many
+articles did it publish in 2021-25, and how many did its most prolific author write. `p2f` already counted the PI's
+own corresponding-author papers there. Two choices make it conservative. Our PI's share counts only corresponding
+authorship while the journal's PPMP counts any position, so a PI's share is understated against the threshold it is
+compared with; and the window is 2021-25 rather than five settled years. Journals under 100 articles in the window are
+reported separately rather than flagged, which answers the main criticism of the original measure, that small journals
+reach a high PPMP easily. The flag needs all three of: the PI holding 10.6% or more of a journal, that journal having
+100 or more articles, and that journal carrying 20% or more of the PI's own output. Smoke test on Biomacromolecules:
+2,569 articles in the window, most prolific author 14, PPMP 0.54%, comfortably under Scanff's median.
+
+No author outside our own pool is recorded; another journal's top author appears only as a count.
+
+## 17. How much of the score is group size?
+
+Cook, Grange and Eyre-Walker measured about 400 UK biology PIs and found group size correlated 0.43 with five-year
+paper output but much more weakly with citations per year and with journal impact factor, with diminishing returns per
+member (PeerJ 2015, doi:10.7717/peerj.989). Whether those diminishing returns are a real diseconomy of scale or just
+the PI's outsized contribution is unsettled; the preprint and the published version of that same paper disagree on it.
+
+This matters because Q is 30% log count of top-10% papers, which is size-sensitive, and T is career counts. The other
+70% of Q is share-based and so roughly size-neutral, which is the right default on this evidence: size tracks volume
+much more than it tracks impact. `p2f` now counts distinct co-authors over 2021-25 and authors per paper as a crude
+size proxy, and reports the Spearman of co-author count against the valuation gap, the top-10% share, median FWCI and
+paper count.
+
+Written before the data arrives: co-author count will correlate strongly with paper count, weakly with the top-10%
+share, and weakly with the gap. If instead it correlates with the gap as strongly as it does with paper count, then a
+large part of the ranking is lab size and the 30% count term has to come down.
+
+## 18. Two measurement limits that bound every number above
+
+**Neither citation indicator is ground truth.** An OpenAlex community thread reports being unable to reconstruct FWCI,
+with one work at 3.4 where 1.4 recomputes, two works with one citation each landing at different percentiles, and a
+percentile formula that appears to be (rank - 1) / (max_rank + 1) rather than rank / N. OpenAlex's own documentation
+explains that its broader corpus lowers expected citations and so raises FWCI relative to commercial tools, and a user
+reports a steady ratio of about 1.5-1.7 against SciVal. Thelwall and Jiang found OpenAlex citation counts better than
+Scopus's and the database suitable for most fields, while also finding that the major citation-based indicators behave
+counterintuitively against expert quality judgements (JASIST 2025, arXiv:2502.18427). The honest position is that
+`p2f`'s cross-check of the top-10% share against FWCI tests agreement between two imperfect instruments; it cannot
+tell us which is right, only whether the ranking survives the choice.
+
+**Cloned and withdrawn journal records are in the graph.** Retraction Watch catalogues over 300 cloned journals, 67
+hijacked journals entered Scopus since 2013 with 33 of those indexing unauthorised content, and OpenAlex community
+reports describe a "Deleted Journal" placeholder absorbing works from withdrawn sources and one article appearing
+under three DOIs. `p2f` now counts, per PI, papers with no venue record at all and papers sitting on that placeholder,
+so contamination shows up as a number instead of an assumption.
+
+**Prediction of individual careers is weaker than any of this.** Penner, Petersen, Pan and Fortunato showed that
+h-index forecasting models get their apparent accuracy from pooling career ages, and are generally poor for
+early-career scientists, with cumulative measures inflating R-squared; they recommend rank-based evaluation instead
+(arXiv:1304.0627, Sci. Rep. 2013). That lands directly on section 10: the backtest must be scored by rank measures,
+Spearman and precision at k, never R-squared, and must not pool career stages. It is also a reason to keep the index
+as a screening tool over labs rather than a forecast about people.
+
+**And the premise needs restating.** The gap score contrasts measured output with institutional standing, which
+assumes standing is partly unearned. The causal evidence for prestige inflating *citations* is mixed: experiments show
+that citation counts shift how favourably a paper is perceived, journal-ranking designs find a causal effect of
+ranking on citations, but institution-level findings are contested and shrink once quality and topic appropriateness
+are controlled. The prestige effect that *is* well measured is in hiring: Clauset, Arbesman and Larremore found
+faculty hiring networks with Gini coefficients of 0.62-0.76 for faculty production, far above the 0.45 of US income,
+with doctoral prestige predicting placement better than US News rankings (Sci. Adv. 2015); Wapman and colleagues
+extended this to all US PhD-granting universities (Nature 2022). So the gap should be described as output above what
+an institution's standing would predict, which is what it measures, and not as a claim that citations at elite places
+are inflated.
+
+## 19. The flags against fourteen labelled institutions, and two flags that were measuring the wrong thing
+
+Section 14 could only use one institution. Meho and Akl supply fourteen. Using SciVal, Scopus and Web of Science over
+2019-2023 they looked for universities whose article output grew by more than 100% against a global average of 20%,
+and among those, the ones whose first-authorship rate also fell by more than 15 percentage points. Fourteen met both
+conditions; across them, authors publishing 40 or more articles a year rose from 23 in 2019 to 177 in 2023. They
+name four universities as their own control group, read the first-authorship collapse as a possible sign of
+questionable authorship and affiliation practices, and frame the work as a starting point for discussion rather than
+a verdict ("Using bibliometrics to detect questionable authorship and affiliation practices and their impact on
+global research metrics: A case study of 14 universities", *Quantitative Science Studies* 2025,
+doi:10.1162/qss_a_00339; Retraction Watch covered it on 10 January 2025 and reports that none of the fourteen
+responded to a request for comment).
+
+This is an institution-level label from an outside study, used to calibrate our checks. It is not a finding about any
+individual at any of those institutions, and `src/p2h_positive_control.py` says so in its output header. Our pool
+holds only the PIs these institutions have in our topics: 109 with measured evidence across 13 of the 14, against 85
+across all 4 of the control group. Small sets, and not a sample of the institutions as a whole.
+
+| check | labelled, 109 PIs | control, 85 PIs | rest of pool | coverage, labelled / control |
+|---|---|---|---|---|
+| `flag_salami` | 8.3% | 1.2% | 1.6% | 100% / 100% |
+| `flag_hyperprolific` | 9.2% | 4.7% | 2.3% | 100% / 100% |
+| `prolific_watch` (40+ in a year) | 20.2% | 11.8% | 7.6% | 100% / 100% |
+| `flag_cite_ring` | 6.4% | 2.4% | 3.5% | 28% / 49% |
+| `flag_retraction` | 2.8% | 1.2% | 1.7% | 18% / 39% |
+| **any flag the screen excludes on** | **22.0%** | **10.6%** | 8.3% | - |
+| **passes the screen** | **17.4%** | **41.2%** | 29.1% | - |
+
+The checks do discriminate, by a factor of two to seven depending on the check, and the screen as a whole separates
+the two sets better than any single flag: it admits 17.4% of the labelled set against 41.2% of the control group.
+`prolific_watch` is the closest thing to a direct comparison, since it fires above the same 40-papers-a-year
+threshold Meho and Akl use, and it moves in the same direction as their finding. `flag_cite_ring` looks weaker than
+it is: it has data for 28% of the labelled set against 49% of the control, which pushes its measured rate down on
+the side where it should be higher.
+
+Two flags, though, were pointed the wrong way, and the control group is what exposed them.
+
+**A long career is not a merged record.** `flag_long_span` fired when a PI's first paper was more than 50 years old,
+on the reasoning that no single career is that long and the record must be two people merged. It fired on **8.2% of
+the elite control group and 0% of the fourteen labelled universities** - the exact opposite of what an integrity flag
+should do, because what it was selecting was seniority. Among our 682 long-span PIs, those with a first paper from
+1950 onwards have a median of 10 to 15 corresponding-author papers in 2021-25, which is a working lab, while those
+from before 1940 have first years of 1862, 1900 and 1931, which no living active career produces. So the flag now
+splits: a span over 75 years is `flag_merged` and still excluded, 79 people; the rest become `long_span_watch`, which
+stays in the screen. The effect on the flags' discrimination is direct, since this flag was diluting it: any
+excluding flag went from 22.0% labelled against 16.5% control, to **22.0% against 10.6%**.
+
+**And `first_year` is contaminated by the Unix epoch.** Pulling the long careers up to look at them showed something
+underneath: 168 records have a first year of exactly 1970, where 1969 holds 57 and 1971 holds 73. Roughly 100 of
+them are works with no date that defaulted to 1970-01-01, and the "long careers" the flag surfaced included records
+whose other evidence puts the career decades later. This mattered twice over, because career stage is assigned from
+this year and the valuation gap is ranked *within* stage: a bogus 1970 put people into the senior cohort and near the
+top of the gap ranking. 1970 is now read as missing, stage falls back to the observed corresponding-author counts
+that the other branches already use, and 100 PIs moved from senior to established.
+
+Effect of both changes on the shortlist: the measured screen went from 5,940 to 5,985, and the top 300 by gap kept
+298 of 300 places, the two that left being a record whose 1970 first year had put it in the wrong cohort and one
+displaced behind it. The lesson is not that the screen moved - it barely did - but that two of its six exclusion
+rules were measuring seniority and a date default, and only an external label made that visible.
+
+What is still not measurable: eight of the checks have data for under 80% of the labelled PIs, `flag_inst_cite` for
+3% and CIDRE for none, so the two aimed at institution-level citation still cannot be scored against the label. The
+sets are 109 and 85 people. And an institution-level label is a statement about an institution's aggregate
+publication record, not about the people in our pool who work there.
+
+## 20. Three more limits now documented rather than assumed
+
+**The universe rests on a topic model with modest accuracy.** The candidate pool was built by selecting OpenAlex
+topics, and OpenAlex's own reported performance for that classifier is a top-1 accuracy of 0.53 on average and 0.73
+for the top three, rising to about 0.72 for top-1 when a work has complete metadata. Independent reviews describe
+numerous issues with the concept and topic assignments, and at least one study dropped OpenAlex disciplinary
+classifications after manual labelling showed widespread misclassification. Two things limit the damage here: we
+select *authors* by their topic counts over many works rather than classifying single papers, which averages the
+noise; and the P1 pool was deliberately built wide, then narrowed by corresponding-author output. But it does mean
+the universe has both leakage and gaps, and `p2e`'s CIDRE blocks, which are OpenAlex subfields, inherit the same
+noise.
+
+**Corresponding authorship under-identifies women as lab heads.** Section 15 treated the corresponding-author proxy
+as noisy. It is also biased. In ecology and evolution, female first authors are consistently less likely to serve as
+corresponding author than male first authors, and - the part that matters for us - that gap *grows with the degree of
+gender inequality in the author's home country* (Fox, Ritchey and Paine 2018; Fox et al. 2016; a single-journal study
+found female first authors six times less likely to be named corresponding author). Cardiology shows the same
+direction. Since the index identifies a PI through corresponding authorship, it will under-count women as PIs, and
+the size of that under-count varies by country in a way that interacts with every country-stratified correction in
+this audit. We do not measure it: inferring gender from names is unreliable and is personal data we have no reason to
+hold. It is recorded here as a known directional bias on *who enters the pool*, which no score correction fixes.
+
+**`is_retracted` is one boolean standing in for several things.** OpenAlex flattens Crossref's update metadata into a
+single `is_retracted` field, which misclassifies papers; OpenAlex's own notice says about 2,300 works were marked
+retracted between December 2023 and March 2024 when what they had received were corrections or expressions of
+concern, and Crossref now owns the Retraction Watch database that feeds the field. The error direction is false
+positives, so our 394 corresponding-author retractions are an upper bound. That is the right direction for a flag
+that excludes people, and it is why a single retraction stays a watch while only two or more exclude. Checking a
+sample against Crossref's update-nature data would cost one call per work and is worth doing for finalists only.
+
+## 21. Which institution is this lab actually in?
+
+The gap score is measured output minus institutional standing, so it is only as good as the institution we assign. A
+PI credited to the wrong one gets the wrong gap, and the error runs in the direction that produces a recommendation:
+a strong researcher credited to a low-reputation institution looks like exactly the find the index exists to make.
+
+There is a documented practice that produces precisely that error. Gingras's analysis of highly cited researchers
+found Saudi Arabia to be the country with by far the highest proportion, 82%, of such researchers listing its
+institutions *only* as a secondary overseas affiliation; a 2014 note counted 11 researchers with King Abdulaziz
+University as a primary affiliation against 133 naming it as secondary. The arrangement traces to adjunct posts
+offered in exchange for a minimal commitment, reported by *Science* in 2011. It has been receding: by one analysis
+Saudi-primary highly cited researchers went from 27 in 2014 to 109 in 2022 and then down to 76, with King Saud
+University's share holding a second foreign affiliation falling from 87% to 68%, after Clarivate stopped treating an
+affiliation as primary unless the researcher resides and works there permanently.
+
+**The obvious measurement does not work, and that is worth recording.** OpenAlex stores an affiliation history per
+author, so counting institutions with a year in 2021-25 looks like a ready-made check. It is not: **92.3% of the
+screen has two or more, and 52.9% has them in two or more countries**; in the top 300 by gap, 87.3% and 46.0%. By
+country the share with a second country runs Hong Kong 96%, Singapore 79%, Canada 73%, Saudi Arabia 71%,
+Switzerland 70%, United Kingdom 66%, China 52%. Those numbers are not a map of adjunct schemes. That list is built
+from paper bylines, which is consistent with the institution-level affiliation accuracy of 0.62-0.75 already recorded
+in section 13, so it cannot separate a paid secondary post from a collaboration, a visiting address or a parsing
+error. No flag should be built on it.
+
+**The measurement that works is already written, and was pointed at the wrong population.** P2d's recount asks
+OpenAlex, in one call per PI, how many of their 2021-25 corresponding-author articles actually carry their assigned
+institution in the authorship lineage. Run over the 368 PIs who looked like they had moved, it found a median of 77%
+of papers at the current lab and dropped 178 below the ten-paper bar. A standing secondary affiliation never looks
+like a move, so those PIs were never asked. The recount now runs for every PI in the screen, movers first and then
+in order of valuation gap, which is the quantity a wrong institution corrupts. It finished on 21 November at 6,229
+PIs; section 25 has the result.
+
+That pass was also running last of the five checks. Since it is the only one p2h can score against the external
+label, and the only instrument suited to the one mechanism with a published finding, p2d now runs it first.
+
+## 22. For scale: what a commercial operation excludes
+
+Our flag rates are easier to judge against someone doing the same job with staff. Clarivate's Highly Cited
+Researchers list excluded about 300 candidates, 4.5%, at its qualitative stage in 2021; by 2024 that was about 2,000,
+23%, and about 2,400 in 2025. The largest 2025 category was hyperprolific publishing: 432 exclusions over a
+five-year window, the majority with a Mainland China affiliation. Mathematics was dropped from the list in 2023 and
+2024 and reinstated in 2025, after what Clarivate described as evidence of substantial publication and citation
+manipulation overshadowing genuinely influential researchers. Their own caveat is the one this audit should borrow
+verbatim: they state they are not asserting that any excluded individual engaged in misconduct or false authorship
+claims, only that the publication pattern is atypical and warrants exclusion.
+
+Against that, our excluding flags fire on 8.3% of the pool outside the labelled and control sets, and 22.0% inside
+the labelled set. So the screen is markedly *less* aggressive than a commercial operation applying human review to a
+far more selective candidate pool. For a tool whose purpose is to decide where to apply, erring that way is right:
+the cost of wrongly excluding a good lab is a missed opportunity, while a wrongly admitted one is caught by reading
+the papers. But it does mean the screen admits labs it should not, and it is not a clearance of anyone on it.
+
+## 23. Preprints counted twice
+
+OpenAlex keeps a preprint and its version of record as separate works, matched by a fingerprinting algorithm that
+users report does not always succeed; one bibliometric study found duplicates made up 14% of its initial work list,
+and community threads describe single articles carrying several OpenAlex IDs and DOIs. Every count in this index
+filters `type:article`, which excludes OpenAlex's `preprint` type, so the main duplication channel is already shut.
+What remains is the same article indexed twice under different DOIs. Published studies handle it by collapsing
+records on a normalised DOI first; we do not do that, because our counts come from grouped queries rather than work
+lists. It is an open item, and its direction is inflation of paper counts, which flows into the 30% count term in Q
+and into the evidence tiers.
+
+## 24. The passes finished, and the CIDRE null model failed
+
+The same-institution and co-corresponding passes are complete: 8,762 and 8,769 rows, the whole pool, with 7,091 PIs
+carrying the citing-institution vectors section 3 was waiting on. That makes two things measurable that were not.
+
+**What completing the passes did to the screen.** With full data instead of 9% and 8%, the sub-group check went from
+141 flags to 830 and the same-institution check from 90 to 440, and the measured screen fell from 5,985 to **5,393**.
+Those 592 exclusions were always implied by the rules; only the data was missing. The institution-level watch now
+covers 22 institutions and 908 people.
+
+**CIDRE does not work here, and its own summary now says so.** Run over all 7,091 PIs it flagged **59.2%**. A flag
+that fires on three PIs in five is not a flag, and against the labelled set of section 19 it ran backwards: 11.9% of
+the fourteen named universities against **31.0%** of that study's elite control group.
+
+The cause is measurable. 56% of PIs get an expected value below 1, so the clip at lambda = 1, which CIDRE uses to
+stop weight-1 edges looking excessive, turns the test into "is this PI's real own-institution citation count greater
+than 1" - and the median count is 10. But the clip is not the whole story: even where lambda is 1 or more, 68% are
+flagged, so the expectations are too low throughout. The reason is the appetite term. It is the institution's
+citations into the PI's subfield as measured over *the PIs in our pool*, which for most institutions is a handful of
+people, while the PI's own received citations are counted in full. Kojaku, Livan and Masuda fit their model to a
+complete journal-to-journal network where out- and in-strengths are real quantities; a thin topical slice cannot
+estimate them. The module docstring warned that strengths were pool-estimated, and that caveat turns out to be fatal
+rather than approximate.
+
+So `flag_cidre` stays out of the screen, where it has been from the start, and `p2e` now prints a warning ahead of
+its own numbers so the file cannot be read as a set of findings. Repairing it means measuring each institution's
+true citation output per subfield, one query per (institution, subfield) pair, which is a few thousand calls and is
+only worth spending once the recount is done.
+
+**What did work is the aggregate.** Of every institution-level check, the one that separated the labelled set best
+was `inst_level_watch`, which flags institutions whose PIs collectively show an unusual same-institution citation
+share: **13.8% of the labelled set against 0.0% of the control group**. The per-PI version, `flag_inst_cite`, fires
+on 1.8% against 0.0%, but it has data for only 18% of the labelled PIs, because P2d measures the pool and most PIs
+at those fourteen institutions fall outside it. That asymmetry is itself a limit on what p2h can ever score: the
+labelled institutions are not well represented in the population our checks run over.
+
+The aggregate performing best is consistent with everything else in this audit. Individual-level citation signals
+are noisy at these sample sizes, and the pattern the published findings describe is an institutional one. It is also
+the signal that must be used most carefully, since it attaches to everyone at an institution regardless of their own
+conduct, which is why it stays a watch and never an exclusion.
+
+## 25. Every pass is complete, and the label test got harder
+
+The current-lab recount finished on 21 November, 6,229 PIs against the 368 of the first pass. With the
+same-institution pass at 8,866 rows and the co-corresponding pass at 8,872, all five P2d checks now have data for
+the whole screen, which has not been true before.
+
+**What the recount settled.** Of the people scored, 29,613 have a career entirely at their current lab, 1,288 are
+now scored on current-lab papers only, and 2,730 still carry output from a previous lab because they sit outside the
+screen and were never asked. The recount covers the screen and the movers, which is where a wrong institution turns
+into a recommendation; the rest keep the honest label rather than a guess. In the top 300, 36 are scored on
+current-lab papers only and 293 have had every check.
+
+**The separation against the labelled set is weaker than partial data suggested, and that is the result.** Section
+19 reported any excluding flag firing on 22.0% of the fourteen labelled universities against 10.6% of the study's
+own elite control group. With every pass finished those rates are **22.9% against 13.1%**, and 10.7% for the rest of
+the pool: the direction holds, the factor falls from 2.1 to 1.7. Two things moved it. The control group picked up
+two merged-record flags, and the sub-group and same-institution checks now have data on both sides instead of only
+on the side that happened to be processed first. The screen as a whole still separates the two sets better than any
+single flag, admitting 17.4% of the labelled set against 38.1% of the control. The earlier, better-looking number
+was an artefact of which side had been measured, which is the kind of error an ordering decision produces and only a
+completed pass exposes.
+
+**The coverage ceiling is structural, not a backlog.** Eight checks still have data for under 80% of the labelled
+PIs: sub-group and same-institution for 19%, CIDRE for 17%. No further calls will fix that. P2d measures the pool,
+and the pool is corresponding authors in our topics with enough papers to measure, which most staff at those
+fourteen institutions are not. So p2h can score the four checks that run on everyone, salami, hyperprolific,
+prolific watch and merged record, and little else; its verdict line says so, and the low rates elsewhere should be
+read as missing data rather than as clean results.
+
+## 26. Group size, venue, and the researchers who are not labs
+
+Three questions left open by sections 12 and 17 are now measured on 942 PIs, 402 from the top of the gap ranking and
+540 from a matched control.
+
+**The score is not a head-count proxy.** Distinct co-authors over 2021-25 is the group-size proxy: median 70, with
+7.5 authors per paper. It tracks paper count at Spearman **0.71**, comfortably above the 0.43 Cook, Grange and
+Eyre-Walker found between group size and five-year output, and it barely touches the quality terms, 0.07 with the
+share of top-10% papers and 0.09 with median FWCI, which is their finding as well. Against the valuation gap it runs
+**-0.21**, slightly negative, so the labs this index surfaces are if anything smaller than average. This was the
+largest unmeasured risk to the construct itself, since an index that merely found big groups would be worthless for
+choosing where to apply, and it is now measured and clean.
+
+**The predatory-venue worry is absent from this slice.** Only **4 of 942 PIs, 0.4%**, publish 30% or more of their
+output in MDPI, Hindawi or Frontiers. Their median share of top-10% papers is 0.382 against 0.383 for everyone else,
+and the share of output in those publishers correlates with the share of top-10% papers at 0.02 and with median FWCI
+at 0.04. The watch stays in the code, because it costs nothing and the slice is one field, but no score correction
+is warranted by anything measured here.
+
+**Eighteen of them are not labs at all.** 1.9% of the sample is corresponding author *and* first author on 70% or
+more of their papers, with a median of 20 distinct co-authors against 72 for the rest: individual researchers or
+self-submitting postdocs rather than group heads. Sixteen of the eighteen are in the top group, so the index does
+rank solo authors as though they led labs. Their measured quality is ordinary, 0.364 against 0.385, so this is not
+an integrity flag. It is a category error in what the index claims to rank, and the right fix is in the screener,
+which should name them as individual researchers rather than silently calling them labs.
+
+**Byline position behaves as the leadership proxy assumes.** On their own corresponding-author papers the median PI
+is last author on 58% and middle author on 33%, with a median first-author share of 0.00, resolved on 100% of
+papers. That is what a group head's byline looks like in this literature, and it is the first direct evidence for
+the proxy that section 15 could only bound from published studies.
+
+**Two smaller results.** The quality indicator is robust to its own definition: Spearman between the share of
+top-10% papers and the share of papers at FWCI 2 or above is 0.91, against median FWCI 0.90, and the top quartiles
+by the two indicators overlap 80%. And the venue records are clean: no PI has a paper in a withdrawn "Deleted
+Journal" placeholder, and 9 have a paper with no venue at all. The cloned-journal risk of row 22 is real in the
+literature and does not appear in this sample.
+
+## 27. Journal capture, measured: a real mechanism that is not here
+
+Section 16 described the PI side of PPMP and could not measure it. It is now measured across the 336 distinct main
+journals of those 942 PIs.
+
+The journals in this slice are *less* concentrated than the biomedical baseline, not more: median PPMP **0.008**
+against the 0.029 Scanff and colleagues report, and a 90th percentile of 0.037 against their 95th percentile of
+0.106. Two journals of 336 reach that 95th percentile, and only one of the two has 100 or more articles. The capture
+flag, a PI holding 10.6% or more of a journal that carries 20% or more of their own output, fires on **zero** PIs.
+The PI's own corresponding-author share of their main journal has a median of 0.0005 and a maximum of 0.157.
+
+One number in that output needs care. **386 of 942 PIs are the single most prolific author of their main journal.**
+That reads alarmingly and means almost nothing: the median journal here publishes 3,140 articles over five years, so
+being its most prolific author takes a handful of papers, and the median most-prolific share is 0.8%. The quantity
+that carries the signal is the share, not the rank, which is why the flag is built on the share.
+
+Concentration also buys nothing measurable. Spearman between a journal's PPMP and the PI's share of top-10% papers
+is **-0.01**, and median journal PPMP is 0.005 in both the top and the control group.
+
+This is a negative result on a mechanism with strong published support, and it is a result about this slice rather
+than about the mechanism. Scanff and colleagues measured biomedical journals, where editorial self-publishing
+concentrates; the materials and chemistry journals our topics sit in are large and diffuse. The check costs about
+400 calls a round and stays in the chain, because the finding is that this pool is clean, not that the measurement
+was unnecessary.
 
 ## Other gaps noted, not yet acted on
 

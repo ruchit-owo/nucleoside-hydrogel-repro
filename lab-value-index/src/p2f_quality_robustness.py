@@ -17,6 +17,23 @@ Q is 50% share of top-10% papers, 30% log count of them and 20% share of top-1% 
    where that publishing is common. If top-ranked PIs publish far more in those venues than matched controls do, part
    of the gap is venue choice rather than research strength.
 
+The same works answer two further questions for no extra calls, because both live in fields we are already paging
+through.
+
+3. **Is the corresponding author the lab head?** The index treats corresponding authorship as the lab-leadership
+   proxy. It is a weak one on its own: across group leaders in seven fields and eleven locations, the share who
+   sign as corresponding author varies widely by field and country (Mattsson et al., Scientometrics 2013,
+   doi:10.1007/s11192-013-1083-8), the corresponding author was the last author in only about a third of Scopus
+   articles in 2020-21, and a supervisor may sign last while a student corresponds. So record where the PI sits in
+   their own byline. A PI who is corresponding *and* first author on most of their papers is more likely a
+   productive individual researcher, or a postdoc submitting their own work, than the head of a group.
+
+4. **How much of the signal is group size?** Output rises with group size while output per member does not: across
+   ~400 UK biology PIs, group size correlated 0.43 with five-year paper output but much more weakly with citations
+   per year and journal impact factor (Cook, Grange and Eyre-Walker, PeerJ 2015, doi:10.7717/peerj.989). Q is 30%
+   log count of top-10% papers, which is size-sensitive, so count distinct co-authors and authors per paper as a
+   crude size proxy and see how much of the valuation gap tracks it.
+
 It also cross-checks the pipeline: the top-10% share recomputed here should match the p2a counts the index already
 uses. A mismatch would mean the counts are wrong, which matters more than either question above.
 
@@ -25,6 +42,7 @@ the middle of the screen, so the comparison is between PIs who all pass the same
 prolific ones. Resumable; stops politely when the daily OpenAlex budget is nearly out.
 
 Input : interim/pi_scores_prelim.parquet. Output: interim/p2f_quality.jsonl, results/p2f_summary.txt (no names).
+        The venue counts it stores are what p2g_venue_capture.py tests for journal capture.
 Usage : python src/p2f_quality_robustness.py [--n-top 400] [--n-ctrl 400] [--reserve 40]
 """
 import argparse
@@ -92,17 +110,20 @@ def papers(ids):
     out, cursor = [], "*"
     while cursor:
         d = get({"filter": "type:article,publication_year:2021-2025,corresponding_author_ids:" + "|".join(ids),
-                 "select": "id,fwci,citation_normalized_percentile,primary_location,publication_year",
+                 "select": "id,fwci,citation_normalized_percentile,primary_location,publication_year,authorships",
                  "per-page": 200, "cursor": cursor})
         out += d["results"]
         cursor = d["meta"].get("next_cursor") if d["results"] else None
     return out
 
 
-def summarise(ws):
+def summarise(ws, pi_ids):
     n = len(ws)
     t10 = t1 = 0
     fw, pubs = [], []
+    pos = {"first": 0, "middle": 0, "last": 0}
+    nau, coau, venues = [], set(), {}
+    no_src = del_src = 0
     for w in ws:
         c = w.get("citation_normalized_percentile") or {}
         t10 += bool(c.get("is_in_top_10_percent"))
@@ -111,13 +132,42 @@ def summarise(ws):
             fw.append(float(w["fwci"]))
         src = ((w.get("primary_location") or {}).get("source") or {})
         pubs.append((src.get("host_organization_name") or "unknown").lower())
+        v = sid(src.get("id"))
+        if v:
+            venues[v] = venues.get(v, 0) + 1
+        else:
+            no_src += 1
+        # Crossref-registered clones of real journals reach OpenAlex; when a source is withdrawn its works are
+        # reattached to a placeholder named "Deleted Journal" (Retraction Watch 2024 on hijacked-journal scams;
+        # OpenAlex community reports of that placeholder becoming the largest journal-type source)
+        if "deleted journal" in (src.get("display_name") or "").lower():
+            del_src += 1
+        aus = w.get("authorships") or []
+        nau.append(len(aus))
+        for a in aus:
+            aid = sid((a.get("author") or {}).get("id"))
+            if aid in pi_ids:
+                if a.get("author_position") in pos:
+                    pos[a["author_position"]] += 1
+            elif aid:
+                coau.add(aid)
+    top_v, top_v_n = max(venues.items(), key=lambda kv: kv[1]) if venues else (None, 0)
     rec = {"n": n, "top10": t10, "top1": t1, "n_fwci": len(fw),
+           "pos_first": pos["first"], "pos_middle": pos["middle"], "pos_last": pos["last"],
+           "n_authors_median": float(np.median(nau)) if nau else None,
+           "n_authors_max": max(nau) if nau else None, "n_coauthors": len(coau),
+           "n_venues": len(venues), "top_venue": top_v, "top_venue_n": top_v_n,
+           "n_no_source": no_src, "n_deleted_source": del_src,
            "fwci_median": round(float(np.median(fw)), 3) if fw else None,
            "fwci_ge1": sum(x >= 1 for x in fw), "fwci_ge2": sum(x >= 2 for x in fw),
            "fwci_ge4": sum(x >= 4 for x in fw)}
     for name, token in WATCH_PUB.items():
         rec["pub_" + token] = sum(token in p for p in pubs)
     return rec
+
+
+def sid(x):
+    return (x or "").rsplit("/", 1)[-1] or None
 
 
 def main(argv=None):
@@ -139,8 +189,9 @@ def main(argv=None):
     try:
         with path.open("a", encoding="utf-8") as fh:
             for i, r in enumerate(todo):
-                ws = papers([x.rsplit("/", 1)[-1] for x in r.ids])
-                fh.write(json.dumps({"key": r.key, "grp": r.grp, **summarise(ws)}) + "\n")
+                ids = [x.rsplit("/", 1)[-1] for x in r.ids]
+                ws = papers(ids)
+                fh.write(json.dumps({"key": r.key, "grp": r.grp, **summarise(ws, set(ids))}) + "\n")
                 fh.flush()
                 if i % 100 == 0:
                     print(f"  {i + 1}/{len(todo)} ({STATE['remaining']} calls left)", flush=True)
@@ -189,6 +240,39 @@ def report(u, path):
     lines.append(f"correlation of watch-publisher share with share top-10%: "
                  f"{d[['sh_watch', 'share10_here']].corr(method='spearman').iloc[0, 1]:.2f}; with median FWCI: "
                  f"{d[['sh_watch', 'fwci_median']].corr(method='spearman').iloc[0, 1]:.2f}")
+    # 3. is the corresponding author the lab head? (Mattsson et al. 2013; CA was the last author in only about a
+    #    third of Scopus articles in 2020-21, so position is worth recording rather than assuming)
+    d["n_pos"] = d.pos_first + d.pos_middle + d.pos_last
+    for c in ("pos_first", "pos_middle", "pos_last"):
+        d["sh_" + c] = d[c] / d.n_pos.where(d.n_pos > 0)
+    okp = d.n_pos > 0
+    lines.append("byline position on the PI's own corresponding-author papers (median share): "
+                 f"last {d.loc[okp, 'sh_pos_last'].median():.2f}, middle {d.loc[okp, 'sh_pos_middle'].median():.2f}, "
+                 f"first {d.loc[okp, 'sh_pos_first'].median():.2f} "
+                 f"(n={int(okp.sum())}, position resolved on {d.n_pos.sum() / max(d.n.sum(), 1):.0%} of papers)")
+    solo = okp & (d.sh_pos_first >= 0.70)
+    lines.append(f"corresponding AND first author on 70%+ of papers: {int(solo.sum())} ({solo.mean():.1%}) "
+                 f"- individual researchers or self-submitting postdocs rather than group heads; "
+                 f"by group {d[solo].grp.value_counts().to_dict()}, by country {d[solo].country.value_counts().head(6).to_dict()}")
+    lines.append(f"  their median share top-10% {d.loc[solo, 'share10_here'].median():.3f} vs "
+                 f"{d.loc[okp & ~solo, 'share10_here'].median():.3f} for the rest; median distinct co-authors "
+                 f"{d.loc[solo, 'n_coauthors'].median():.0f} vs {d.loc[okp & ~solo, 'n_coauthors'].median():.0f}")
+    # 4. how much of the valuation gap is group size? (Cook et al. 2015: size tracks paper count far more than impact)
+    lines.append(f"group-size proxy: median distinct co-authors 2021-25 {d.n_coauthors.median():.0f}, median authors "
+                 f"per paper {d.n_authors_median.median():.1f}; by group {d.groupby('grp').n_coauthors.median().to_dict()}")
+    lines.append(f"  Spearman(distinct co-authors, ...) gap {d[['n_coauthors', 'gap_prelim']].corr(method='spearman').iloc[0, 1]:.2f}, "
+                 f"share top-10% {d[['n_coauthors', 'share10_here']].corr(method='spearman').iloc[0, 1]:.2f}, "
+                 f"median FWCI {d[['n_coauthors', 'fwci_median']].corr(method='spearman').iloc[0, 1]:.2f}, "
+                 f"paper count {d[['n_coauthors', 'n']].corr(method='spearman').iloc[0, 1]:.2f}")
+    lines.append(f"venue records: {int((d.n_deleted_source > 0).sum())} PIs have 1+ paper in a withdrawn "
+                 f'"Deleted Journal" placeholder ({d.n_deleted_source.sum():.0f} papers); '
+                 f"{int((d.n_no_source > 0).sum())} PIs have 1+ paper with no venue at all "
+                 f"({d.n_no_source.sum() / max(d.n.sum(), 1):.1%} of papers)")
+    # 5. venue concentration: the PI side of the PPMP. p2g tests the journal side.
+    d["venue_conc"] = d.top_venue_n / d.n.where(d.n > 0)
+    lines.append(f"venue concentration: median share of papers in the single most-used journal {d.venue_conc.median():.2f}, "
+                 f"90th percentile {d.venue_conc.quantile(0.90):.2f}; {int((d.venue_conc >= 0.30).sum())} PIs at 30%+ "
+                 f"({(d.venue_conc >= 0.30).mean():.1%}), median distinct journals {d.n_venues.median():.0f}")
     (RESULTS / "p2f_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

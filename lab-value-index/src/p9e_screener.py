@@ -1,0 +1,139 @@
+"""P9e: build web/pi_screener.html, the PI-level screener.
+
+Sibling of `university-value-index/web/screener.html` and built the same way: one compact
+record per PI inlined into a template. Sources are the P9 shortlist, the P9b access table,
+the P9d project-pitch ranking and the P7 people-signal pilot.
+
+Two rules this page follows, both from PLAN section 13 and the audit:
+
+1. **It stays local.** It ranks named researchers on admittedly partial evidence, so it is
+   never published, shared or deployed. The footer says so on the page itself.
+2. **Alumni appear only in aggregate.** Shares and counts, never a name, a link or an
+   OpenAlex id for any former lab member.
+
+No API calls. Run after p9_shortlist, p9b_access and p9d_project_targets.
+"""
+import datetime as dt
+import json
+import pathlib
+import sys
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from p9d_project_targets import STAGE_SCORE, compute_share, group_score  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+WEB = ROOT / "web"
+INTERIM = pathlib.Path("D:/lab-value-index-data/interim")
+COVERAGE = 0.57          # share of the internship weight that is measured; see p9_shortlist
+
+
+def num(v, nd=1):
+    if v is None or pd.isna(v):
+        return None
+    v = float(v)
+    return int(round(v)) if nd == 0 else round(v, nd)
+
+
+def lst(v):
+    if v is None or pd.isna(v) or not str(v).strip():
+        return []
+    return [x.strip() for x in str(v).split(";") if x.strip()]
+
+
+def pilot_records():
+    """Lab-level people signals. Aggregates only - no alumni names, links or ids."""
+    out = {}
+    p = INTERIM / "p7_people_signals_pilot.csv"
+    if not p.exists():
+        return out
+    d = pd.read_csv(p)
+    # One row per PI: prefer the widest cohort ("all") when several are present.
+    for pi, g in d.groupby("pi"):
+        r = g.sort_values("alumni_listed", ascending=False).iloc[0]
+        rec = {}
+        if pd.notna(r.get("intake_evidence")):
+            rec["intake"] = str(r["intake_evidence"])[:400]
+        for src, dst in [("coverage", "cov"), ("share_academia", "acad"),
+                         ("share_industry_rnd", "ind"), ("share_founder", "found"),
+                         ("encouragement_rate_per_yr", "enc")]:
+            if src in g.columns and pd.notna(r.get(src)):
+                rec[dst] = round(float(r[src]), 3)
+        if pd.notna(r.get("alumni_listed")):
+            rec["n"] = int(r["alumni_listed"])
+        if pd.notna(r.get("admin_or_startup_roles")):
+            rec["admin"] = str(r["admin_or_startup_roles"])[:200]
+        out[pi] = rec
+    return out
+
+
+def main():
+    d = pd.read_csv(RESULTS / "p9_shortlist_internship.csv")
+    d = d.merge(compute_share(), on="id", how="left")
+    d["compute_share"] = d.compute_share.fillna(0)
+
+    acc = pd.read_csv(RESULTS / "p9b_access.csv")[
+        ["display_name", "inst", "access", "live_routes", "next_deadline", "blocked_routes"]]
+    d = d.merge(acc, on=["display_name", "inst"], how="left")
+
+    # The pitch score is defined on the shortlist in p9d; recompute it here for the whole
+    # pool so the page can sort by it everywhere, with the same weights.
+    d["stage_score"] = d.stage.map(STAGE_SCORE).fillna(50)
+    d["group_score"] = d.apply(group_score, axis=1)
+    d["reach_pct"] = 0.6 * d.stage_score + 0.4 * d.group_score
+    d["pitch_score"] = (40 * d.compute_share.rank(pct=True)
+                        + 30 * d.fit_pct.fillna(0) / 100
+                        + 30 * d.reach_pct / 100)
+
+    p7 = pilot_records()
+    rows = []
+    for k, r in enumerate(d.itertuples()):
+        rec = {
+            "k": k, "n": r.display_name, "i": r.inst, "c": r.country, "rc": r.reachability,
+            "tr": r.tier, "sg": r.stage,
+            "ps": num(r.pitch_score), "is": num(r.intern_score), "gp": num(r.gap_pct, 0),
+            "ft": num(r.fit_share, 3), "cm": num(r.compute_share, 3),
+            "q": num(r.Q_pct, 0), "t": num(r.T_pct, 0), "lv": num(r.letter_pct, 0),
+            "pp": num(r.ca_lab_21_25, 0), "s10": num(r.share10_21_25, 3),
+            "co": num(getattr(r, "n_coauthors", None), 0), "nv": num(getattr(r, "n_venues", None), 0),
+            "ac": None if pd.isna(r.access) else r.access,
+            "lr": lst(r.live_routes), "nd": None if pd.isna(r.next_deadline) else r.next_deadline,
+            "br": None if pd.isna(r.blocked_routes) else str(r.blocked_routes)[:200],
+            "w": lst(str(r.watches).replace(",", ";")) if isinstance(r.watches, str) else [],
+            "sl": bool(r.shortlist), "pl": bool(r.pilot_enriched),
+            "oa": str(r.id).rsplit("/", 1)[-1] if isinstance(r.id, str) else None,
+            "or": r.orcid if isinstance(r.orcid, str) else None,
+        }
+        if r.display_name in p7:
+            rec["p7"] = p7[r.display_name]
+        rows.append({k2: v for k2, v in rec.items()
+                     if not (v is None or (isinstance(v, list) and not v))})
+
+    meta = {"coverage": COVERAGE, "built": dt.date.today().isoformat(),
+            "programmes": int(len(pd.read_csv(ROOT / "data" / "access_programmes.csv")))}
+
+    tpl = (WEB / "pi_screener_template.html").read_text(encoding="utf-8")
+    # A lab name or an intake note containing "</script" would end the script block early,
+    # and U+2028/2029 are line terminators inside a JS string literal. Neither occurs today;
+    # escaping them keeps that true when the data changes.
+    blob = (json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
+            .replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+    html = tpl.replace("/*__DATA__*/[]", blob)
+    html = html.replace("/*__META__*/{}", json.dumps(meta, separators=(",", ":")))
+    out = WEB / "pi_screener.html"
+    out.write_text(html, encoding="utf-8")
+
+    print("wrote %s" % out)
+    print("  %d labs, %d shortlisted, %d with people-signal data"
+          % (len(rows), sum(1 for r in rows if r.get("sl")), sum(1 for r in rows if "p7" in r)))
+    print("  %.1f MB" % (out.stat().st_size / 1e6))
+    print("  with a live route: %d" % sum(1 for r in rows if r.get("lr")))
+    print("  countries: %d" % d.country.nunique())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

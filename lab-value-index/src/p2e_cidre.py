@@ -22,6 +22,19 @@ PI's OpenAlex subfield, and an institution's out-strength is counted within each
 read as: the institution's appetite for citing this field, times the PI's share of that field's citations. Only one
 edge per PI is tested, the one from their own institution, so there are as many tests as PIs.
 
+MEASURED RESULT, 20 Nov 2026: this does not work on our data, and the summary says so rather than presenting its
+flags as findings. Run over all 7,091 PIs with citing-institution vectors it flagged 59.2%, and against the labelled
+set in p2h it ran backwards: 11.9% of the 14 named universities against 31.0% of that study's elite control group.
+The cause is below. 56% of PIs get an expected value under 1, so the clip at lambda=1 turns the test into "is this
+PI's real own-institution count larger than 1", which it always is; and even where lambda >= 1, 68% are flagged, so
+the expectations are too low throughout. The appetite term is the institution's citations into the PI's subfield
+measured over the PIs in our pool, which for most institutions is a handful of people, while the PI's own received
+citations are counted in full. CIDRE's authors fit their model to a complete journal-to-journal network where the
+strengths are real quantities; a thin topical slice cannot estimate them. Fixing it means measuring each
+institution's true citation output per subfield, one query per (institution, subfield) pair. Until then the
+institution-level signals that do work are flag_inst_cite (within-size-bin colleague share) and inst_level_watch,
+which was the best-separating institution check in p2h at 13.8% of the labelled set against 0.0% of the control.
+
 What this does NOT fix: strengths are estimated over the PIs in our pool only (strong PIs in our topics), so an
 institution's appetite is measured in our slice of the literature, not in all of it. The flag is relative within the
 pool. It is also a flag for review, never a finding: the CIDRE authors say the same of theirs.
@@ -111,11 +124,21 @@ def main():
     d.drop(columns=["rank", "bh"]).to_json(INTERIM / "p2e_cidre.jsonl", orient="records", lines=True)
 
     x = d.merge(u[["key", "inst", "country", "screen_ok", "gap_prelim"]], on="key")
-    lines = [f"PIs tested: {m}; significant after BH at alpha={ALPHA}: {int(d.flag_cidre.sum())} ({d.flag_cidre.mean():.1%})",
+    clipped = (d.expected < 1).mean()
+    lines = []
+    if d.flag_cidre.mean() > 0.10:
+        lines += ["WARNING: this model is mis-specified on this data and its flags are NOT usable for screening.",
+                  f"  {d.flag_cidre.mean():.1%} of PIs flagged, and {clipped:.0%} have an expected value under 1, so for "
+                  f"those the Poisson test only asks whether the real count exceeds the clip at 1.",
+                  "  The institution's appetite for a subfield is estimated over our pool's PIs alone, which is too "
+                  "thin to estimate a degree-corrected SBM's strengths. See the module docstring.", ""]
+    lines += [f"PIs tested: {m}; significant after BH at alpha={ALPHA}: {int(d.flag_cidre.sum())} ({d.flag_cidre.mean():.1%})",
+             f"expected value under 1 (lambda clipped): {clipped:.1%}",
              f"observed/expected ratio quartiles: {d.ratio.quantile([.25, .5, .75, .95]).round(2).tolist()}",
              f"flagged by country: {x[x.flag_cidre].country.value_counts().head(10).to_dict()}",
-             f"flagged institutions with 2+ PIs: "
-             f"{ {k: int(v) for k, v in x[x.flag_cidre].inst.value_counts().items() if v >= 2} }",
+             f"most flagged institutions: "
+             f"{ {k: int(v) for k, v in x[x.flag_cidre].inst.value_counts().head(15).items()} } "
+             f"(of {int((x[x.flag_cidre].inst.value_counts() >= 2).sum())} institutions with 2+ flagged)",
              f"in the screen and flagged: {int((x.flag_cidre & x.screen_ok).sum())}"]
     (RESULTS / "p2e_summary.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

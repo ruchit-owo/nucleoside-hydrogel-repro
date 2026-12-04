@@ -303,3 +303,19 @@ If Miserez takes me on, the on-site work would naturally be the experimental che
 ## Changelog
 
 - 2026-09-24: v1 draft written.
+
+## Summary (shared rules in `SUMMARY_RULES.md`)
+
+The 2 to 3 page PDF is the second document, never the first. `EMAIL_RULES.md` allows one attachment on a first
+email and it is the CV, so the summary is offered in the email, linked from a public repository, or sent when he
+replies. Build it from `summary-template/summary.tex`; the worked example is
+`summary-template/example-gelation-transfer/`, and `make_summary_figures.py` beside it shows the figure sizing.
+
+Three lines are project-specific and belong here, under this heading, once this spec has results:
+
+- **Which figures,** two or three, drawn at the width they are placed.
+- **Which number leads** the finding box, with its baseline and its n.
+- **The one paragraph that changes for this reader.** Nothing else in the document changes per recipient.
+
+Section 7 of `SUMMARY_RULES.md` is the one to read before drafting: the structure, the figures and the arithmetic
+can be built with help, and the sentences he reads are yours.

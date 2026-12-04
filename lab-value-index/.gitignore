@@ -21,6 +21,13 @@ results/p9d_project_targets.csv
 results/p9c_action_*.md
 results/p9d_project_targets.md
 
+# Added 3 Dec 2026: two more that slipped past the rule above. The screener page
+# carries all 7,261 PIs inline as JSON, so it is the ranking of named people in its
+# most complete form; its template holds no data and stays tracked. The access
+# summary's route-first section names the PIs at each programme's institution.
+web/pi_screener.html
+results/p9b_access_summary.txt
+
 # Per-person score tables, whatever they get called later. If a file lists
 # people, it is ignored by default; add an explicit exception only after
 # checking it holds no names.

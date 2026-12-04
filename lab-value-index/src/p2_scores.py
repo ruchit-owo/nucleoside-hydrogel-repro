@@ -20,6 +20,8 @@ UVI = ROOT.parent / "university-value-index"
 # Sub-group check, calibrated on PIs researched by hand (DATA_AUDIT.md section 5): two known sub-group leads had a
 # senior co-signer on 30% (h-index 26 higher) and 46% (48 higher) of their papers; two independent PIs 11% and 17%.
 # Only four labelled cases, so treat this as provisional. A last-author check would sharpen it.
+MERGED_YEAR = 1950       # a publishing span over 75 years is a record error, not a career
+EPOCH_YEAR = 1970        # OpenAlex's missing-date default: 168 first years land on it against a trend of ~65
 SUBGROUP_PCT = 0.80      # partner share in the top 20% for the PI's own corresponding-authorship convention (see main)
 SUBGROUP_H_GAP = 20      # ... and the partner is clearly more senior (h-index at least 20 higher): leaves the screen
 SUBGROUP_WATCH_GAP = 10  # 10-19 higher: shown as a watch, stays in the screen
@@ -78,9 +80,27 @@ def main():
         coalesce(list_max(list_transform(counts_by_year, lambda x: x.works_count)),0) AS max_works_year
         FROM read_parquet('{(INTERIM / 'candidates.parquet').as_posix()}')""").df()
     u = u.merge(cy, on="id", how="left")
-    # --- career stage from when the PI's own lab papers start
+    # --- a 50-year span was treated as one merged record. Measured against the labelled set in p2h, that flag
+    #     fired on 8.2% of Meho and Akl's elite control group and 0% of their 14 named universities: it was
+    #     selecting senior careers, not merged records. Among our 682 long-span PIs, those with a first paper from
+    #     1950 on have a median 10-15 corresponding-author papers in 2021-25, which is a working lab; those from
+    #     before 1940 include first years of 1862, 1900 and 1931, which no living active career can produce.
+    #     So only a span over 75 years is treated as a data error; the rest stay in the screen with a watch.
+    #     A second problem sits underneath it: first_year is contaminated by the Unix epoch. 168 records start in
+    #     exactly 1970 where the neighbouring years hold 57 and 73, so roughly 100 of them are works with no date
+    #     that defaulted to 1970-01-01. Among the "long careers" this flag surfaced were people who were children
+    #     in 1970. That year is therefore read as missing, not as a career start, which matters twice over: stage is
+    #     assigned from this year, and the valuation gap is ranked within stage, so a bogus 1970 put early-career
+    #     people into the senior cohort and at the top of the gap ranking.
+    u["year_unreliable"] = u.first_year == EPOCH_YEAR
+    fy = u.first_year.where(~u.year_unreliable)
+    u["flag_merged"] = fy < MERGED_YEAR
+    u["long_span_watch"] = ((2025 - fy) > 50) & ~u.flag_merged
+
+    # --- career stage from when the PI's own lab papers start. With no usable first year, stage falls to what the
+    #     observed corresponding-author counts show, which is the evidence the other branches already use.
     u["stage"] = np.select(
-        [(u.ca_11_15 >= 3) & (u.first_year <= 1995) & ~u.flag_long_span, u.ca_11_15 >= 3, u.ca_16_20 >= 3],
+        [(u.ca_11_15 >= 3) & (fy <= 1995) & ~u.flag_merged, u.ca_11_15 >= 3, u.ca_16_20 >= 3],
         ["senior", "established", "early"], default="new")
     # --- lab attribution (data guide 8.1). 15% of the shortlist pool joined their current institution in 2021 or
     #     later, and 22% of the top 300 by gap did: their 2021-25 papers partly come from the previous lab (often a
@@ -233,7 +253,7 @@ def main():
     for c in ["FS_prelim", "PS_prelim", "gap_prelim"]:
         u[c + "_pct"] = u.groupby("stage")[c].rank(pct=True)
     base = ((u.status == "PI") & (u.FS_prelim_pct >= 0.75) & u.cite_conc.notna() & ~u.flag_cite_ring
-            & ~u.flag_hyperprolific & ~u.flag_salami & ~u.flag_long_span
+            & ~u.flag_hyperprolific & ~u.flag_salami & ~u.flag_merged
             & ~u.flag_subgroup.fillna(False).astype(bool) & ~u.flag_inst_cite.fillna(False).astype(bool)
             & ~(u.n_retracted_ca >= 2))
     u["screen_ok"] = base & (u.evidence == "measured")
@@ -243,7 +263,9 @@ def main():
     scr = u[u.screen_ok].sort_values("gap_prelim", ascending=False)
     lines = [f"people scored: {len(u)}", f"stage: {u.stage.value_counts().to_dict()}",
              f"institution reputation source: {u.inst_rep_src.value_counts().to_dict()}",
-             f"flags: hyperprolific {int(u.flag_hyperprolific.sum())}, salami {int(u.flag_salami.sum())}, long span {int(u.flag_long_span.sum())}",
+             f"flags: hyperprolific {int(u.flag_hyperprolific.sum())}, salami {int(u.flag_salami.sum())}, "
+             f"merged record {int(u.flag_merged.sum())} (excluded), long career {int(u.long_span_watch.sum())} (watch), "
+             f"first year unusable {int(u.year_unreliable.sum())}",
              f"corr(Q, PS) {u.Q.corr(u.PS_prelim):.2f}; corr(T, PS) {u['T'].corr(u.PS_prelim):.2f}; corr(Q, T) {u.Q.corr(u['T']):.2f}",
              f"citation guard: measured {int(u.cite_conc.notna().sum())}, ring flag {int(u.flag_cite_ring.sum())}, watch {int(u.cite_watch.sum())}; "
              f"concentration quartiles {u.cite_conc.quantile([.25, .5, .75, .9]).round(3).tolist()}",

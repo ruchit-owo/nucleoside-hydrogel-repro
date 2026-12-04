@@ -1,0 +1,5 @@
+PIs tested: 7195; significant after BH at alpha=0.01: 4264 (59.3%)
+observed/expected ratio quartiles: [1.6, 4.0, 11.92, 70.01]
+flagged by country: {'CN': 2189, 'US': 470, 'KR': 143, 'DE': 91, 'IT': 84, 'IR': 81, 'IN': 76, 'GB': 72, 'FR': 68, 'AU': 61}
+most flagged institutions: {'University of Chinese Academy of Sciences': 93, 'Zhejiang University': 85, 'Sichuan University': 52, 'Huazhong University of Science and Technology': 49, 'University of Science and Technology of China': 41, 'Southern Medical University': 38, 'State Key Laboratory of Oral Diseases': 32, 'Donghua University': 32, 'Beihang University': 32, 'Beijing Institute of Technology': 28, "Xi'an Jiaotong University": 28, 'Sun Yat-sen University': 28, 'Soochow University': 26, "Shanghai Ninth People's Hospital": 26, 'Jilin University': 26} (of 619 institutions with 2+ flagged)
+in the screen and flagged: 2681

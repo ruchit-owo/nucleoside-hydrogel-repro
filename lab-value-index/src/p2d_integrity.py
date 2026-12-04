@@ -212,11 +212,25 @@ def cocorr(p, u, path, n_max):
 
 # ---------- 5. current-lab recount for PIs who moved
 def moved_recount(p, path, n_max):
-    u = pd.read_parquet(INTERIM / "pi_scores_prelim.parquet", columns=["key", "moved_21_25"])   # set by p2_scores.moves()
+    # One call per PI returns how many of their 2021-25 corresponding-author articles actually carry the institution
+    # the index assigned them. That was collected only for PIs who looked like they had moved, which misses the other
+    # way the assignment goes wrong: a standing secondary or adjunct affiliation, which never looks like a move.
+    # Gingras found 82% of Saudi Arabia's highly cited researchers listed its institutions only as a secondary
+    # overseas affiliation, and Clarivate's 2025 rules stopped treating an affiliation as primary unless the
+    # researcher resides and works there permanently. Counting concurrent affiliations cannot find these: OpenAlex
+    # builds that list from bylines, and 92% of our screen has two or more, 53% in two or more countries. The paper
+    # count is the measurement that works, so it now runs for every PI in the screen, movers first and then by
+    # valuation gap, since the gap is exactly what a wrong institution corrupts.
+    u = pd.read_parquet(INTERIM / "pi_scores_prelim.parquet",
+                        columns=["key", "moved_21_25", "screen_ok", "gap_prelim"])   # moved_21_25 from p2_scores.moves()
     moved = set(u.loc[u.moved_21_25.fillna(False).astype(bool), "key"])
+    want = moved | set(u.loc[u.screen_ok.fillna(False).astype(bool), "key"])
+    gap = dict(zip(u.key, u.gap_prelim.fillna(-1e9)))
     done = {d["key"] for d in read_jsonl(path)}
-    todo = [r for r in p.iloc[:n_max].itertuples() if r.key in moved and r.key not in done]
-    print(f"current-lab recount: {len(todo)} moved PIs", flush=True)
+    todo = [r for r in p.iloc[:n_max].itertuples() if r.key in want and r.key not in done]
+    todo.sort(key=lambda r: (r.key not in moved, -gap.get(r.key, -1e9)))
+    print(f"current-lab recount: {len(todo)} PIs to go ({sum(r.key in moved for r in todo)} who moved, "
+          f"rest of the screen by gap)", flush=True)
     with path.open("a", encoding="utf-8") as fh:
         for r in todo:
             ids = "|".join(sid(i) for i in r.ids)
@@ -272,9 +286,12 @@ def main(argv=None):
     try:
         ca_audit(INTERIM / "p2d_ca_audit.json")
         retractions(p, INTERIM / "p2d_retract.jsonl")
+        # p2h can only score a check against the external label once that check has data, and the same-institution
+        # pass is both the one with ground truth and the instrument the one documented mechanism requires, so it
+        # runs before the two cheaper-to-interpret passes rather than after them.
+        sameinst(p, INTERIM / "p2d_inst.jsonl")
         cocorr(p, u, INTERIM / "p2d_cocorr.jsonl", a.cocorr_n)
         moved_recount(p, INTERIM / "p2d_moved.jsonl", a.moved_n)
-        sameinst(p, INTERIM / "p2d_inst.jsonl")
     except Budget:
         print(f"budget reserve reached ({STATE['remaining']} calls left); rerun after 00:05 UTC to continue", flush=True)
         return False
