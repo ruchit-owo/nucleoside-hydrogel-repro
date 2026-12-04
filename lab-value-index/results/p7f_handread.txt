@@ -1,0 +1,110 @@
+P7b: the hand read on the finalist cut
+========================================================================
+14 of 40 finalists read so far (2026-12-05).
+Every grade below is 0-3 with blank meaning 'nothing found', which is not a zero.
+No individual is named in this file or in anything it reads.
+
+1. CAN THE READING BE DONE AT ALL
+------------------------------------------------------------------------
+  a group site or lab page with a roster :  6 of 14
+  an alumni list of any kind             :  3 of 14
+  alumni with a destination written down  :  2 of 14
+  nothing readable found at all          :  2 of 14
+  pages read per lab: median 2, max 5
+
+  rubric grades that had evidence (of 14 labs):
+    credit         3  ( 21%)   <- the two the index most wanted
+    celebrate      3  ( 21%)   <- the two the index most wanted
+    curiosity      9  ( 64%)
+    tone           5  ( 36%)
+    interns        4  ( 29%)
+    time           7  ( 50%)
+    flags         11  ( 79%)
+  mean grades known per lab: 3.0 of 7
+
+2. THE P7c LAUNCH PROXY AGAINST HAND-READ DESTINATIONS
+------------------------------------------------------------------------
+  310 of 1544 alumni rows on disk were found by the OpenAlex trainee method, which only
+  sees people who kept publishing and is 95% academic by construction (P7b's own
+  audit note). Those rows cannot test the proxy - they share its bias - so the rates
+  below use only rows read off a page: lab pages, ORCID and profile headlines.
+  20 labs have >= 5 hand-read alumni with a destination; 9 of those also have
+  >= 3 departed trainees under the proxy, so the two rates can be compared.
+
+  pooled over those 9 labs:
+    hand-read alumni with a destination :  217
+    of them, faculty or group leader    :   43  = 19.8%
+    proxy departed trainees             :  113
+    of them, 'launched'                 :   25  = 22.1%
+    the proxy's rate is 1.1x the hand-read faculty rate
+
+    lab-level agreement of the two rates: Spearman -0.193 on 9 labs, p = 0.618
+    -> no agreement is detectable. With 9 labs the test would only catch a
+       correlation above about +0.65, so this rules out a strong relation and
+       nothing weaker; it is not evidence that the two disagree systematically.
+
+  The level and the ranking come apart here. Pooled, the proxy's rate sits close
+  to the hand-read faculty rate, so the base rate REPORT section 4a worried about
+  is not wildly off on these labs. What the proxy does not show is any sign of
+  ordering labs the way their own alumni pages order them, which is what a
+  lab-level outcome term would need.
+
+  Read this as a statement about the proxy's meaning: 'corresponding author on two
+  papers' counts postdocs and industry scientists who kept publishing, not people
+  who got a faculty job. It is a measure of continued visible output, and the name
+  'launched' oversells it. Lab pages understate too - they list the alumni a lab
+  wants listed - so the truth is bounded, not pinned.
+
+3. DOES THE RUBRIC ADD ANYTHING THE CHEAP SIGNALS HAVE
+------------------------------------------------------------------------
+  (n is at most 14, so every number here is indicative and none of it may move a
+   weight; the point is the sign and whether anything is close to redundant.)
+    mean grade vs quality Q            -0.111 (p=0.75)  n=11
+    mean grade vs lab papers a year    -0.042 (p=0.90)  n=11
+    mean grade vs P7c mentorship M     +0.000 (p=1.00)  n=10
+    mean grade vs trainee count        -0.102 (p=0.77)  n=11
+    mean grade vs pitch score          -0.457 (p=0.16)  n=11
+    grades FILLED vs lab papers a year  +0.169 (p=0.56)  n=14
+      - if this is positive, the rubric is partly measuring how well documented a
+        busy lab is, which is a property of its website, not of its mentoring.
+
+4. WHAT THE READING WOULD CHANGE ON THE APPLICATION LIST
+------------------------------------------------------------------------
+  finalists with nothing or almost nothing readable (<= 2 pages): 9
+    these cannot be judged on people signals at all; the bibliometrics stand alone
+
+  labs with at least 4 of the 7 grades known, by mean grade. Labelled, not named:
+  these are one reader's judgements about how named people treat their students, so
+  this file carries the spread and the screener on D: carries the names.
+    lab A   2.50  (6/7)  pitch rank  1 of 40
+    lab B   2.43  (7/7)  pitch rank  2 of 40
+    lab C   2.43  (7/7)  pitch rank 10 of 40
+    lab D   2.17  (6/7)  pitch rank  9 of 40
+    lab E   2.00  (4/7)  pitch rank  6 of 40
+
+  too thinly read to rank (1-3 grades), counted so they are not mistaken for weak:
+    lab a   (3/7)  pitch rank  3
+    lab b   (3/7)  pitch rank  5
+    lab c   (2/7)  pitch rank 13
+    lab d   (2/7)  pitch rank 14
+    lab e   (1/7)  pitch rank 12
+    lab f   (1/7)  pitch rank 11
+
+  The grade is not a score and is not summed into one: a lab with 3 grades known and
+  a lab with 7 are not comparable, and a high mean over one grade says nothing.
+  Among the 5 labs read at least 4 ways the spread is 2.00 to 2.50, narrower than
+  the noise in one reader's judgement, so on this evidence the rubric separates
+  nobody. What separated them was what could be read at all.
+
+LIMITS
+------------------------------------------------------------------------
+  - 14 of 40 finalists read, all from the live-programme-route half of the cut, so
+    these numbers describe Asian programme-route labs, not the whole shortlist.
+  - No LinkedIn was read. PLAN 14a puts the encouragement counter mostly on LinkedIn,
+    and private mode (decision 6) has not been confirmed, so reading PI profiles would
+    have shown the user's name to people they plan to email. Celebration evidence here
+    comes from labs' own news and awards pages instead, which only some labs keep.
+  - Grades are one reader's judgement on partial public evidence, which is why they
+    stay off the repo and out of every score.
+  - A lab's alumni page is written by the lab. Absence of a destination is not absence
+    of an outcome, and a listed destination is the lab's own framing of it.

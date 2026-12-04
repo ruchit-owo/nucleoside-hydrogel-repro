@@ -29,7 +29,7 @@ That framing makes a prediction, and section 4 is about whether it came true.
 | P5 Perception | built, declined | honours and Wikipedia measured, then rejected on coverage |
 | P6 Backtest | done, one formation date | the central result of this report |
 | P7 Enrichment | done at scale, declined | mentorship and capacity for 795 labs incl. all 370 shortlisted; neither weighted |
-| P7b Due diligence | not started | the hand-read signals: alumni pages, roster roles, encouragement |
+| P7b Due diligence | 14 of 40 read, nothing scored | the hand read, and what it cost to get mostly nothing |
 | P8 Multi-PI units | done | 363 institution-local units from shared papers |
 | P9 Scores and screener | done | 6,520 screened, 370 shortlisted, local screener page |
 | P10 Report | this file | — |
@@ -139,8 +139,52 @@ scoring. What P7 at scale bought is not the missing 30 points but the knowledge 
 which is worth having before anyone reads lab pages for 300 labs by hand.
 
 The measure that bounds all of this is "launched" itself: corresponding author on at least two papers in 2024-26
-in the PI's subfields. That is a bibliometric proxy for independence, not a faculty post, and a base rate near a
-third is far above any real faculty rate.
+in the PI's subfields. That is a bibliometric proxy for independence, not a faculty post. Section 4b tests it
+against destinations a person read off alumni pages and finds the base rate closer to right than feared, and
+the lab-level ranking worse.
+
+## 4b. What a person reading lab pages found, and mostly did not
+
+P7b is the other route to the internship pillar's missing points: a person reading what labs write about their
+own people. The cut is 40 finalists - shortlisted, with an access route open to this applicant, every lab with
+a live programme route plus the highest-pitch direct-contact labs - and 14 have been read, all on the
+programme-route side.
+
+**Most of the time there is nothing to read.** Six of the 14 have a roster anywhere. Three list alumni. **Two
+write down where an alumnus went.** Two have nothing at all: one lab's site has expired, one group exists only
+in web-archive snapshots, one finalist has no page at the university at all. Of section 14e's seven rubric
+grades, the two the index most wanted - does the PI credit their trainees, does the PI celebrate them - had
+evidence for **3 labs of 14**, the lowest two of the seven. The median lab could be graded three ways out of
+seven.
+
+**The rubric separates nobody.** Across the five labs read at least four ways, the mean grade spans 2.00 to
+2.50, inside one reader's margin. Against quality, lab papers, P7c mentorship and trainee count it is flat
+(all |r| < 0.12, n <= 11). The only thing close to a signal is mean grade against the pitch score at -0.457
+(p = 0.16): if that survives a larger read it says the labs this index ranks highest are not the ones a reader
+grades highest, which would be worth knowing. On 11 labs it is not yet anything.
+
+**Where a lab does keep pages, it shows what no bibliometric source can.** One lab publishes a named
+*undergraduate interns* section with 12 former interns - the internship pillar's own signal, invisible to
+OpenAlex because an intern never becomes a corresponding author - and an awards page with nine items in 2026
+congratulating named students. Another keeps 21 congratulation items across 2019-26 and 26 mentions of a named
+trainee's first-author paper. A third lists 28 alumni with destinations. One lab's site shows 20 current
+members where P7c records zero trainees, because the lab is too young for a two-paper bar to see anyone. These
+are in the screener as read columns, not as score terms.
+
+**And the reading bought one thing nothing else could: a check on "launched".** A third P7c arm measured the
+proxy on exactly the labs with at least five destinations read off a page, which made a 9-lab comparison
+possible. Pooled: 217 hand-read destinations, 19.8% of them faculty or group leader; 113 proxy departures,
+22.1% launched. The proxy's level is **1.1x** the real faculty rate, so the fear above - that a third was far
+too high - was wrong in direction. What the proxy shows no sign of is ordering labs the way their own alumni
+pages order them: the two rates agree at **-0.193, p = 0.62 on 9 labs**. That is the ranking a lab-level
+outcome term would have needed. Nine labs can only rule out a strong relation, not establish a weak one.
+
+**Nothing here is scored, and no grade value is in this repository.** What is committed is how much each lab
+publishes about its own people and whether a grade had any evidence; the grades themselves, and which lab got
+which, sit on the local disk and in the local screener only. Alumni are one anonymous row each - role,
+year left, category, destination organisation, confidence - with no name, link or id. No LinkedIn was read:
+PLAN decision 6, private mode, is unconfirmed, and reading a PI's profile without it would show the user's
+name to people they plan to email.
 
 ## 5. Integrity, and three things that are not there
 
@@ -216,7 +260,8 @@ new place.
 **Coverage.** Corresponding-author metadata covers about 75% of in-scope articles in 2016-20 and 83% in
 2021-25, so every growth figure rises a little for reasons that have nothing to do with labs. Byline data
 exists for 1,281 PIs of 51,473. Mentorship and capacity now exist for 795 labs, including all 370 shortlisted,
-but are not in any score (section 4a); the hand-read people signals still exist for only 36. Duplicate records
+but are not in any score (section 4a); the hand-read people signals exist for 36 labs from the pilot plus 14
+finalists read in P7b, and section 4b is the finding that most labs publish nothing to read. Duplicate records
 under different DOIs are not collapsed, which inflates paper counts and flows into the 30% count term in Q.
 
 **The leadership proxy.** Corresponding authorship stands in for running a lab. It under-identifies women as
@@ -233,7 +278,9 @@ accusation.
 
 **Ethics.** Alumni appear only as anonymous rows: role, years, destination organisation, category, source,
 confidence. No student is ever named. The screener page and the route-first access summary are excluded from
-version control because they name individuals.
+version control because they name individuals, and so are P7b's graded judgements about how named people treat
+their students, which stay on the local disk. LinkedIn has not been read at all: the account setting that
+would keep the user invisible to PIs they plan to email is theirs to turn on, not mine.
 
 ## 8. What would change the conclusions
 
@@ -247,9 +294,10 @@ In order of how much they would move:
    author on two papers" as independence. Faculty appointments, from a source such as a national academic
    register, would settle both the mentorship question and the capacity sign conflict, and no amount of
    OpenAlex data substitutes for them.
-4. **P7b on a narrow cut.** The mentorship signals a person has to read — alumni pages, roster roles, how a PI
-   writes about their students — are the part a student actually lives with, and section 4a is the argument
-   that they cannot be got in bulk. Everything in section 6 is a shortlist for that reading.
+4. **The other 26 finalists, and a bigger rubric sample.** Section 4b read 14 and found the rubric separates
+   nobody and that 3 labs of 14 publish anything about crediting or celebrating a trainee. The one near-signal,
+   mean grade against pitch score at -0.457, is the thing a larger read would settle: it would say whether a
+   reader disagrees with this index about its own top labs.
 5. **Duplicate-DOI collapse**, which would lower paper counts unevenly and may matter most for exactly the
    high-output profiles the integrity checks look at.
 
@@ -270,6 +318,10 @@ python src/p5_perception.py           # Wikidata, outside the budget
 python src/p7c_people_at_scale.py --arm validation   # 2011-15 labs, ~3 calls per PI
 python src/p7c_people_at_scale.py --arm shortlist    # the 370
 python src/p7d_mentorship_validation.py              # the M and C tests  (offline)
+python src/p7e_finalists.py                          # the 40-finalist cut and the sheet  (offline)
+python src/p7e_apply_reading.py                      # fold in the reader's notes  (offline)
+python src/p7c_people_at_scale.py --arm handread     # the proxy on hand-read labs, ~40 calls
+python src/p7f_handread_check.py                     # what the hand read bought  (offline)
 python src/p9e_screener.py            # the local page
 ```
 

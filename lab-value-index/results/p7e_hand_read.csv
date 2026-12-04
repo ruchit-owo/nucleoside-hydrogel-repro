@@ -1,0 +1,15 @@
+display_name,inst,n_current,n_senior,n_undergrad_listed,hand_alumni,read_on,n_pages_read,had_credit,had_celebrate,had_curiosity,had_tone,had_interns,had_time,had_flags,g_known,hand_found,hand_faculty,hand_faculty_rate,hand_share_academia,hand_left_min,hand_left_max
+Leonard W. T. Ng,Nanyang Technological University,20.0,5.0,3.0,0,2026-12-05,2,False,True,True,True,True,True,True,6,,,,,,
+Yuguang Mu,Nanyang Technological University,11.0,1.0,0.0,0,2026-12-05,2,False,False,True,False,False,True,True,3,,,,,,
+Jihan Kim,Korea Advanced Institute of Science and Technology,15.0,0.0,0.0,28,2026-12-05,1,False,False,True,False,False,True,True,3,28.0,2.0,0.071,0.5,2017.0,2026.0
+Namwoo Kang,Korea Advanced Institute of Science and Technology,12.0,0.0,0.0,31,2026-12-05,5,True,True,True,True,True,True,True,7,16.0,4.0,0.25,0.375,2021.0,2026.0
+Hon Fai Chan,Chinese University of Hong Kong,11.0,3.0,0.0,3,2026-12-05,3,True,False,True,True,True,True,True,6,0.0,0.0,,,,
+Ali Miserez,Nanyang Technological University,25.0,12.0,0.0,0,2026-12-05,4,True,True,True,True,True,True,True,7,,,,,,
+Woo Youn Kim,Korea Advanced Institute of Science and Technology,,,,0,2026-12-05,1,False,False,False,False,False,False,False,0,,,,,,
+Steve Park,Korea Advanced Institute of Science and Technology,,,,0,2026-12-05,2,False,False,False,False,False,False,True,1,,,,,,
+Tianjie Li,Chinese University of Hong Kong,,,,0,2026-12-05,0,False,False,False,False,False,False,False,0,,,,,,
+Yi Long,Chinese University of Hong Kong,,,,0,2026-12-05,3,False,False,True,False,False,False,True,2,,,,,,
+Anna Maria Blocki,Chinese University of Hong Kong,,,,0,2026-12-05,0,False,False,False,False,False,False,False,0,,,,,,
+Wei Zhai,National University of Singapore,,,,0,2026-12-05,3,False,False,True,True,False,True,True,4,,,,,,
+K. Jimmy Hsia,Nanyang Technological University,,,,0,2026-12-05,1,False,False,False,False,False,False,True,1,,,,,,
+Jiang Xia,Chinese University of Hong Kong,,,,0,2026-12-05,1,False,False,True,False,False,False,True,2,,,,,,

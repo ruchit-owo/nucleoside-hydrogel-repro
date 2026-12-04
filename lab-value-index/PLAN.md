@@ -1,6 +1,6 @@
 # Lab Value Index: analysis plan
 
-Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). P7 at scale ran on 5 Dec (section 24): mentorship and capacity are now measured for all 370 shortlisted labs and both were declined as score terms, so coverage stays 0.57. Remaining: P7b on a narrow cut, a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
+Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). P7 at scale ran on 5 Dec (section 24): mentorship and capacity are now measured for all 370 shortlisted labs and both were declined as score terms, so coverage stays 0.57. P7b ran on 5 Dec (section 25): 14 of 40 finalists hand-read, the rubric separates nobody, and the hand read corrected the launch proxy's base rate. Remaining: the other 26 finalists, a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
 
 Status (23 Nov 2026): P1 done (91,158 candidates after the v2 nanomedicine topics); P2 scoring done, citation guard recalibrated, P2d integrity checks complete over the whole pool (sections 16-27, `DATA_AUDIT.md`); P7 people-signal pilot on 35 target labs. Section 15 (career tracks) added 19 Nov. Round 5 of the audit (21 Nov) finished every OpenAlex pass: the current-lab recount over the whole screen (6,229 PIs), same-institution and co-corresponding over the whole pool, then `p2f`, `p2g` and `p2h`. Measured screen 5,393. Group size does not drive the score (Spearman -0.21 against the gap), journal capture does not occur in this slice, and the labelled-vs-control separation settled at 22.9% against 13.1% once both sides had data (sections 25-27, `DATA_AUDIT.md`). P9 then ran early, ahead of P4-P6, because summer-2027 internship programmes close in December-February: `src/p9_shortlist.py` gives 370 reachable, topic-matched candidates across two evidence tiers at 57% score coverage (section 17); P9b then settled access (section 18): only 25 of the 370 have a live programme route, every India-specific bilateral route for summer 2027 has closed, and the earliest live deadline is ETH on 16 December 2026. P9d then re-ranked the shortlist for project-first outreach (section 19), which is the chosen approach: a small working project sent to the lab rather than an email. P9e builds the screener page itself (section 20): web/pi_screener.html, 7,261 labs, local only. Builds on the University Value Index (`../university-value-index/`) and on the draft report `deep-research-report(1).md` (the "LFAI" draft).
 
@@ -752,3 +752,42 @@ Section 7's two arms are now settled differently than planned: the walk-forward 
 but O3 has run once, on a sample that could carry it. The methods section 14 lists that need a person reading
 lab pages — encouragement counts, roster roles, alumni pages, intake evidence — remain P7b work on a narrow cut,
 and the P7c result is the argument for keeping that cut narrow.
+
+## 25. P7b, the hand read (added 5 December 2026)
+
+Section 11 gave P7b "30–50 finalists" without saying which. It now has a definition in code, so the cut can be
+redone after any rescore: shortlisted in P9; the access route open to this applicant (not "ineligible for the
+programme", not "2027 round closed"); then every lab with a live programme route — they carry deadlines, so a
+wrong call there costs an application slot — plus the highest-pitch direct-contact labs up to 40. That is 40
+finalists, 24 on a route, in 11 countries. 14 are read.
+
+Three scripts, in the order they run:
+
+- `p7e_finalists.py` picks the cut and lays out the sheet. No API calls.
+- `p7e_apply_reading.py` folds `interim/p7e_reading.json`, the reader's notes, into the sheet, the anonymous
+  alumni rows and a lab-level aggregate. It is the only thing that writes the derived files, so a re-read is
+  reproducible, and it is idempotent.
+- `p7f_handread_check.py` asks whether the reading can be done, whether the P7c launch proxy survives the
+  destinations a person read, and whether the rubric adds anything the cheap signals have.
+
+`p7c_people_at_scale.py` gained a third arm, `--arm handread`: the labs with at least 5 page-read destinations,
+so the proxy can be measured on exactly the labs where ground truth exists. 21 labs, about 40 calls.
+
+**The result, in short.** The rubric separates nobody at this n and is not in any score. Two of 14 finalists
+publish alumni destinations; 3 of 14 publish anything that counts as crediting or celebrating a trainee. Where
+a lab does keep pages, the hand read sees what no bibliometric source can — one lab names 12 former
+undergraduate interns, which is the internship pillar's own signal. And the reading paid for itself once: the
+P7c launch proxy's *level* turns out to be close to the real faculty rate (22.1% against 19.8% on 9 labs),
+correcting REPORT section 4a's worry, while showing no sign of ranking labs the way their own alumni pages do.
+
+**Data handling, unchanged from 14c.** Graded judgements about named people stay on D: and in the local
+screener: `interim/p7e_profiles.csv` and `interim/p7e_reading.json`, never the repo. The cut and the lab-level
+aggregates are derived from committed files and go in `results/`. Alumni are one anonymous row each.
+
+**Decision 6 is still open and now blocks something.** Without confirmed LinkedIn private mode, reading a PI's
+profile would show the user's name to people they plan to email, so 14a's encouragement counter was taken from
+labs' own news and awards pages instead. That is why celebration evidence exists for 3 labs and not 10.
+
+Remaining after this: the other 26 finalists (16 direct-contact, 10 route), a retry on iterm.cuhk.edu.hk, the
+LinkedIn pass if private mode is turned on, a second backtest formation date, real re-rating events for O2, and
+duplicate-DOI collapse.

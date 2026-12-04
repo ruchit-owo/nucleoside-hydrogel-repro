@@ -289,6 +289,10 @@ const COLS = [
   { k: "cp", label: "Per mentor", type: "n1", tip: "P7c capacity: trainees per senior mentor (PI plus anyone last author on 2+ lab papers there). Does not predict trainee launches (-0.03)" },
   { k: "cl", label: "Load", type: "n1", tip: "P7c capacity: lab papers per active year. Predicts trainee launches at +0.181 beyond quality, which is the OPPOSITE sign to the one the internship pillar intends, so it is not scored. Read it as how busy the PI is" },
   { k: "ol", label: "Launched", type: "text", tip: "P7c outcomes: departed trainees now corresponding author on 2+ papers in the PI's subfields, over departed trainees with a usable record. Blank means the lab is too young to have any" },
+  { k: "hp", label: "Read", type: "text", cls: "l", tip: "P7b hand read: group-site pages read, and how many of the seven rubric grades had any evidence. Only 2 of the first 14 finalists publish alumni destinations and only 3 publish anything that counts as crediting or celebrating a trainee, so a blank here is usually the lab's website, not the lab" },
+  { k: "hc", label: "On site", type: "n0", tip: "P7b: people the lab's own site lists today, counted by hand. For young labs this is far above the OpenAlex trainee count, which needs two first-author papers before it sees anyone" },
+  { k: "hu", label: "UGs", type: "n0", tip: "P7b: undergraduate researchers or past interns the lab names on its own pages. The internship pillar's most direct signal, and one no bibliometric source can see. Not scored: it is read off 14 labs so far" },
+  { k: "hn", label: "Note", type: "text", cls: "l", tip: "P7b: what the grades rest on, in the reader's words. One reader's judgement on partial public evidence, which is why none of it is in a score" },
   { k: "ac", label: "Access", type: "access", cls: "l" },
   { k: "w", label: "Watches", type: "watch", cls: "l" },
 ];

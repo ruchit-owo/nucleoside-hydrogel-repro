@@ -87,6 +87,7 @@ EARLY = (2012, 2016)  # the O3 cohort window
 VAL_MIN_CA_11_15 = 6  # a lab already existed in 2011-15 if it had this many CA papers then
 VAL_N = 450           # validation sample size; the seed is fixed so the sample is reproducible
 VAL_SEED = 20261204
+HR_MIN = 5            # page-read destinations a lab needs before the proxy is tested on it
 
 KEY = openalex_key()
 REMAINING = [None]
@@ -296,15 +297,15 @@ def main() -> int:
     arm = "shortlist"
     if "--arm" in sys.argv:
         arm = sys.argv[sys.argv.index("--arm") + 1]
-        if arm not in ("shortlist", "validation"):
-            sys.exit("--arm must be shortlist or validation")
+        if arm not in ("shortlist", "validation", "handread"):
+            sys.exit("--arm must be shortlist, validation or handread")
     n_val = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else VAL_N
     cap = int(sys.argv[sys.argv.index("--max-pis") + 1]) if "--max-pis" in sys.argv else None
 
     get("works", filter="publication_year:2020", per_page=1, select="id")   # reads the budget header
 
     u = pd.read_parquet(INTERIM / "pi_scores_prelim.parquet",
-                        columns=["id", "key", "stage", "screen_ok", "ca_11_15"])
+                        columns=["id", "key", "display_name", "stage", "screen_ok", "ca_11_15"])
     uni = pd.read_parquet(INTERIM / "pi_universe.parquet", columns=["id", "ids"])
     extra = {sid(r.id): sorted({sid(x) for x in (r.ids if r.ids is not None else [])})
              for r in uni.itertuples()}
@@ -313,6 +314,18 @@ def main() -> int:
         sl = pd.read_csv(RESULTS / "p9_shortlist_internship.csv")
         d = sl.loc[sl.shortlist, ["id"]].merge(u.drop_duplicates("id"), on="id", how="left")
         what = "the 370 shortlisted"
+    elif arm == "handread":
+        # Added 5 Dec for P7b. Every PI whose alumni destinations were read off a page by a
+        # person, with at least HR_MIN of them found. Measuring the proxy on exactly these labs
+        # turns the P7b comparison from 3 labs into as many as were ever hand-read, which is
+        # the only way to ask what "launched" means against destinations somebody checked.
+        ar = pd.read_csv(INTERIM / "p7_alumni_rows.csv")
+        ar = ar[(ar.category != "U")
+                & ~ar.source.fillna("").str.lower().str.contains("openalex")]
+        keep = ar.groupby("pi").size()
+        keep = set(keep[keep >= HR_MIN].index)
+        d = u[u.display_name.isin(keep)].drop_duplicates("id")
+        what = f"{len(d)} of {len(keep)} hand-read PIs with >= {HR_MIN} page-read destinations"
     else:
         pool = u[u.screen_ok.fillna(False) & (u.ca_11_15 >= VAL_MIN_CA_11_15)].drop_duplicates("id")
         d = pool.sample(n=min(n_val, len(pool)), random_state=VAL_SEED)

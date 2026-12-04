@@ -1039,3 +1039,87 @@ to be common names, a bias whose direction this project cannot measure. First au
 | 55 | Trainee count is lab size | Spearman +0.835 against lab papers | Never a score term; shown as a count only |
 | 56 | Capacity predicts trainee launches with the sign opposite to its purpose | Lab papers per year +0.181 beyond Q at p = 0.003, where the pillar wants busy labs scored lower | C declined in both directions; the conflict is the finding |
 | 57 | P7 at scale did not raise score coverage | M and C measured for all 370, neither weighted | Coverage stays 0.57 and REPORT.md says why |
+
+## 33. P7b: the hand read on a narrow cut, and what it costs to get nothing (5 December 2026)
+
+P7c settled that OpenAlex cannot buy the internship pillar's missing 30 points. P7b is the other route: a
+person reading lab pages. PLAN section 11 gives it 30–50 finalists and section 14e the rubric. The cut is now
+defined in code (`p7e_finalists.py`): shortlisted, the access route open to this applicant — so neither
+"ineligible for the programme" nor "2027 round closed" — then every lab with a live programme route, because
+those carry deadlines, plus the highest-pitch direct-contact labs up to 40. That gives **40 finalists in 11
+countries, 24 of them on a programme route**, of which **14 have now been read**, all from the programme-route
+half.
+
+**The reading is the bottleneck, and it fails more often than it works.** Of the first 14 finalists:
+
+| What the reading needed | Found |
+|---|---|
+| a group site or lab page with a roster | 6 of 14 |
+| an alumni list of any kind | 3 of 14 |
+| alumni with a destination written down | **2 of 14** |
+| nothing readable at all | 2 of 14 |
+
+Grades that had any evidence, out of 14 labs: red flags 11, curiosity 9, time 7, tone 5, openness to interns 4,
+**crediting trainees 3, celebrating trainees 3**. The two the index most wanted are the two least often
+written down — 3 of 14 — and the mean lab had 3 of 7 grades fillable. Failure modes were specific, not
+general: one lab's site had expired at Squarespace; one group's pages exist only as CUHK web-archive snapshots;
+one finalist's only roster is the PI's old page from a previous university; one name has no CUHK page at all
+(P2i already called that entry a small group, not a lab); and CUHK's iTERM institute site, which carries two
+finalists' profiles, is blocked in this browser.
+
+**Where it did work, it saw things no bibliometric source can.** One lab keeps a named *undergraduate interns*
+section listing 12 former interns — the internship pillar's own signal, invisible to OpenAlex because an intern
+never becomes a corresponding author — and an awards page with nine 2026 items congratulating named students on
+papers and fellowships. Another lab's news page carries 21 congratulation items across 2019–26 and 26 separate
+mentions of a named trainee's first-author paper. A third publishes 28 alumni with the year they left and where
+they went. Against that, one lab's site lists 20 current members where P7c records 0 trainees and 2.2 papers a
+year, because the lab is too young for a two-paper bar to see anyone.
+
+**The rubric separates nobody.** Among the 5 labs read at least four ways the mean grade spans 2.00 to 2.50 —
+narrower than one reader's judgement is reliable to. Against the cheap signals the mean grade is flat:
+quality −0.111, lab papers −0.042, P7c mentorship +0.000, trainee count −0.102, all on n ≤ 11 and all far from
+significance. The one near-signal is **mean grade against pitch score, −0.457 (p = 0.16)**, which if it
+survives a larger read would say the labs the index ranks highest are not the ones a person grades highest.
+What actually separated the 14 labs was whether anything could be read at all, which is a property of a lab's
+website.
+
+**The hand read did, however, buy a test the project could not otherwise run.** P7c's launch proxy —
+corresponding author on 2+ papers in 2024–26 — was flagged in REPORT section 4a as probably far above any real
+faculty rate. The alumni destinations a person read off pages are the ground truth for that. A third P7c arm
+(`--arm handread`) measured the proxy on exactly the labs with at least 5 page-read destinations, 21 labs for
+about 40 API calls, which turned a 3-lab comparison into 9. OpenAlex-sourced alumni rows are excluded: they
+are 95% academic by construction and share the proxy's bias.
+
+- Pooled over those 9 labs: 217 page-read destinations, **43 of them faculty or group leader = 19.8%**; 113
+  proxy departed trainees, **25 launched = 22.1%**. The proxy's rate is **1.1×** the hand-read faculty rate.
+- Lab-level agreement of the two rates: **Spearman −0.193 on 9 labs, p = 0.62.**
+
+So the worry about the base rate was wrong in direction: pooled, the proxy sits close to the real faculty rate
+on these labs. What it shows no sign of is ordering labs the way their own alumni pages order them — and
+ordering labs is the only thing a lab-level outcome term would be for. With 9 labs the test would only catch a
+correlation above about +0.65, so this rules out a strong relation and nothing weaker; it is not evidence that
+the two disagree systematically.
+
+**Nothing from P7b enters any score, and no grade value enters the repo.** Writing the first version of
+`p7e_hand_read.csv` broke that rule within the hour: it carried the seven grades per named PI into `results/`.
+It now carries only what was readable — people the lab lists, undergraduates it names, alumni destinations it
+publishes, pages read, and a boolean per grade saying whether any evidence existed. `p7f_handread.txt` labels
+the graded labs A–E rather than naming them. The grade values themselves live only in
+`interim/p7e_profiles.csv` and `interim/p7e_reading.json` on D:, shown in the local screener and nowhere else — the same rule `p7_people_signals_pilot.csv` has always
+followed. Hand-read alumni are appended to `p7_alumni_rows.csv` in its existing anonymous schema with source
+`lab page (P7b)`: role, year left, category, destination organisation, confidence. No name, no profile link,
+no OpenAlex id. 62 such rows were added; a check for the specific trainee names seen on the pages, and for any
+CJK or Hangul characters, finds none in any output.
+
+**No LinkedIn was read.** PLAN 14a puts the encouragement counter mostly on LinkedIn comments and posts, but
+decision 6 — turning on private mode — has not been confirmed, and reading a PI's profile without it shows the
+user's name to people they plan to email. Celebration evidence here therefore comes from labs' own news and
+awards pages, which only some labs keep; that is why the celebrate grade is 3 of 14 rather than higher.
+
+| # | Finding | Evidence | What was done |
+|---|---------|----------|---------------|
+| 58 | The hand read usually has nothing to read | 6 of 14 finalists have a roster, 2 of 14 publish alumni destinations, 2 of 14 nothing at all | Coverage is reported per lab; a blank grade is never read as a zero |
+| 59 | The two signals the index most wanted are the two least often published | Crediting trainees 3 of 14, celebrating trainees 3 of 14 | Neither can become a score term at this coverage |
+| 60 | Where a lab does publish, it shows what OpenAlex cannot | 12 named former interns at one lab; 20 current members where P7c sees 0 trainees | Shown in the screener as "On site" and "UGs", not scored |
+| 61 | The rubric separates nobody at this n | Mean grade spans 2.00–2.50 over 5 fully read labs; flat against Q, lab papers and M | Grades displayed, never weighted |
+| 62 | The launch proxy's level is about right; its lab-level ranking is not | 22.1% proxy vs 19.8% hand-read faculty rate on 9 labs; rates agree at −0.193 (p = 0.62) | REPORT section 4a's base-rate worry corrected; the ranking caveat kept |
