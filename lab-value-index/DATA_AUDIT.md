@@ -49,6 +49,10 @@ shares; no names. Code: `src/p2_scores.py`, `src/p2d_integrity.py`, `src/p7b_out
 | 39 | 1.9% of the sample are individual researchers, not labs | Corresponding and first author on 70%+ of papers; 20 median co-authors against 72; 16 of the 18 in the top group | Open: the screener should name them rather than call them labs |
 | 40 | Journal capture does not occur in this slice | Median journal PPMP 0.008 against the 0.029 Scanff et al. report; the capture flag fires on 0 of 942 PIs | Negative result; the check stays in the chain |
 | 41 | Heavy publishing in watch-list venues is rare here and unrelated to quality | 4 of 942 PIs (0.4%) at 30%+; correlation with the share of top-10% papers 0.02 | Negative result; watch kept, no score correction |
+| 42 | The trajectory term predicts future quality worse than nothing | Sweeping w(T) at the 2020 formation date is monotone down: IC +0.541 at w=0, +0.487 at w=0.4, +0.224 at w=1 | Weight cut 0.4 -> 0.1 and the pool rescored (section 28) |
+| 43 | The index barely beats its own simplest input | Past quality alone IC 0.543 against FS 0.487 and Q 0.541; Q adds +0.056 beyond it | Stated. The index earns its keep on the margin, not the headline |
+| 44 | The valuation gap does not predict re-rating | gap_2020 against 2021-25 citation acceleration, rho +0.048, spread +0.071 | Open: the under-valuation thesis is unvalidated until O2 uses real re-rating events |
+| 45 | The score predicts small labs much worse than large ones | IC by size quartile 0.306, 0.429, 0.484, 0.618 | Open, and it points the wrong way: the shortlist favours small labs |
 
 ## Effect on the shortlist
 
@@ -838,3 +842,46 @@ was unnecessary.
 - **Semantic Scholar cross-check** of influential citations and author identity: not yet integrated.
 - **Evidence grades E0–E4** (guide section 7) should be shown per claim in the screener; alumni rows already carry a
   confidence level that maps onto E1–E3.
+
+---
+
+## 28. The backtest, and what it cost the index (4 December 2026)
+
+P6 ran on one formation date, because the store holds three fixed windows per PI and only 2020 has both a
+feature history and an outcome window after it. 11,443 PIs carry five or more corresponding-author papers in
+all three windows. Features are built the way `p2_scores` builds them, with 2016-20 standing in for 2021-25,
+and the outcome is the smoothed share of top-10% papers over 2021-25.
+
+**The trajectory term earns no weight.** Sweeping it is monotone and leaves nothing to interpret: IC against
+future quality is +0.541 at w(T) = 0, +0.487 at the 0.4 `p2_scores` used, and +0.224 at w = 1. Controlling for
+past quality, which is the test that matters, what the blend adds goes from +0.056 to -0.038. The likely
+mechanism is ordinary regression to the mean, since T rewards recent growth and growth mean-reverts. PLAN
+section 7 pre-commits to the response, so the weight is cut. It is cut to 0.1 rather than 0 because only two of
+T's three terms were testable: the citation windows in the store begin in 2020, so citation acceleration has no
+pre-2020 value. That remaining 0.1 is a judgement about an untested term, not a measured weight.
+
+**Rescoring moved less than the sweep suggests.** Spearman between old and new FS is 0.96 and between old and
+new gaps 0.97. The screen keeps 86.4% of its members, and 291 of the top 370 by gap survive. The project-first
+list is steadier still: 24 of the new top 40 were already named in the 23 November write-up, and its first
+entry is unchanged. So the index was wrong in a way that was costing it accuracy without rearranging the
+answer, which is the least dramatic way to be wrong and still worth fixing.
+
+**Two results the reweighting does not touch, and both are worse news.** Past quality on its own scores IC
+0.543 against 0.541 for Q and 0.487 for the old FS: the index does not beat the single number it is built from,
+and what it adds beyond that number is +0.056. And the valuation gap, the whole stock-market premise, predicts
+2021-25 citation acceleration at +0.048 with a top-fifth-to-bottom-fifth spread of +0.071. That is not a
+working test of under-valuation. Until O2 is measured on real re-rating events rather than a citation proxy,
+the shortlist should be read as "strong and reachable", not as "the market has mispriced these labs".
+
+**A bias that points the wrong way.** The IC by lab-size quartile runs 0.306, 0.429, 0.484, 0.618 from smallest
+to largest. The score is least predictive exactly where the shortlist concentrates, because P9d rewards small
+groups for being reachable. Country differences run the same direction for the places this project cares about:
+China 0.495 and the United States 0.455, against India 0.300 and Japan 0.352.
+
+**What P6 could not test.** One formation date, so nothing here speaks to stability over time. O2 is a citation
+proxy rather than the Highly Cited listings, major grants and academy elections PLAN names. O3 (trainee
+launches) and O5 (industry outcomes) need the P7 enrichment at scale. O4 (later retractions) would be circular,
+since the flags and the retractions come from one snapshot. Institution and country are current rather than
+2020, so a PI who moved is scored at the new place. And cohort A is established or senior by construction: the
+new and early-career PIs the shortlist is made of appear only in cohort B, which has no trajectory term at all
+and where Q adds +0.043 beyond past quality.

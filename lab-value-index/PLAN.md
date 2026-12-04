@@ -674,3 +674,24 @@ console errors, in light and dark. The 2.3 MB build itself could not be opened i
 `file://`, so it was verified structurally instead - one script block, no `</script>` or line-separator characters in
 the data, every placeholder replaced, and the data line parses as JSON. The generator now escapes those sequences so
 that stays true as the data changes.
+
+## 21. P6, the backtest, and the weight it changed (added 4 December 2026)
+
+`src/p6_backtest.py` and `src/p6b_reweight.py`. One formation date, 2020, because the store holds three fixed
+windows per PI; features from 2011-20, outcome 2021-25, 11,443 PIs in the main cohort.
+
+The result is in `results/p6_backtest.txt` and section 28 of `DATA_AUDIT.md`. In short: the trajectory term
+lowers out-of-sample accuracy at every weight, so under this plan's own rule it had to go. `p2_scores.W_T` is
+now 0.1 instead of 0.4, the pool is rescored, and P9, P9b, P9d and P9e were rebuilt on the new scores. The
+screen keeps 86% of its members and 291 of the top 370 by gap survive; the project-first list keeps 24 of its
+top 40 and its first entry.
+
+Two findings that no weight fixes, both of which belong in the report rather than in the code. Past quality
+alone predicts future quality slightly better than the whole index does, so the index earns its keep on the
+margin (+0.056 beyond that single number), not on its headline correlation. And the valuation gap predicts
+later citation acceleration at +0.048, which means the under-valuation thesis is not yet validated; O2 needs
+real re-rating events, which needs Wikidata and funder data this phase did not have.
+
+The backtest also leaves a bias worth stating in the report: the score is least predictive for small labs
+(IC 0.306 in the smallest quartile against 0.618 in the largest), and the shortlist deliberately favours small
+labs, so the two work against each other.

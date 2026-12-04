@@ -20,6 +20,16 @@ UVI = ROOT.parent / "university-value-index"
 # Sub-group check, calibrated on PIs researched by hand (DATA_AUDIT.md section 5): two known sub-group leads had a
 # senior co-signer on 30% (h-index 26 higher) and 46% (48 higher) of their papers; two independent PIs 11% and 17%.
 # Only four labelled cases, so treat this as provisional. A last-author check would sharpen it.
+# Trajectory weight, set by the P6 backtest on 4 Dec 2026 and no longer a placeholder.
+# Sweeping w(T) at the 2020 formation date against 2021-25 quality is monotone downward:
+# IC +0.541 at w=0, +0.487 at the old w=0.4, +0.224 at w=1, and what survives controlling
+# for past quality goes from +0.056 to -0.038. PLAN section 7 commits to dropping anything
+# that lowers out-of-sample accuracy. It is cut to 0.1 rather than 0 because only two of
+# T's three terms were testable: the citation windows in the store start in 2020, so
+# citation acceleration could not be tested at that date. The remaining 0.1 is a stated
+# judgement about an untested term, not a measured weight. See results/p6_backtest.txt.
+W_T = 0.1
+
 MERGED_YEAR = 1950       # a publishing span over 75 years is a record error, not a career
 EPOCH_YEAR = 1970        # OpenAlex's missing-date default: 168 first years land on it against a trend of ~65
 SUBGROUP_PCT = 0.80      # partner share in the top 20% for the PI's own corresponding-authorship convention (see main)
@@ -135,7 +145,7 @@ def main():
     u["d_share"] = u.share10_career_21_25 - u.share10_16_20
     u["g_cit"] = np.log((u.cit_23_25 + 10) / (u.cit_20_22 + 10))
     u["T"] = (within(u, "g_top10") + within(u, "d_share") + within(u, "g_cit")) / 3
-    u["FS_prelim"] = 0.6 * u["Q"] + 0.4 * u["T"]   # u.T would be the transpose
+    u["FS_prelim"] = (1 - W_T) * u["Q"] + W_T * u["T"]   # u.T would be the transpose
     # --- perception: PI fame (h-index within stage) + institution reputation
     sc = pd.read_csv(UVI / "results" / "university_scorecard_2026.csv")
     inst = pd.read_csv(UVI / "data" / "raw" / "openalex" / "institutions.csv", dtype=str)

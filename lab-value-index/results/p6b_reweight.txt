@@ -1,0 +1,38 @@
+P6b: re-weighting the trajectory term after the backtest
+
+w(T) 0.4 -> 0.1, on 33631 PIs with status PI
+
+--- how far anything moves ---
+  Spearman(FS old, FS new)   +0.9611
+  Spearman(gap old, gap new) +0.9700
+  FS percentile move: median 0.047, 90th 0.136, max 0.416
+
+--- the screen (FS percentile at or above 0.75 within stage) ---
+  old 8411, new 8411, in both 7266, added 1145, dropped 1145
+  overlap of the two screens: 86.4%
+
+--- the top 370 by valuation gap, which is what the shortlist ranks on ---
+  within the whole pool: 291 of 370 survive the reweighting (78.6%); 79 are new
+
+--- who gains and who loses ---
+  mean change in gap percentile, by career stage:
+    senior         -0.0000
+    early          -0.0000
+    established    -0.0000
+    new            -0.0000
+  by lab size (corresponding-author papers 2021-25, quartiles):
+    Q1 small       +0.0100
+    Q2             -0.0070
+    Q3             -0.0090
+    Q4 large       +0.0023
+
+--- what the reweighting does not fix ---
+  The backtest's other two results stand and no weight change touches them.
+  First, Q beats the index but barely beats its own simplest input: past quality
+  alone scores IC 0.543 against 0.541 for Q, and what Q adds beyond it is +0.056.
+  The index earns its keep on the margin, not on the headline correlation.
+  Second, the valuation gap predicts citation acceleration at +0.048, which is
+  not a working stock-market test. Until O2 is measured on real re-rating events
+  (Highly Cited listings, major grants, academy elections) the under-valuation
+  thesis is unvalidated, and the shortlist should be read as 'strong and
+  reachable', not as 'the market has mispriced these labs'.

@@ -8,4 +8,4 @@ attribution: {'career = current lab': 29613, 'includes previous lab (moved, not 
 evidence (PIs): {'measured': 20273, 'thin': 12942, 'too few': 416}
 p2d: retraction as corresponding author 397 (2+: 71); sub-group 843, watch 286 / co-led 452 of 8872 checked; same-institution flag 447, watch 422 of 8809 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4264 flagged of 7195 tested, agreeing with the size-bin flag on 354
 prolific watch (40-72 papers in a year) 2131
-screen passes: 5393 measured (293 of the top 300 fully checked), 1868 on the early-signal list; top 300 countries {'CN': 195, 'IN': 13, 'US': 9, 'EG': 6, 'TR': 5, 'JP': 5, 'BD': 5, 'SA': 4, 'PK': 4, 'PL': 3, 'MX': 3, 'IR': 3}
+screen passes: 4890 measured (294 of the top 300 fully checked), 1630 on the early-signal list; top 300 countries {'CN': 201, 'IN': 10, 'US': 9, 'EG': 6, 'JP': 4, 'IR': 4, 'KR': 4, 'BD': 4, 'SA': 3, 'PK': 3, 'GB': 3, 'TR': 2}
