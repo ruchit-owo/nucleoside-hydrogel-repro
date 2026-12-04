@@ -283,6 +283,7 @@ const COLS = [
   { k: "q", label: "Quality", type: "n0", tip: "Percentile within stage and tier" },
   { k: "lv", label: "Letter", type: "n0", tip: "Institutional standing percentile" },
   { k: "pp", label: "Lab papers", type: "n0", tip: "Corresponding-author articles 2021-25 at the current lab" },
+  { k: "st", label: "Style", type: "style", cls: "l", tip: "P4 adaptability, shortlist only: topic drift credited by quality, or for recently independent PIs the distance from their own early work" },
   { k: "ac", label: "Access", type: "access", cls: "l" },
   { k: "w", label: "Watches", type: "watch", cls: "l" },
 ];
@@ -375,6 +376,11 @@ function cell(r, col) {
       if (v == null) return '<span class="na">&ndash;</span>';
       const c = v >= 60 ? "pos" : v <= 40 ? "neg" : "";
       return '<span class="' + c + '">' + Math.round(v) + "</span>";
+    }
+    case "style": {
+      if (!r.st) return '<span class="na">&ndash;</span>';
+      const cls = r.st === "Fad-chaser" ? "stop" : r.st === "Rising" ? "go" : "";
+      return '<span class="tag ' + cls + '" title="adaptability score ' + (r.ad == null ? "n/a" : r.ad) + '">' + esc(r.st) + "</span>";
     }
     case "access": {
       if (r.lr && r.lr.length) return '<span class="tag go">' + esc(r.lr[0]) + "</span>";

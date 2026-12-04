@@ -1,0 +1,24 @@
+P5: perception with honours and Wikipedia, on the internship shortlist
+
+shortlisted PIs: 370; with an ORCID: 370
+with any Wikidata award (P166): 44 (11.9%)
+with a Wikidata position (P39): 1
+with an English Wikipedia article: 30
+  12-month views for those: median 1688, max 20147
+
+--- what the new terms do to the gap ---
+Spearman(PS_prelim, PS_full) +0.921
+gap percentile move: median |shift| 0.191, 90th 0.560, max 0.811
+
+--- the verdict this measurement reaches ---
+Public-record fame exists for 52 of 370 shortlisted PIs (14.1%).
+That is too thin to carry a term in PS for this population. The shortlist is
+deliberately full of new and early-career PIs, and Wikidata barely covers them,
+so adding honours to PS mostly ranks people by whether a volunteer wrote them
+up. PS_prelim stays the operational perception score; these columns are kept
+per PI as evidence for the few where something exists, not folded into the gap.
+
+--- not built ---
+  Senior editorial roles: no open machine-readable source. Journal mastheads are
+  per-publisher HTML and scraping them is out of scope, so PS has no editorial term.
+  Wikidata is volunteer-curated, so absence is absence of a record, never of merit.

@@ -710,3 +710,18 @@ do with it, since half the named institutes have one or two PIs in this topic po
 
 P8's output is deliberately not ranked beside single labs. The graph is a floor, so an absent unit is absent
 evidence, and one table holding both would read as a finding about who collaborates.
+
+## 23. P4 and P5 (added 4 December 2026)
+
+`src/p4_adaptability.py`, on the shortlist, builds measures 1, 3 and 6 of section 5 and says why 2, 4 and 5
+are absent. Styles are assigned for 203 of 370; Fading and Overextended need roster evidence P7 has not
+collected and stay unassigned. A is a bonus in [0, 1] and is **not** in FS: it correlates +0.003 with the gap,
+so it measures something else and is shown as a label in the screener instead.
+
+`src/p5_perception.py` adds the honours and Wikipedia terms section 9 asks for, from Wikidata and the Wikimedia
+pageviews API, both outside the OpenAlex budget. The result is a decision not to use them: 14.1% coverage
+would move gap percentiles by a median 0.19. `PS_prelim` stays. The editorial-roles term has no open source and
+is not approximated.
+
+Both are documented in sections 31 of `DATA_AUDIT.md`, including the `first_year` bug that silently disabled
+the shrinkage rule for recently independent PIs.

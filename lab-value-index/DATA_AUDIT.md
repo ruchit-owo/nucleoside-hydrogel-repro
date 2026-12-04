@@ -56,6 +56,9 @@ shares; no names. Code: `src/p2_scores.py`, `src/p2d_integrity.py`, `src/p7b_out
 | 46 | A proportional-to-size null for own-institution citations is wrong in kind | p2e2, with real 2015-25 institution output: 67.0% flagged, median expectation 0.8, 56.5% under 1 | Abandoned. Own-institution shares are percent-scale; any size null predicts sub-percent |
 | 47 | An empirical baseline works where both generative nulls failed | p2e3 flags 4.4%, and runs 2 of 27 labelled against 0 of 46 control (Fisher p 0.13) | Adopted as the replacement; direction right, power almost nil |
 | 48 | Detected multi-PI units look better than their peers, but only just | Median member FS percentile 0.929 inside a unit against 0.866 for other p2c-covered PIs | Stated with the right comparison group; against the whole pool it is selection |
+| 49 | Adaptability is unrelated to the index's own ranking | Spearman(A, gap percentile) +0.003 on 370 shortlisted labs | Kept as a label, not folded into FS: it measures something else |
+| 50 | 41% of shortlisted labs have drift their new topics' citations do not credit | 153 of 370 credited; 37 labelled fad-chasers | Reported per lab in the screener |
+| 51 | Public-record fame covers 14% of the shortlist | 44 of 370 with a Wikidata award, 30 with an English Wikipedia article | PS honours term rejected: it would move the gap by a median 0.19 percentile on that coverage |
 
 ## Effect on the shortlist
 
@@ -939,3 +942,37 @@ The curated half of PLAN section 8 is reported as coverage rather than scored. S
 barely exist in this topic pool: AMOLF and the Arc Institute have no PIs here at all, the Crick has 2 and
 Janelia 1, while ICMS Eindhoven has 48, IISc 66 and 3D Matter Made to Order 46. An institute that is a unit by
 construction is only useful to this index if its people are in the pool, and for half this list they are not.
+
+---
+
+## 31. Adaptability and perception, measured and mostly rejected (4 December 2026)
+
+**P4 ran on the 370 shortlisted labs**, four of PLAN section 5's six measures, at about five OpenAlex calls
+each. Topic drift between 2016-20 and 2021-25 has a median cosine distance of 0.42, and the median lab now
+takes 60% of its output from topics it was not working in before, which is a more mobile population than the
+"deep specialist against explorer" framing assumes.
+
+The fairness rule did the work it was written for. Drift counts only where the new topics are cited at least as
+well as the old: **153 of 370 qualify, and 37 are fad-chasers**, high drift whose new topics are cited worse.
+Those 37 would have scored as adaptable under any measure that did not check.
+
+One implementation error worth recording because it was silent: the rule for recently independent PIs tested
+`first_year`, the year of the PI's first paper of any kind. Its median here is 2005, so "independent under five
+years" never fired and all 370 were judged on drift, including 93 with no second window worth comparing. The
+test is now the stage assignment, which is what this project actually uses to mean independence, and those 93
+are judged on the distance from their own early work instead.
+
+**A is not in FS, and the measurement is the reason.** Spearman between the adaptability score and the
+valuation gap is **+0.003**, and with the internship score -0.134. It measures something the index does not,
+which is an argument for showing it as a label and against blending it into a score that already struggles to
+beat past quality.
+
+**P5 was built and then declined.** Wikidata awards and English Wikipedia articles were looked up by ORCID for
+all 370: 44 have an award, 30 have an article, and public-record fame of any kind exists for **52, or 14.1%**.
+Folding that into PS would move the gap percentile by a median of 0.19 and up to 0.81, which means a term with
+14% coverage would be reordering the shortlist. What it would mostly rank is whether a volunteer has written
+the person up, and the shortlist is deliberately full of early-career PIs whom Wikidata barely covers. The
+columns are kept per lab as evidence; `PS_prelim` stays the operational perception score.
+
+Senior editorial roles, PLAN's fifth PS ingredient, has no open machine-readable source: mastheads are
+per-publisher HTML. PS has no editorial term and the report should say so rather than implying one.

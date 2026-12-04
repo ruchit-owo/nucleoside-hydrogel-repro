@@ -1,0 +1,27 @@
+P4: adaptability and topic momentum, on the internship shortlist
+
+PIs scored: 370 of 370 shortlisted (complete)
+topic drift 2016-20 to 2021-25 (cosine): median 0.421, quartiles [0.227, 0.75]
+drift credited by quality: 153 of 370 (41%)
+share of 2021-25 papers in topics new since 2016-20: median 0.60
+ML and computational share: median 0.00 in 2016-2020, 0.00 in 2021-2025 (uptake +0.000)
+background pivot, first five years to now: median 0.913
+
+judged on: {"topic drift, credited by quality": 277, "background pivot (recently independent)": 93}
+styles: {"Deep specialist": 77, "Rising": 61, "Fad-chaser": 37, "Explorer": 28}
+A score: median 0.296, 90th 0.872, zeros 135 (36%)
+
+--- does adaptability relate to anything else? ---
+  Spearman(topic drift, gap percentile) +0.067   (topic drift, internship score) -0.071
+  Spearman(A score, gap percentile) +0.003   (A score, internship score) -0.134
+  Spearman(ML share now, gap percentile) -0.071   (ML share now, internship score) +0.275
+
+--- not built, and why ---
+  Early-mover score: the world topic series is affordable, but ordering entry for a
+  lab with four or five papers in a topic is noise. Left out rather than published.
+  Room for students to explore: needs trainee-first-author papers, so it needs P7.
+  Cross-field collaboration: needs each co-author's field by year, thousands of
+  extra queries, and the same budget buys these four measures for everyone instead.
+  Fading and Overextended labels: both need roster or decline evidence P7 has not
+  collected, so they are left unassigned rather than guessed.
+  A is computed on the shortlist only, so it is not in FS and changes no ranking.

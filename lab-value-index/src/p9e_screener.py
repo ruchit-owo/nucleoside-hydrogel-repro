@@ -97,6 +97,13 @@ def main():
     d = d.merge(id2key.drop_duplicates("id"), on="id", how="left")
     d["unit_type"] = d.key.map(solo)
 
+    # P4 runs on the shortlist only, so most rows have no style and the column says so.
+    if (INTERIM / "p4_adaptability.csv").exists():
+        ad = pd.read_csv(INTERIM / "p4_adaptability.csv")[["key", "A", "style", "drift"]]
+        d = d.merge(ad, on="key", how="left")
+    else:
+        d["A"] = d["style"] = d["drift"] = None
+
     p7 = pilot_records()
     rows = []
     for k, r in enumerate(d.itertuples()):
@@ -112,6 +119,8 @@ def main():
             "lr": lst(r.live_routes), "nd": None if pd.isna(r.next_deadline) else r.next_deadline,
             "br": None if pd.isna(r.blocked_routes) else str(r.blocked_routes)[:200],
             "w": lst(str(r.watches).replace(",", ";")) if isinstance(r.watches, str) else [],
+            "ad": num(getattr(r, "A", None), 2),
+            "st": getattr(r, "style", None) if isinstance(getattr(r, "style", None), str) and getattr(r, "style") else None,
             "ut": getattr(r, "unit_type", None) if isinstance(getattr(r, "unit_type", None), str) else None,
             "sl": bool(r.shortlist), "pl": bool(r.pilot_enriched),
             "oa": str(r.id).rsplit("/", 1)[-1] if isinstance(r.id, str) else None,
