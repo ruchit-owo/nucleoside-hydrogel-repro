@@ -1,0 +1,228 @@
+# Lab Value Index: what was built, what it shows, and what it does not
+
+Final report, 4 December 2026. Phases P1 to P10 of `PLAN.md`. Every number here comes from a file in
+`results/` and every one of those regenerates from `src/` with one command.
+
+This report names no individual. The index ranks named researchers on partial evidence, so the ranked
+output stays local by the rule in PLAN section 13; what travels is counts, correlations and method.
+
+---
+
+## 1. What it is for
+
+Pick research groups worth approaching for a summer internship, a bachelor's thesis and later a PhD, with a
+bias towards groups that are stronger than their institution's reputation suggests, because those are both
+easier to reach and more interesting to join. The stock-market framing is deliberate: a lab's *fundamentals*
+(what it publishes and how well that work travels) against its *perception* (its citations, its institution's
+standing), and a gap between them.
+
+That framing makes a prediction, and section 4 is about whether it came true.
+
+## 2. What exists
+
+| Phase | Status | Output |
+|---|---|---|
+| P1 Universe | done | 91,158 candidate PIs from the OpenAlex bulk author file, no API calls |
+| P2 Bibliometrics | done | Q, T, PS and the gap for 51,473 people with PI status |
+| P3 Integrity | done | 12 checks, measured against an external label; `DATA_AUDIT.md` sections 16-31 |
+| P4 Adaptability | partial, by choice | 4 of 6 measures, shortlist only; not in the score |
+| P5 Perception | built, declined | honours and Wikipedia measured, then rejected on coverage |
+| P6 Backtest | done, one formation date | the central result of this report |
+| P7 Enrichment | pilot only | people signals for 36 labs of an intended ~300 |
+| P7b Due diligence | not started | — |
+| P8 Multi-PI units | done | 363 institution-local units from shared papers |
+| P9 Scores and screener | done | 6,520 screened, 370 shortlisted, local screener page |
+| P10 Report | this file | — |
+
+Two phases are deliberately incomplete rather than unfinished. P4 is on the shortlist because it costs five
+API calls per PI and changes no ranking. P5 was built in full and then not used, which section 5 explains.
+
+## 3. What the score is
+
+**Q, quality.** The smoothed share of a lab's corresponding-author papers in the top 10% of their field, the
+log count of such papers, and the top-1% share, each ranked within career stage. Counts are restricted to
+papers carrying the PI's current institution wherever the recount has run, because 15% of the shortlist pool
+arrived at their institution in 2021 or later and their earlier work belongs to someone else's lab.
+
+**T, trajectory.** Growth in excellent output, change in share, and citation acceleration. Its weight was cut
+from 0.4 to 0.1 on 4 December; section 4 is why.
+
+**PS, perception.** Career citations with the h-index, and the institution's price from the sibling University
+Value Index. It never enters the fundamental score.
+
+**The gap.** FS percentile minus PS percentile, within career stage.
+
+Evidence tiers run alongside: a lab is *measured* at 10 or more current-lab corresponding-author papers in
+2021-25, *thin* at 6 to 9, and otherwise not scored. Thin and measured labs are never ranked against each
+other.
+
+## 4. The validation, which is the part that matters
+
+The backtest has one formation date, 2020, because the data store holds three fixed windows per PI and only
+2020 has both a feature history behind it and an outcome window after it. Features are built from 2011-20
+exactly as the live scorer builds them; the outcome is the share of top-10% papers over 2021-25. 11,443 PIs
+have five or more corresponding-author papers in all three windows.
+
+**The trajectory term was making the index worse.** Sweeping its weight is monotone and leaves nothing to
+interpret:
+
+| w(T) | IC against future quality | beyond past quality |
+|---|---|---|
+| 0.0 | +0.541 | +0.056 |
+| 0.1 | +0.537 | +0.030 |
+| 0.4 (as shipped until 4 Dec) | +0.487 | **-0.020** |
+| 1.0 | +0.224 | -0.038 |
+
+PLAN section 7 pre-commits to dropping anything that lowers out-of-sample accuracy, so the weight was cut to
+0.1. Not to zero, because only two of T's three terms could be tested: the citation windows in the store begin
+in 2020, so citation acceleration has no earlier value. The remaining 0.1 is a stated judgement about an
+untested term.
+
+The likely mechanism is ordinary regression to the mean. T rewards recent growth, and growth mean-reverts.
+
+**The index barely beats its own simplest input.** Past quality alone scores an IC of **0.543**; Q scores
+0.541 and the old FS scored 0.487. What the index adds beyond that single number is **+0.056** in the main
+cohort and +0.043 among recently independent PIs. It is positive and it is significant on 11,443 people, but
+anyone expecting the construction to earn more than that should see the number.
+
+**The under-valuation thesis is not validated.** The 2020 valuation gap predicts 2021-25 citation acceleration
+at **+0.048**, with a top-fifth-to-bottom-fifth spread of +0.071. That is the stock-market test and it did not
+pass. It also did not fail honestly: the outcome available here is a citation proxy, not the re-rating events
+PLAN names (a first Highly Cited listing, a major grant, an academy election), which need Wikidata and funder
+data at a scale this project has not reached. So the correct statement is that the shortlist is **"strong and
+reachable"**, not "mispriced by the market".
+
+**A bias that points the wrong way.** Predictive accuracy by lab size runs 0.306, 0.429, 0.484, 0.618 from the
+smallest quartile to the largest. The score works least well exactly where the shortlist concentrates, because
+the project-first ranking rewards small groups for being reachable. By country it is 0.495 for China and 0.455
+for the United States against 0.300 for India and 0.352 for Japan.
+
+**Rescoring moved less than that sweep suggests.** Old and new FS correlate at 0.96, the screen keeps 86.4% of
+its members, 291 of the top 370 by gap survive, and the project-first list keeps 24 of its top 40 with its
+first entry unchanged. The index was wrong in a way that cost accuracy without rearranging the answer.
+
+## 5. Integrity, and three things that are not there
+
+Twelve checks run, calibrated against the one external label available: the 14 universities Meho and Akl name
+in *Quantitative Science Studies* (2025) for extreme output growth with collapsing first authorship, against
+the four they use as a control.
+
+**Any hard flag fires on 22.9% of the labelled set, 13.1% of the control and 10.7% of everyone else, and the
+screen admits 17.4% of the labelled set against 38.1% of the control.** An earlier, better-looking separation
+(22.0% against 10.6%) was an artefact of which side had data first, and is corrected rather than quoted.
+
+Three checks returned clean negatives, which are results and are kept as such:
+
+- **Group size does not drive the score.** Spearman between distinct co-authors and the gap is **-0.21**, with
+  the quality terms 0.07 and 0.09, against 0.71 with paper count. An index that merely found large groups
+  would be useless for choosing where to apply; this one does not.
+- **Journal capture does not occur in this slice.** Median journal PPMP is 0.008 against the 0.029 Scanff et
+  al. report for biomedicine, and the capture flag fires on none of 942 PIs.
+- **Predatory venues are rare and unrelated to quality here.** 4 of 942 PIs publish 30% or more in watch-list
+  publishers; the correlation with the share of top-10% papers is 0.02.
+
+**The own-institution citation check took three attempts.** A CIDRE-style null fitted inside our topic pool
+flagged 59.3% and ran backwards against the label. Fitting it properly, with real 2015-25 institution output
+per subfield fetched from OpenAlex, was *worse*: 67.0%. The reason rules out the whole family: a
+proportional-to-size null expects well under 1% of a PI's citations from their own institution, while the
+measured share has a median of 1.5% and a 99th percentile of 18.2%, produced by collaborators, colleagues and
+the PI's own earlier work. The replacement asks instead whether a PI is unusual *for their own institution*,
+against the other tested PIs there. It flags 4.4%, and on the labelled set runs 2 of 27 against 0 of 46 where
+the old one ran backwards. With samples that size, Fisher's p is 0.13: the claim is only that the check is no
+longer refuted.
+
+**A category error, now visible rather than fixed.** 85 of the 370 shortlisted entries are not labs: 10
+individual researchers and 75 small groups, by first-author share and co-author count on their own
+corresponding-author papers. The index had been ranking them at the top, with median gap percentiles of 0.98
+and 0.94 against 0.65 for actual labs. Nothing is excluded, because being an individual researcher is not
+misconduct; the screener names them, and the 5,318 PIs with no byline data read "not measured" rather than
+"lab".
+
+## 6. What the index is actually used for
+
+6,520 labs pass the screen, 370 make the internship shortlist, and **57% of the intended internship weight is
+measured**. Mentorship, capacity, adaptability, resources, stability and outcomes are not in it. That makes
+the shortlist a candidate list for enrichment, not a ranking to apply from, and it is labelled that way in its
+own summary.
+
+The access pass is the more useful half, and its finding is blunt: **24 of the 370 have a live programme route
+for summer 2027**, every India-specific bilateral route has closed, and the fellowships that look
+institution-wide are often not (one places fellows only in a computer-science department). That is why the
+chosen approach is project-first contact rather than programme applications, and why `p9d` re-ranks the
+shortlist for whether a mini-project can be built before having access to anything of the lab's.
+
+P8 finds 363 institution-local collaborative units of 3 to 25 members. Their members sit at a median FS
+percentile of 0.929 against 0.866 for comparable PIs. Against the whole pool it would read 0.929 against
+0.530, which is selection and not a result, since the works lists only exist for the top quarter by FS.
+
+P4 says the shortlist is more mobile than expected: median topic drift of 0.42 between 2016-20 and 2021-25,
+and a median 60% of current output in topics the lab was not in before. Of 370, **153 have drift their new
+topics' citations credit and 37 are fad-chasers**. Adaptability correlates +0.003 with the valuation gap, so
+it measures something the index does not and is shown as a label rather than folded into the score.
+
+P5 was built and declined. Wikidata awards and English Wikipedia articles cover **52 of 370 PIs, 14.1%**, and
+adding them to perception would move gap percentiles by a median of 0.19. A term with that coverage would
+mostly rank labs by whether a volunteer had written the PI up.
+
+## 7. Limits
+
+**Validation.** One formation date, so nothing here shows stability over time. Three of PLAN's five backtest
+outcomes are untested: trainee launches and industry outcomes need the P7 enrichment at scale, and testing
+whether integrity flags predict later retractions would be circular, since the flags and the retractions come
+from one snapshot. Institution and country are current rather than 2020, so a PI who moved is scored at the
+new place.
+
+**Coverage.** Corresponding-author metadata covers about 75% of in-scope articles in 2016-20 and 83% in
+2021-25, so every growth figure rises a little for reasons that have nothing to do with labs. Byline data
+exists for 1,281 PIs of 51,473. People signals exist for 36 labs. Duplicate records under different DOIs are
+not collapsed, which inflates paper counts and flows into the 30% count term in Q.
+
+**The leadership proxy.** Corresponding authorship stands in for running a lab. It under-identifies women as
+lab heads, and published work shows that gap widening with country-level gender inequality. This is a
+directional bias on who enters the pool at all, it is not corrected anywhere in the index, and no gender is
+inferred.
+
+**Field and geography.** The pool is one topical slice. The flag rates, the unit counts and the country mix
+all follow that slice and the order in which passes ran, not the world.
+
+**What a flag is.** Every integrity flag is a pointer to check by hand. None is evidence of misconduct, and
+the most-flagged institutions list should be read as "where this slice has dense local citation", not as an
+accusation.
+
+**Ethics.** Alumni appear only as anonymous rows: role, years, destination organisation, category, source,
+confidence. No student is ever named. The screener page and the route-first access summary are excluded from
+version control because they name individuals.
+
+## 8. What would change the conclusions
+
+In order of how much they would move:
+
+1. **A second and third formation date.** Two more windows of counts would turn one measurement into a
+   walk-forward and say whether +0.056 is stable or a 2020 accident.
+2. **Real re-rating events for O2.** Highly Cited listings, ERC and equivalent grants, academy elections.
+   Without them the under-valuation thesis stays an idea with a failed proxy test.
+3. **P7 at scale.** Mentorship, capacity and trainee outcomes are 43% of the intended internship weight and
+   are the part a student actually lives with. Everything in section 6 is a shortlist for that work.
+4. **Duplicate-DOI collapse**, which would lower paper counts unevenly and may matter most for exactly the
+   high-output profiles the integrity checks look at.
+
+## 9. Reproducing it
+
+```
+python src/build_candidates.py        # bulk files, no API
+python src/p2a_aggregates.py          # counts per PI
+python src/p2_scores.py               # Q, T, PS, gap, screen        (offline)
+python src/p2d_integrity.py           # integrity passes             (API, resumable)
+python src/p2e3_cidre_empirical.py    # own-institution check        (offline)
+python src/p2f_quality_robustness.py --shortlist
+python src/p2i_solo.py                # individual researcher labels (offline)
+python src/p6_backtest.py             # the validation               (offline)
+python src/p9_shortlist.py && python src/p9b_access.py && python src/p9d_project_targets.py
+python src/p4_adaptability.py         # shortlist only               (API)
+python src/p5_perception.py           # Wikidata, outside the budget
+python src/p9e_screener.py            # the local page
+```
+
+The OpenAlex budget is 10,000 calls a day and resets at 00:05 UTC; every API script is resumable and stops at
+a 40-call reserve. Bulk data lives on `D:/lab-value-index-data`. `DATA_AUDIT.md` carries the numbered list of
+every known defect, including the ones still open.
