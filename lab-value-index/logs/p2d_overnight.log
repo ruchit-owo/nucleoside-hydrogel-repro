@@ -1,0 +1,360 @@
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 1 list calls to go
+  list 1/1 (0 min)
+p2c stage 2: 12 guard calls to go
+  guard 1/12 (0 min)
+p2c done
+pool: 8760 PIs (6308 with >= 10 papers)
+retractions: 12 PIs, 1 batches
+independence: 6785 PIs, 808 list calls (+ partner look-ups)
+budget reserve reached (26 calls left); rerun after 00:05 UTC to continue
+2026-11-19 08:59 UTC: waiting 15.2 h for the budget reset
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8769 PIs (6313 with >= 10 papers)
+retractions: 13 PIs, 1 batches
+independence: 6795 PIs, 809 list calls (+ partner look-ups)
+budget reserve reached (23 calls left); rerun after 00:05 UTC to continue
+2026-11-19 12:40 UTC: p2d waiting 11.5 h for the budget reset
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8769 PIs (6313 with >= 10 papers)
+retractions: 0 PIs, 0 batches
+independence: 6795 PIs, 809 list calls (+ partner look-ups)
+budget reserve reached (10 calls left); rerun after 00:05 UTC to continue
+2026-11-19 21:45 UTC: p2d waiting 2.4 h for the budget reset
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9915 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8769 PIs (6313 with >= 10 papers)
+retractions: 0 PIs, 0 batches
+independence: 6795 PIs, 809 list calls (+ partner look-ups)
+budget reserve reached (9 calls left); rerun after 00:05 UTC to continue
+2026-11-19 21:50 UTC: p2d waiting 2.3 h for the budget reset
+pool: 8737 PIs (6290 with >= 10 papers)
+retractions: 13 PIs, 1 batches
+independence: 6769 PIs, 810 list calls (+ partner look-ups)
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9914 PIs in pool, 4 list calls to go
+  list 1/4 (0 min)
+p2c stage 2: 34 guard calls to go
+  guard 1/34 (0 min)
+p2c done
+pool: 8737 PIs (6290 with >= 10 papers)
+retractions: 0 PIs, 0 batches
+independence: 5640 PIs, 667 list calls (+ partner look-ups)
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9914 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8737 PIs (6290 with >= 10 papers)
+retractions: 0 PIs, 0 batches
+same-institution citations: 7091 PIs to go
+  1/7091 (0 min, 9562 calls left)
+  251/7091 (3 min, 9312 calls left)
+  501/7091 (6 min, 9062 calls left)
+  751/7091 (9 min, 8812 calls left)
+  1001/7091 (12 min, 8562 calls left)
+  1251/7091 (15 min, 8312 calls left)
+  1501/7091 (18 min, 8062 calls left)
+  1751/7091 (22 min, 7812 calls left)
+  2001/7091 (26 min, 7562 calls left)
+  2251/7091 (28 min, 7312 calls left)
+  2501/7091 (31 min, 7062 calls left)
+  2751/7091 (34 min, 6812 calls left)
+  3001/7091 (37 min, 6562 calls left)
+  3251/7091 (40 min, 6312 calls left)
+  3501/7091 (45 min, 6062 calls left)
+  3751/7091 (48 min, 5812 calls left)
+  4001/7091 (51 min, 5562 calls left)
+  4251/7091 (54 min, 5312 calls left)
+  4501/7091 (58 min, 5062 calls left)
+  4751/7091 (61 min, 4812 calls left)
+  5001/7091 (65 min, 4562 calls left)
+  5251/7091 (70 min, 4312 calls left)
+  5501/7091 (73 min, 4062 calls left)
+  5751/7091 (76 min, 3812 calls left)
+  6001/7091 (79 min, 3562 calls left)
+  6251/7091 (82 min, 3312 calls left)
+  6501/7091 (85 min, 3062 calls left)
+  6751/7091 (89 min, 2812 calls left)
+  7001/7091 (92 min, 2562 calls left)
+independence: 5222 PIs, 605 list calls (+ partner look-ups)
+current-lab recount: 6196 PIs to go (904 who moved, rest of the screen by gap)
+budget reserve reached (40 calls left); rerun after 00:05 UTC to continue
+2026-11-20 05:20 UTC: p2d waiting for the budget reset at 2026-11-21 00:10 UTC
+=== pass 1 ===
+p2c: using your API key
+p2c stage 1: 9847 PIs in pool, 2 list calls to go
+  list 1/2 (0 min)
+p2c stage 2: 36 guard calls to go
+  guard 1/36 (0 min)
+p2c done
+pool: 8633 PIs (6259 with >= 10 papers)
+retractions: 43 PIs, 1 batches
+same-institution citations: 64 PIs to go
+budget reserve reached (1 calls left); rerun after 00:05 UTC to continue
+2026-11-20 12:27 UTC: p2d waiting for the budget reset at 2026-11-21 00:10 UTC
+2026-11-21 00:11 UTC: p2d resuming
+pool: 8633 PIs (6259 with >= 10 papers)
+retractions: 0 PIs, 0 batches
+same-institution citations: 64 PIs to go
+  1/64 (0 min, 9999 calls left)
+independence: 63 PIs, 8 list calls (+ partner look-ups)
+current-lab recount: 4576 PIs to go (3 who moved, rest of the screen by gap)
+p2d done
+people scored: 51473
+stage: {'new': 16803, 'established': 14462, 'early': 13117, 'senior': 7091}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 324, merged record 79 (excluded), long career 816 (watch), first year unusable 168
+corr(Q, PS) 0.33; corr(T, PS) -0.04; corr(Q, T) 0.51
+citation guard: measured 10267, ring flag 850, watch 766; concentration quartiles [0.073, 0.112, 0.177, 0.273]
+attribution: {'career = current lab': 29613, 'includes previous lab (moved, not recounted)': 2743, 'current lab only (moved)': 1275}
+evidence (PIs): {'measured': 20276, 'thin': 12945, 'too few': 410}
+p2d: retraction as corresponding author 396 (2+: 71); sub-group 839, watch 286 / co-led 449 of 8832 checked; same-institution flag 442, watch 423 of 8769 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4200 flagged of 7091 tested, agreeing with the size-bin flag on 343
+prolific watch (40-72 papers in a year) 2131
+screen passes: 5399 measured (291 of the top 300 fully checked), 1877 on the early-signal list; top 300 countries {'CN': 196, 'IN': 13, 'US': 9, 'EG': 6, 'TR': 5, 'JP': 5, 'BD': 5, 'PK': 4, 'PL': 3, 'MX': 3, 'IR': 3, 'SA': 3}
+citing-institution vectors: 7155 of 8826 measured PIs carry them
+PIs tested: 7155; significant after BH at alpha=0.01: 4239 (59.2%)
+observed/expected ratio quartiles: [1.61, 4.0, 11.96, 70.0]
+flagged by country: {'CN': 2179, 'US': 467, 'KR': 143, 'DE': 90, 'IT': 82, 'IR': 81, 'IN': 75, 'GB': 72, 'FR': 68, 'AU': 61}
+most flagged institutions: {'University of Chinese Academy of Sciences': 93, 'Zhejiang University': 84, 'Sichuan University': 52, 'Huazhong University of Science and Technology': 49, 'University of Science and Technology of China': 40, 'Southern Medical University': 38, 'State Key Laboratory of Oral Diseases': 32, 'Donghua University': 32, 'Beihang University': 32, 'Beijing Institute of Technology': 28, "Xi'an Jiaotong University": 28, 'Sun Yat-sen University': 28, 'Soochow University': 26, 'Jilin University': 26, "Shanghai Ninth People's Hospital": 25} (of 615 institutions with 2+ flagged)
+in the screen and flagged: 2671
+sample: 800 PIs (400 top, 400 control); 800 to fetch
+  1/800 (5343 calls left)
+  101/800 (5243 calls left)
+  201/800 (5143 calls left)
+  301/800 (5043 calls left)
+  401/800 (4943 calls left)
+  501/800 (4843 calls left)
+  601/800 (4743 calls left)
+  701/800 (4643 calls left)
+PIs with data: 800 ({'top': 400, 'control': 400})
+pipeline cross-check, top-10% count here vs p2a: identical for 83.8%, within 1 for 98.5%; median absolute difference 0 (paper counts identical for 81.1%)
+indicator robustness: Spearman(share top-10%, share FWCI>=2) = 0.91; vs median FWCI = 0.90 (n=800)
+  top quartile by the two indicators overlaps 84%
+venue and quality by group (medians):
+           n  watch  mdpi   fwci    s10
+grp                                    
+control  400    0.0   0.0  1.727  0.357
+top      400    0.0   0.0  2.191  0.444
+PIs with 30%+ of papers in MDPI/Hindawi/Frontiers: 3 (0.4%); their median share top-10% 0.364 vs 0.389 for the rest; median FWCI 2.33 vs 1.88
+correlation of watch-publisher share with share top-10%: 0.02; with median FWCI: 0.04
+byline position on the PI's own corresponding-author papers (median share): last 0.57, middle 0.33, first 0.00 (n=800, position resolved on 100% of papers)
+corresponding AND first author on 70%+ of papers: 18 (2.2%) - individual researchers or self-submitting postdocs rather than group heads; by group {'top': 16, 'control': 2}, by country {'CN': 4, 'TR': 3, 'PL': 2, 'DZ': 1, 'MA': 1, 'BG': 1}
+  their median share top-10% 0.364 vs 0.389 for the rest; median distinct co-authors 20 vs 72
+group-size proxy: median distinct co-authors 2021-25 70, median authors per paper 7.5; by group {'control': 79.5, 'top': 61.0}
+  Spearman(distinct co-authors, ...) gap -0.25, share top-10% 0.07, median FWCI 0.09, paper count 0.70
+venue records: 0 PIs have 1+ paper in a withdrawn "Deleted Journal" placeholder (0 papers); 7 PIs have 1+ paper with no venue at all (0.0% of papers)
+venue concentration: median share of papers in the single most-used journal 0.16, 90th percentile 0.30; 88 PIs at 30%+ (11.0%), median distinct journals 14
+journals: 304 distinct main journals for 800 PIs; 304 to fetch
+  1/304 (4543 calls left)
+  51/304 (4493 calls left)
+  101/304 (4443 calls left)
+  151/304 (4393 calls left)
+  201/304 (4343 calls left)
+  251/304 (4293 calls left)
+  301/304 (4243 calls left)
+journals measured: 304 (articles 2021-25: median 3234, 4 under 100); PIs matched to one: 800
+journal PPMP (most prolific author's share, any position): median 0.008, 90th 0.037, 99th 0.087 -- Scanff et al. report median 0.029 and a 95th percentile of 0.106 for 2015-19 biomedicine
+journals at or above that 95th percentile: 2 (0.7%); restricted to journals with 100+ articles: 1
+
+the PI's own corresponding-author share of their main journal: median 0.0005, 90th 0.0036, max 0.157
+PIs who are themselves the journal's most prolific author (any position): 325 of 800
+capture flag (10.6%+ of a journal with 100+ articles, and that journal carries 20%+ of their own output): 0 (0.0%); same pattern in journals too small to judge: 0
+  flagged by group {}, by country {}
+  in the screen and flagged: 0
+
+does publishing in a concentrated journal come with a higher measured share of top-10% papers? Spearman(journal PPMP, PI's share top-10% here) = -0.03
+median journal PPMP by group: {'control': 0.005, 'top': 0.005}
+people scored: 51473
+stage: {'new': 16803, 'established': 14462, 'early': 13117, 'senior': 7091}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 324, merged record 79 (excluded), long career 816 (watch), first year unusable 168
+corr(Q, PS) 0.33; corr(T, PS) -0.04; corr(Q, T) 0.51
+citation guard: measured 10267, ring flag 850, watch 766; concentration quartiles [0.073, 0.112, 0.177, 0.273]
+attribution: {'career = current lab': 29613, 'includes previous lab (moved, not recounted)': 2743, 'current lab only (moved)': 1275}
+evidence (PIs): {'measured': 20276, 'thin': 12945, 'too few': 410}
+p2d: retraction as corresponding author 396 (2+: 71); sub-group 839, watch 286 / co-led 449 of 8832 checked; same-institution flag 442, watch 423 of 8769 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4239 flagged of 7155 tested, agreeing with the size-bin flag on 347
+prolific watch (40-72 papers in a year) 2131
+screen passes: 5399 measured (291 of the top 300 fully checked), 1877 on the early-signal list; top 300 countries {'CN': 196, 'IN': 13, 'US': 9, 'EG': 6, 'TR': 5, 'JP': 5, 'BD': 5, 'PK': 4, 'PL': 3, 'MX': 3, 'IR': 3, 'SA': 3}
+P2h: the integrity flags against an externally labelled set
+
+Labelled set: the 14 universities named by Meho and Akl (Quantitative Science Studies 2025,
+doi:10.1162/qss_a_00339) for output growth over 100% together with a first-authorship decline over
+15 points, 2019-2023. Control set: the four universities that study uses as its own comparison group.
+An institution-level label from an outside study, used to calibrate our checks. Not a finding about
+any individual.
+
+labelled: 109 measured PIs across 13 of the 14 institutions; control: 84 across 4 of 4; rest of pool: 20083
+
+check                                 labelled                   control              rest of pool
+                          fires (n)   data for      fires (n)   data for      fires (n)   data for
+flag_cite_ring              6.4% (7  )    28%        2.4% (2  )    49%        3.5% (706)    36%
+flag_inst_cite              2.8% (3  )    19%        0.0% (0  )    38%        1.2% (241)    30%
+flag_subgroup               0.0% (0  )    19%        2.4% (2  )    38%        2.3% (466)    30%
+flag_salami                 8.3% (9  )   100%        1.2% (1  )   100%        1.6% (314)   100%
+flag_hyperprolific          9.2% (10 )   100%        4.8% (4  )   100%        2.3% (461)   100%
+flag_merged                 0.0% (0  )   100%        2.4% (2  )   100%        0.2% (40 )   100%
+prolific_watch             20.2% (22 )   100%       11.9% (10 )   100%        7.6% (1531)   100%
+subgroup_watch              0.9% (1  )    19%        0.0% (0  )    38%        0.8% (169)    30%
+inst_cite_watch             0.0% (0  )    19%        1.2% (1  )    38%        1.5% (294)    30%
+inst_level_watch           13.8% (15 )    19%        0.0% (0  )    38%        2.1% (415)    30%
+long_span_watch             0.0% (0  )   100%        4.8% (4  )   100%        1.6% (318)   100%
+flag_retraction             2.8% (3  )    19%        1.2% (1  )    38%        1.7% (333)    30%
+flag_cidre                 12.8% (14 )    17%       31.0% (26 )    38%       15.3% (3081)    22%
+passes the screen          16.5% (18 )              38.1% (32 )              26.6% (5349)       
+
+per institution in the labelled set:
+   Future University in Egypt                     not in the pool
+   Chandigarh University                          n=5    any hard flag 2   passes screen 0  
+   GLA University                                 n=7    any hard flag 3   passes screen 1  
+   Lovely Professional University                 n=4    any hard flag 2   passes screen 0  
+   Saveetha University                            n=15   any hard flag 4   passes screen 2  
+   University of Petroleum and Energy Studies     n=7    any hard flag 1   passes screen 3  
+   Al-Mustaqbal University                        n=2    any hard flag 1   passes screen 0  
+   Lebanese American University                   n=1    any hard flag 0   passes screen 0  
+   Imam Mohammad ibn Saud Islamic University      n=6    any hard flag 2   passes screen 1  
+   King Khalid University                         n=7    any hard flag 3   passes screen 2  
+   King Saud University                           n=32   any hard flag 2   passes screen 4  
+   Prince Sattam Bin Abdulaziz University         n=12   any hard flag 3   passes screen 4  
+   Princess Nourah bint Abdulrahman University    n=8    any hard flag 3   passes screen 1  
+   Taif University                                n=3    any hard flag 0   passes screen 0  
+
+verdict: any hard flag fires on 23.9% of the labelled set, 13.1% of the control set and 10.7% of the rest.
+         the screen admits 16.5% of the labelled set against 38.1% of the control set.
+         NOT yet interpretable for these checks, which have data for under 80% of the labelled PIs: {'flag_cite_ring': '28%', 'flag_inst_cite': '19%', 'inst_cite_watch': '19%', 'inst_level_watch': '19%', 'flag_subgroup': '19%', 'subgroup_watch': '19%', 'flag_retraction': '19%', 'flag_cidre': '17%'}.
+         Until those passes finish, read a low rate there as missing data, not a clean result.
+=== pass 2 ===
+p2c: using your API key
+p2c stage 1: 9846 PIs in pool, 0 list calls to go
+p2c stage 2: 0 guard calls to go
+p2c done
+pool: 8665 PIs (6271 with >= 10 papers)
+retractions: 39 PIs, 1 batches
+same-institution citations: 40 PIs to go
+  1/40 (0 min, 4238 calls left)
+independence: 40 PIs, 4 list calls (+ partner look-ups)
+current-lab recount: 28 PIs to go (13 who moved, rest of the screen by gap)
+p2d done
+people scored: 51473
+stage: {'new': 16803, 'established': 14462, 'early': 13117, 'senior': 7091}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 324, merged record 79 (excluded), long career 816 (watch), first year unusable 168
+corr(Q, PS) 0.33; corr(T, PS) -0.04; corr(Q, T) 0.51
+citation guard: measured 10267, ring flag 850, watch 766; concentration quartiles [0.073, 0.112, 0.177, 0.273]
+attribution: {'career = current lab': 29613, 'includes previous lab (moved, not recounted)': 2730, 'current lab only (moved)': 1288}
+evidence (PIs): {'measured': 20273, 'thin': 12942, 'too few': 416}
+p2d: retraction as corresponding author 397 (2+: 71); sub-group 843, watch 286 / co-led 452 of 8872 checked; same-institution flag 447, watch 422 of 8809 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4239 flagged of 7155 tested, agreeing with the size-bin flag on 349
+prolific watch (40-72 papers in a year) 2131
+screen passes: 5393 measured (293 of the top 300 fully checked), 1868 on the early-signal list; top 300 countries {'CN': 195, 'IN': 13, 'US': 9, 'EG': 6, 'TR': 5, 'JP': 5, 'BD': 5, 'SA': 4, 'PK': 4, 'PL': 3, 'MX': 3, 'IR': 3}
+citing-institution vectors: 7195 of 8866 measured PIs carry them
+PIs tested: 7195; significant after BH at alpha=0.01: 4264 (59.3%)
+observed/expected ratio quartiles: [1.6, 4.0, 11.92, 70.01]
+flagged by country: {'CN': 2189, 'US': 470, 'KR': 143, 'DE': 91, 'IT': 84, 'IR': 81, 'IN': 76, 'GB': 72, 'FR': 68, 'AU': 61}
+most flagged institutions: {'University of Chinese Academy of Sciences': 93, 'Zhejiang University': 85, 'Sichuan University': 52, 'Huazhong University of Science and Technology': 49, 'University of Science and Technology of China': 41, 'Southern Medical University': 38, 'State Key Laboratory of Oral Diseases': 32, 'Donghua University': 32, 'Beihang University': 32, 'Beijing Institute of Technology': 28, "Xi'an Jiaotong University": 28, 'Sun Yat-sen University': 28, 'Soochow University': 26, "Shanghai Ninth People's Hospital": 26, 'Jilin University': 26} (of 619 institutions with 2+ flagged)
+in the screen and flagged: 2681
+sample: 800 PIs (400 top, 400 control); 142 to fetch
+  1/142 (4162 calls left)
+  101/142 (4062 calls left)
+PIs with data: 942 ({'control': 540, 'top': 402})
+pipeline cross-check, top-10% count here vs p2a: identical for 84.1%, within 1 for 98.4%; median absolute difference 0 (paper counts identical for 80.8%)
+indicator robustness: Spearman(share top-10%, share FWCI>=2) = 0.91; vs median FWCI = 0.90 (n=942)
+  top quartile by the two indicators overlaps 80%
+venue and quality by group (medians):
+           n  watch  mdpi   fwci    s10
+grp                                    
+control  540    0.0   0.0  1.731  0.357
+top      402    0.0   0.0  2.184  0.444
+PIs with 30%+ of papers in MDPI/Hindawi/Frontiers: 4 (0.4%); their median share top-10% 0.382 vs 0.383 for the rest; median FWCI 2.34 vs 1.87
+correlation of watch-publisher share with share top-10%: 0.02; with median FWCI: 0.04
+byline position on the PI's own corresponding-author papers (median share): last 0.58, middle 0.33, first 0.00 (n=942, position resolved on 100% of papers)
+corresponding AND first author on 70%+ of papers: 18 (1.9%) - individual researchers or self-submitting postdocs rather than group heads; by group {'top': 16, 'control': 2}, by country {'CN': 4, 'TR': 3, 'PL': 2, 'DZ': 1, 'MA': 1, 'BG': 1}
+  their median share top-10% 0.364 vs 0.385 for the rest; median distinct co-authors 20 vs 72
+group-size proxy: median distinct co-authors 2021-25 70, median authors per paper 7.5; by group {'control': 79.0, 'top': 61.0}
+  Spearman(distinct co-authors, ...) gap -0.21, share top-10% 0.07, median FWCI 0.09, paper count 0.71
+venue records: 0 PIs have 1+ paper in a withdrawn "Deleted Journal" placeholder (0 papers); 9 PIs have 1+ paper with no venue at all (0.0% of papers)
+venue concentration: median share of papers in the single most-used journal 0.16, 90th percentile 0.30; 97 PIs at 30%+ (10.3%), median distinct journals 14
+journals: 336 distinct main journals for 942 PIs; 32 to fetch
+  1/32 (4020 calls left)
+journals measured: 336 (articles 2021-25: median 3140, 4 under 100); PIs matched to one: 942
+journal PPMP (most prolific author's share, any position): median 0.008, 90th 0.037, 99th 0.086 -- Scanff et al. report median 0.029 and a 95th percentile of 0.106 for 2015-19 biomedicine
+journals at or above that 95th percentile: 2 (0.6%); restricted to journals with 100+ articles: 1
+
+the PI's own corresponding-author share of their main journal: median 0.0005, 90th 0.0036, max 0.157
+PIs who are themselves the journal's most prolific author (any position): 386 of 942
+capture flag (10.6%+ of a journal with 100+ articles, and that journal carries 20%+ of their own output): 0 (0.0%); same pattern in journals too small to judge: 0
+  flagged by group {}, by country {}
+  in the screen and flagged: 0
+
+does publishing in a concentrated journal come with a higher measured share of top-10% papers? Spearman(journal PPMP, PI's share top-10% here) = -0.01
+median journal PPMP by group: {'control': 0.005, 'top': 0.005}
+people scored: 51473
+stage: {'new': 16803, 'established': 14462, 'early': 13117, 'senior': 7091}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 324, merged record 79 (excluded), long career 816 (watch), first year unusable 168
+corr(Q, PS) 0.33; corr(T, PS) -0.04; corr(Q, T) 0.51
+citation guard: measured 10267, ring flag 850, watch 766; concentration quartiles [0.073, 0.112, 0.177, 0.273]
+attribution: {'career = current lab': 29613, 'includes previous lab (moved, not recounted)': 2730, 'current lab only (moved)': 1288}
+evidence (PIs): {'measured': 20273, 'thin': 12942, 'too few': 416}
+p2d: retraction as corresponding author 397 (2+: 71); sub-group 843, watch 286 / co-led 452 of 8872 checked; same-institution flag 447, watch 422 of 8809 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4264 flagged of 7195 tested, agreeing with the size-bin flag on 354
+prolific watch (40-72 papers in a year) 2131
+screen passes: 5393 measured (293 of the top 300 fully checked), 1868 on the early-signal list; top 300 countries {'CN': 195, 'IN': 13, 'US': 9, 'EG': 6, 'TR': 5, 'JP': 5, 'BD': 5, 'SA': 4, 'PK': 4, 'PL': 3, 'MX': 3, 'IR': 3}
+P2h: the integrity flags against an externally labelled set
+
+Labelled set: the 14 universities named by Meho and Akl (Quantitative Science Studies 2025,
+doi:10.1162/qss_a_00339) for output growth over 100% together with a first-authorship decline over
+15 points, 2019-2023. Control set: the four universities that study uses as its own comparison group.
+An institution-level label from an outside study, used to calibrate our checks. Not a finding about
+any individual.
+
+labelled: 109 measured PIs across 13 of the 14 institutions; control: 84 across 4 of 4; rest of pool: 20080
+
+check                                 labelled                   control              rest of pool
+                          fires (n)   data for      fires (n)   data for      fires (n)   data for
+flag_cite_ring              6.4% (7  )    28%        2.4% (2  )    49%        3.5% (706)    36%
+flag_inst_cite              1.8% (2  )    19%        0.0% (0  )    38%        1.2% (244)    30%
+flag_subgroup               0.0% (0  )    19%        2.4% (2  )    38%        2.3% (466)    30%
+flag_salami                 8.3% (9  )   100%        1.2% (1  )   100%        1.6% (314)   100%
+flag_hyperprolific          9.2% (10 )   100%        4.8% (4  )   100%        2.3% (461)   100%
+flag_merged                 0.0% (0  )   100%        2.4% (2  )   100%        0.2% (40 )   100%
+prolific_watch             20.2% (22 )   100%       11.9% (10 )   100%        7.6% (1531)   100%
+subgroup_watch              0.9% (1  )    19%        0.0% (0  )    38%        0.8% (169)    30%
+inst_cite_watch             0.9% (1  )    19%        1.2% (1  )    38%        1.4% (291)    30%
+inst_level_watch           13.8% (15 )    19%        0.0% (0  )    38%        2.1% (415)    30%
+long_span_watch             0.0% (0  )   100%        4.8% (4  )   100%        1.6% (318)   100%
+flag_retraction             2.8% (3  )    19%        1.2% (1  )    38%        1.7% (334)    30%
+flag_cidre                 12.8% (14 )    17%       31.0% (26 )    38%       15.4% (3095)    22%
+passes the screen          17.4% (19 )              38.1% (32 )              26.6% (5342)       
+
+per institution in the labelled set:
+   Future University in Egypt                     not in the pool
+   Chandigarh University                          n=5    any hard flag 2   passes screen 0  
+   GLA University                                 n=7    any hard flag 3   passes screen 1  
+   Lovely Professional University                 n=4    any hard flag 2   passes screen 0  
+   Saveetha University                            n=15   any hard flag 3   passes screen 3  
+   University of Petroleum and Energy Studies     n=7    any hard flag 1   passes screen 3  
+   Al-Mustaqbal University                        n=2    any hard flag 1   passes screen 0  
+   Lebanese American University                   n=1    any hard flag 0   passes screen 0  
+   Imam Mohammad ibn Saud Islamic University      n=6    any hard flag 2   passes screen 1  
+   King Khalid University                         n=7    any hard flag 3   passes screen 2  
+   King Saud University                           n=32   any hard flag 2   passes screen 4  
+   Prince Sattam Bin Abdulaziz University         n=12   any hard flag 3   passes screen 4  
+   Princess Nourah bint Abdulrahman University    n=8    any hard flag 3   passes screen 1  
+   Taif University                                n=3    any hard flag 0   passes screen 0  
+
+verdict: any hard flag fires on 22.9% of the labelled set, 13.1% of the control set and 10.7% of the rest.
+         the screen admits 17.4% of the labelled set against 38.1% of the control set.
+         NOT yet interpretable for these checks, which have data for under 80% of the labelled PIs: {'flag_cite_ring': '28%', 'flag_inst_cite': '19%', 'inst_cite_watch': '19%', 'inst_level_watch': '19%', 'flag_subgroup': '19%', 'subgroup_watch': '19%', 'flag_retraction': '19%', 'flag_cidre': '17%'}.
+         Until those passes finish, read a low rate there as missing data, not a clean result.
+p2 checks complete

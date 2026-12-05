@@ -1,0 +1,12 @@
+journals measured: 336 (articles 2021-25: median 3140, 4 under 100); PIs matched to one: 942
+journal PPMP (most prolific author's share, any position): median 0.008, 90th 0.037, 99th 0.086 -- Scanff et al. report median 0.029 and a 95th percentile of 0.106 for 2015-19 biomedicine
+journals at or above that 95th percentile: 2 (0.6%); restricted to journals with 100+ articles: 1
+
+the PI's own corresponding-author share of their main journal: median 0.0005, 90th 0.0036, max 0.157
+PIs who are themselves the journal's most prolific author (any position): 386 of 942
+capture flag (10.6%+ of a journal with 100+ articles, and that journal carries 20%+ of their own output): 0 (0.0%); same pattern in journals too small to judge: 0
+  flagged by group {}, by country {}
+  in the screen and flagged: 0
+
+does publishing in a concentrated journal come with a higher measured share of top-10% papers? Spearman(journal PPMP, PI's share top-10% here) = -0.01
+median journal PPMP by group: {'control': 0.005, 'top': 0.005}

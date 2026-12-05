@@ -77,7 +77,7 @@ The optimal model reproduces to three decimal places (accuracy 0.710, AUC 0.840,
 \item \emph{The accuracy does not survive leak-free evaluation.} With feature
 selection inside the cross-validation, the accuracy falls to 0.645 (95\%
 confidence interval 0.52--0.74, about five times wider than originally quoted).
-Almost the whole difference is attributable to one step---the univariate filter
+Almost the whole difference is attributable to one step, the univariate filter
 applied to all 71 labels, worth 0.069 in accuracy on its own.
 
 \item \emph{The effect is real but modest.} A permutation test shows that the
@@ -95,7 +95,8 @@ chemical interpretation is therefore not well supported, though the property-lev
 account (hydrogen bonding, charge, lipophilicity) survives.
 
 \item \emph{The representation is not the bottleneck.} Open-source RDKit
-descriptors and fingerprints match or exceed the commercial alvaDesc set, but all
+descriptors and fingerprints match or exceed the commercial alvaDesc set
+(alvaDesc; Mauri, 2020), but all
 representations cap out near an AUC of 0.77. The leak-free accuracy is still
 rising at $n=71$, so the limiting factor is the number of labelled molecules
 rather than the model or the descriptors; a leaky evaluation conceals this, since
@@ -103,19 +104,19 @@ it returns a high score at every dataset size.
 
 \item \emph{Confidence does not flag the model's errors, but structural distance
 partially does.} For the four bench-verified errors, a confidence signal derived
-from the predicted probability scores an AUC of 0.47 as an error-detector, below
+from the predicted probability scores an AUC of 0.29 as an error-detector, below
 chance. Structural distance from the training set (one minus the nearest-neighbour
 Tanimoto similarity) is the strongest signal (AUC 0.74), though imperfect: the two
-most novel molecules are correct predictions. By the leverage criterion, every
-molecule in the PubChem screen lies outside the applicability domain, so the model
-was extrapolating throughout.
+most novel molecules are correct predictions. By the leverage criterion, most
+molecules in the PubChem screen lie outside the applicability domain (about 9\%
+are in-domain), so the model is extrapolating on the large majority of candidates.
 \end{itemize}
 
 \textbf{Significance.}
 The project is a reproduction that both confirms and corrects. The original
 pipeline is shown to be reproducible, its central claim is supported by an
-independent statistical test, and its most persuasive evidence---the prospective
-bench test---is untouched by any re-analysis of the cross-validation. What the
+independent statistical test, and its most persuasive evidence, the prospective
+bench test, is untouched by any re-analysis of the cross-validation. What the
 re-evaluation supplies is a corrected estimate (accuracy close to 0.65 rather than
 0.71, with an honest interval), a precise account of where the optimism came from,
 and a practical conclusion for a laboratory: for molecules unlike the training

@@ -1,0 +1,234 @@
+220 files already present (12.8 GB); 297 to fetch with 6 parallel downloads
+1/297 fetched, 13.4/50.7 GB, 2 min
+  waiting/resuming updated_date=2026-10-12__part_0021.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0002.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0034.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0005.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0040.parquet URLError 0 MB kept
+6/297 fetched, 14.9/50.7 GB, 4 min
+  waiting/resuming updated_date=2026-10-12__part_0008.parquet URLError 0 MB kept
+11/297 fetched, 16.3/50.7 GB, 9 min
+  waiting/resuming updated_date=2026-10-12__part_0048.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0036.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0010.parquet URLError 0 MB kept
+16/297 fetched, 17.8/50.7 GB, 14 min
+  waiting/resuming updated_date=2026-10-12__part_0035.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0030.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0047.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0046.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0016.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0041.parquet URLError 0 MB kept
+21/297 fetched, 19.2/50.7 GB, 17 min
+  waiting/resuming updated_date=2026-10-12__part_0009.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0028.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0045.parquet URLError 0 MB kept
+26/297 fetched, 20.7/50.7 GB, 22 min
+  waiting/resuming updated_date=2026-10-12__part_0027.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0012.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0001.parquet URLError 0 MB kept
+31/297 fetched, 22.1/50.7 GB, 25 min
+  waiting/resuming updated_date=2026-10-12__part_0011.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0007.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0032.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-12__part_0003.parquet URLError 0 MB kept
+36/297 fetched, 23.6/50.7 GB, 29 min
+41/297 fetched, 25.0/50.7 GB, 34 min
+  waiting/resuming updated_date=2026-10-10__part_0020.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0080.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0034.parquet URLError 0 MB kept
+46/297 fetched, 26.3/50.7 GB, 38 min
+  waiting/resuming updated_date=2026-10-12__part_0017.parquet TimeoutError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0078.parquet TimeoutError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0036.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0052.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0046.parquet URLError 0 MB kept
+51/297 fetched, 27.5/50.7 GB, 45 min
+  waiting/resuming updated_date=2026-10-10__part_0030.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0091.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0086.parquet URLError 0 MB kept
+56/297 fetched, 28.4/50.7 GB, 49 min
+  waiting/resuming updated_date=2026-10-10__part_0048.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0074.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0062.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0070.parquet URLError 0 MB kept
+61/297 fetched, 29.3/50.7 GB, 54 min
+  waiting/resuming updated_date=2026-10-10__part_0068.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0097.parquet URLError 0 MB kept
+66/297 fetched, 30.2/50.7 GB, 66 min
+  waiting/resuming updated_date=2026-10-10__part_0002.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0084.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0014.parquet URLError 0 MB kept
+71/297 fetched, 31.2/50.7 GB, 71 min
+  waiting/resuming updated_date=2026-10-10__part_0082.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0028.parquet URLError 0 MB kept
+76/297 fetched, 32.1/50.7 GB, 71 min
+  waiting/resuming updated_date=2026-10-10__part_0072.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0064.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0012.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0022.parquet URLError 0 MB kept
+81/297 fetched, 33.0/50.7 GB, 76 min
+  waiting/resuming updated_date=2026-10-10__part_0060.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0004.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0032.parquet URLError 0 MB kept
+86/297 fetched, 33.9/50.7 GB, 80 min
+  waiting/resuming updated_date=2026-10-10__part_0040.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0056.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0095.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0066.parquet URLError 0 MB kept
+91/297 fetched, 34.8/50.7 GB, 83 min
+  waiting/resuming updated_date=2026-10-10__part_0058.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-11__part_0000.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0090.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-13__part_0009.parquet URLError 0 MB kept
+96/297 fetched, 35.7/50.7 GB, 86 min
+  waiting/resuming updated_date=2026-10-13__part_0003.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-06__part_0002.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-06__part_0004.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-06__part_0000.parquet URLError 0 MB kept
+101/297 fetched, 36.5/50.7 GB, 88 min
+  waiting/resuming updated_date=2026-10-13__part_0015.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-13__part_0017.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0067.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0060.parquet URLError 0 MB kept
+106/297 fetched, 37.1/50.7 GB, 90 min
+  waiting/resuming updated_date=2026-10-05__part_0088.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-13__part_0005.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0150.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0046.parquet URLError 0 MB kept
+111/297 fetched, 37.6/50.7 GB, 92 min
+  waiting/resuming updated_date=2026-10-05__part_0058.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-13__part_0013.parquet URLError 0 MB kept
+116/297 fetched, 38.2/50.7 GB, 93 min
+  waiting/resuming updated_date=2026-10-08__part_0000.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-13__part_0007.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-08__part_0001.parquet URLError 0 MB kept
+121/297 fetched, 38.7/50.7 GB, 94 min
+  waiting/resuming updated_date=2026-10-07__part_0002.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-07__part_0007.parquet URLError 0 MB kept
+126/297 fetched, 39.1/50.7 GB, 96 min
+131/297 fetched, 39.6/50.7 GB, 97 min
+  waiting/resuming updated_date=2026-10-07__part_0005.parquet URLError 0 MB kept
+136/297 fetched, 39.9/50.7 GB, 99 min
+141/297 fetched, 40.3/50.7 GB, 100 min
+  waiting/resuming updated_date=2026-10-05__part_0073.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0111.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0080.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0095.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0092.parquet URLError 0 MB kept
+146/297 fetched, 40.7/50.7 GB, 100 min
+  waiting/resuming updated_date=2026-10-05__part_0079.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0158.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0126.parquet URLError 0 MB kept
+151/297 fetched, 41.0/50.7 GB, 101 min
+  waiting/resuming updated_date=2026-10-05__part_0056.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0146.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0042.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0148.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0055.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0125.parquet URLError 0 MB kept
+156/297 fetched, 41.4/50.7 GB, 103 min
+  waiting/resuming updated_date=2026-10-05__part_0139.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0069.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0140.parquet URLError 0 MB kept
+161/297 fetched, 41.8/50.7 GB, 104 min  waiting/resuming
+ updated_date=2026-10-05__part_0077.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0093.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0138.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0121.parquet URLError 0 MB kept
+166/297 fetched, 42.1/50.7 GB, 105 min
+  waiting/resuming updated_date=2026-10-05__part_0096.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0128.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0149.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0076.parquet URLError 0 MB kept
+171/297 fetched, 42.5/50.7 GB, 106 min
+  waiting/resuming updated_date=2026-10-05__part_0064.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0153.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0131.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0102.parquet URLError 0 MB kept
+176/297 fetched, 42.8/50.7 GB, 108 min
+  waiting/resuming updated_date=2026-10-05__part_0072.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0070.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0122.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0097.parquet URLError 0 MB kept
+181/297 fetched, 43.2/50.7 GB, 109 min
+  waiting/resuming updated_date=2026-10-05__part_0101.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0141.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0085.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0130.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0133.parquet URLError 0 MB kept
+186/297 fetched, 43.6/50.7 GB, 110 min
+191/297 fetched, 43.9/50.7 GB, 111 min
+  waiting/resuming updated_date=2026-10-05__part_0157.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0116.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0050.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0120.parquet URLError 0 MB kept
+196/297 fetched, 44.3/50.7 GB, 112 min
+  waiting/resuming  waiting/resuming  updated_date=2026-10-05__part_0132.parquetupdated_date=2026-10-05__part_0065.parquet  URLErrorURLError  0 MB kept0 MB kept
+
+201/297 fetched, 44.6/50.7 GB, 113 min
+  waiting/resuming updated_date=2026-10-05__part_0115.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0094.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0119.parquet URLError 0 MB kept
+206/297 fetched, 45.0/50.7 GB, 114 min
+  waiting/resuming updated_date=2026-10-05__part_0100.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0082.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0112.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0155.parquet URLError 0 MB kept
+211/297 fetched, 45.4/50.7 GB, 115 min
+  waiting/resuming updated_date=2026-10-05__part_0057.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0154.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0135.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0084.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0053.parquet URLError 0 MB kept
+216/297 fetched, 45.7/50.7 GB, 116 min
+  waiting/resuming updated_date=2026-10-05__part_0143.parquet URLError 0 MB kept
+221/297 fetched, 46.1/50.7 GB, 117 min
+  waiting/resuming updated_date=2026-10-05__part_0145.parquet URLError 0 MB kept
+226/297 fetched, 46.4/50.7 GB, 117 min
+  waiting/resuming updated_date=2026-10-05__part_0118.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0052.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0090.parquet URLError 0 MB kept
+231/297 fetched, 46.8/50.7 GB, 118 min
+  waiting/resuming updated_date=2026-10-10__part_0059.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-11__part_0001.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0045.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0061.parquet URLError 0 MB kept
+236/297 fetched, 47.2/50.7 GB, 120 min
+  waiting/resuming updated_date=2026-10-10__part_0067.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0073.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0007.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0077.parquet URLError 0 MB kept
+241/297 fetched, 47.5/50.7 GB, 121 min
+  waiting/resuming updated_date=2026-10-10__part_0017.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0015.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0011.parquet URLError 0 MB kept
+246/297 fetched, 47.8/50.7 GB, 122 min
+  waiting/resuming updated_date=2026-10-10__part_0013.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0019.parquet URLError 0 MB kept
+251/297 fetched, 48.1/50.7 GB, 122 min
+  waiting/resuming updated_date=2026-10-10__part_0009.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0069.parquet URLError 0 MB kept
+256/297 fetched, 48.4/50.7 GB, 124 min
+  waiting/resuming updated_date=2026-10-10__part_0063.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0005.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0029.parquet URLError 0 MB kept
+261/297 fetched, 48.8/50.7 GB, 125 min
+  waiting/resuming updated_date=2026-10-10__part_0003.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-10__part_0065.parquet URLError 0 MB kept
+266/297 fetched, 49.1/50.7 GB, 126 min
+  waiting/resuming  waiting/resuming  updated_date=2026-10-10__part_0001.parquetupdated_date=2026-10-10__part_0031.parquet  URLErrorURLError  0 MB kept0 MB kept
+
+  waiting/resuming updated_date=2026-10-10__part_0025.parquet URLError 0 MB kept
+271/297 fetched, 49.4/50.7 GB, 126 min
+  waiting/resuming updated_date=2026-10-10__part_0094.parquet URLError 0 MB kept
+276/297 fetched, 49.7/50.7 GB, 127 min
+  waiting/resuming updated_date=2026-10-06__part_0005.parquet URLError 0 MB kept
+281/297 fetched, 50.0/50.7 GB, 128 min
+  waiting/resuming updated_date=2026-10-06__part_0001.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-06__part_0003.parquet URLError 0 MB kept
+  waiting/resuming updated_date=2026-10-05__part_0114.parquet URLError 0 MB kept
+286/297 fetched, 50.3/50.7 GB, 129 min
+291/297 fetched, 50.5/50.7 GB, 130 min
+  waiting/resuming updated_date=2026-10-05__part_0089.parquet URLError 0 MB kept
+296/297 fetched, 50.6/50.7 GB, 130 min
+done authors 50.7 GB

@@ -1,0 +1,39 @@
+{
+ "pca": {
+  "explained": [
+   0.380441982988603,
+   0.17127128118563528,
+   0.08542760027128225,
+   0.055525236868289946,
+   0.0453757005984207,
+   0.043159835390104574,
+   0.03706894768083118,
+   0.03200484233232417
+  ],
+  "n_components_80pct": 7
+ },
+ "timeseries": {
+  "quality (top-10% share)": 0.19188390086971516,
+  "output volume (log)": 0.5674347647467535,
+  "price": -0.00296394702301907,
+  "forecast": {
+   "coef_level": 0.8843520656371169,
+   "coef_trend": 0.2096550155815991,
+   "coef_logP": 0.0008510088651055014,
+   "intercept": 0.006779260274123761,
+   "oos_r2_vs_random_walk": 0.09275190539355016,
+   "oos_rank_corr_of_predicted_change": 0.35490563549899273
+  }
+ },
+ "svs_weights": {
+  "field_quality": 0.3,
+  "field_depth": 0.15,
+  "soft_matter_quality": 0.1,
+  "under_hype": 0.08,
+  "materials_under_hype": 0.12,
+  "expected_rerating": 0.1,
+  "research_intensity": 0.1,
+  "openness_to_intl": 0.05
+ },
+ "screen_n": 137
+}

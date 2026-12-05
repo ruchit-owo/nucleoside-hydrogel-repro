@@ -57,8 +57,13 @@ def main() -> int:
         Xtr_full = Xtr_full.drop(columns=["Hydrogel-forming ability"])
     Xtr = Xtr_full.loc[y.index, desc24]
 
-    # candidate pool
-    Xpc = pd.read_csv(UP / "X_test_data.csv").set_index("cid")[desc24]
+    # candidate pool.
+    # NB: X_test_ORIGINAL_data.csv holds the RAW descriptors; X_test_data.csv is
+    # a pre-scaled matrix. Since `scaler` below is fit on raw training data, the
+    # candidates must also be raw, otherwise they are double-scaled (which
+    # inflates leverage to ~178 and drops paper-probability agreement to r=0.62;
+    # the raw file restores r=0.91). See BUGS.md C-01.
+    Xpc = pd.read_csv(UP / "X_test_original_data.csv").set_index("cid")[desc24]
     pc = pd.read_csv(UP / "Pubchem_data_clearn.csv").drop_duplicates("cid").set_index("cid")
     Xpc = Xpc.loc[Xpc.index.isin(pc.index)]
     print(f"candidate molecules: {len(Xpc)}")
@@ -69,10 +74,11 @@ def main() -> int:
     clf.fit(scaler.transform(Xtr.values), y.values)
     p_raw = clf.predict_proba(scaler.transform(Xpc.values))[:, 1]
 
-    # isotonic recalibration on honest OOF probabilities
-    oof = honest.nested_cv(Xtr_full.loc[y.index, :], y, leak_k=0, outer_repeats=10,
-                           tune=False, fixed_C=0.03)
-    oof_p = np.nanmean(oof["prob_by_mol"], axis=1)
+    # Isotonic recalibration on the SAME model's leak-free out-of-fold
+    # probabilities (fixed 24 descriptors + StandardScaler + LR(0.03)). Fitting on
+    # the nested-CV pipeline's OOF instead would calibrate this model with a
+    # different model's scores on a much narrower support (see BUGS.md C-02).
+    oof_p = honest.fixed_model_oof(Xtr, y, fixed_C=0.03)
     iso = IsotonicRegression(out_of_bounds="clip").fit(oof_p, y.values)
     p_cal = iso.predict(p_raw)
 
@@ -100,13 +106,14 @@ def main() -> int:
         tr_loo.append(1 - max(DataStructs.BulkTanimotoSimilarity(f, others)))
     novelty_cut = float(np.quantile(tr_loo, 0.90))
 
-    # Formal (strict) applicability domain: essentially nothing over PubChem
-    # passes both criteria, which is itself the AD finding for this model.
+    # Formal (strict) applicability domain: only a minority of the pool (~9%)
+    # passes both criteria; most of PubChem is extrapolation for this model,
+    # which is itself the AD finding.
     in_domain_strict = (lev <= lev_star) & (novelty <= novelty_cut)
 
     # Relative domain proximity: rank each molecule by how close it is to the
     # training set compared with the rest of the pool. This gives a usable,
-    # graded notion ("least-extrapolated") even though all are formally OOD.
+    # graded notion ("least-extrapolated") that ranks the mostly-OOD pool.
     nov_pct = pd.Series(novelty, index=Xpc.index).rank(pct=True)      # 0 = closest
     lev_pct = pd.Series(lev, index=Xpc.index).rank(pct=True)
     domain_proximity = 1 - 0.5 * (nov_pct.values + lev_pct.values)     # 1 = closest
@@ -144,22 +151,33 @@ def main() -> int:
     sd7 = sd7.rename(columns={sd7.columns[0]: "cid",
                               sd7.columns[2]: "paper_p_gel"})[["cid", "paper_p_gel"]]
     merged = scr.merge(sd7, on="cid", how="inner")
-    paper_top = set(merged.nlargest(int(0.1 * len(merged)), "paper_p_gel")["cid"])
-    our_top = set(merged.nlargest(int(0.1 * len(merged)), "p_gel_cal")["cid"])
-    overlap = len(paper_top & our_top) / len(paper_top)
-    our_top_indomain = merged[merged["cid"].isin(our_top)]["in_domain_strict"].mean()
+    k = int(0.1 * len(merged))
+    paper_top = set(merged.nlargest(k, "paper_p_gel")["cid"])
+    prob_top = set(merged.nlargest(k, "p_gel_cal")["cid"])
+    comp_top = set(merged.nlargest(k, "screen_score")["cid"])
+    # Recalibration is monotone, so ranking by probability barely moves the paper's
+    # list; the composite (probability x domain proximity) is what re-ranks.
+    overlap_prob = len(paper_top & prob_top) / len(paper_top)
+    overlap_comp = len(paper_top & comp_top) / len(paper_top)
+    our_top_indomain = merged[merged["cid"].isin(comp_top)]["in_domain_strict"].mean()
 
     print(f"\nAD summary of the full pool:")
     print(f"  formally in-domain: {in_domain_strict.mean():.1%}   "
           f"(leverage<= {lev_star:.2f} AND novelty<= {novelty_cut:.2f})")
     print(f"  median novelty {np.nanmedian(novelty):.2f}   median leverage {np.median(lev):.0f}")
-    print(f"  -> essentially the entire PubChem screen is extrapolation.")
+    print(f"  within leverage domain (h<= h*): {(lev <= lev_star).mean():.1%}   "
+          f"below novelty cut: {(novelty <= novelty_cut).mean():.1%}")
+    print(f"  -> most of the screen is extrapolation, but a minority "
+          f"({in_domain_strict.mean():.0%}) sits inside the training domain.")
     print(f"\nranked shortlist (best p_gel x domain-proximity trade-off): {len(shortlist)}")
     print(shortlist[["cid", "nucleoside_type", "p_gel_cal", "novelty", "leverage", "screen_score"]].head(12).to_string(index=False))
     print(f"\ndo-not-trust (high p, most-extrapolated): {len(dnt)}; top novelty {dnt['novelty'].max():.2f}")
     print(f"\nvs paper Supplementary Data 7:")
-    print(f"  top-10% overlap with paper: {overlap:.1%}")
-    print(f"  of OUR top-10%, fraction formally in-domain: {our_top_indomain:.1%}")
+    print(f"  top-10% overlap, recalibrated probability: {overlap_prob:.1%}  "
+          f"(monotone recalibration ~preserves the paper's ordering)")
+    print(f"  top-10% overlap, composite (prob x domain): {overlap_comp:.1%}  "
+          f"(the AD layer is what re-ranks)")
+    print(f"  of OUR composite top-10%, fraction formally in-domain: {our_top_indomain:.1%}")
     print("\nwrote screen_shortlist.csv, screen_do_not_trust.csv, screen_full.csv")
     return 0
 

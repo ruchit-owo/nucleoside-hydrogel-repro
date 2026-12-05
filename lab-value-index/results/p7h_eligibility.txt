@@ -1,0 +1,145 @@
+P7h  eligibility over all 370 shortlisted labs
+==============================================================================
+
+The question: can this lab host an external undergraduate who needs a visa? P7b read
+40 finalists by hand and found that this single page beats the whole mentorship
+rubric - the labs ranked 1st and 3rd of 40 refuse in writing. This pass asks the same
+question of every shortlisted lab, by rule rather than by eye.
+
+0. COVERAGE - the binding constraint, reported before any verdict
+------------------------------------------------------------------------------
+A lab can only be read if a URL for it exists in a keyless, structured source. Two
+were used: the researcher's own ORCID record (researcher-urls) and Wikidata's
+official-website property matched on ORCID. Scraping a search engine was tried first
+and the engine answers with a bot challenge, which is not something to work around,
+and guessing institutional URL patterns would invent a source.
+
+  of the 370 shortlisted labs:
+    127 declare a fetchable page of their own (34%)
+        from orcid      115
+        from wikidata    12
+    243 declare nothing fetchable - no URL at all, or only a profile database
+
+  a page was actually fetched and read for 105 labs (28% of the shortlist)
+  robots.txt was honoured per host; 22 of the 127 labs with a URL served no readable
+  page: a dead address, a redirect to a login, a PDF, or a site whose text is built
+  by JavaScript after load, which a fetch never sees
+
+  by country (shortlisted / read), the ten largest:
+    US   117 /  43
+    IN    55 /  10
+    HK    30 /   9
+    KR    18 /   5
+    DE    18 /   3
+    TW    14 /   1
+    SG    14 /   4
+    GB    12 /   4
+    CH    12 /   3
+    NL    10 /   5
+
+  Coverage is the finding here, not a nuisance: most of the shortlist publishes no
+  machine-findable address of its own, so neither a rule nor a reader can reach it
+  without a search engine. P7b found the same thing from the other side - 8 of 40
+  finalists have no page at the institution the shortlist assigns them at all.
+
+1. THE RULES AGAINST THE EYE - what the automatic verdict is worth
+------------------------------------------------------------------------------
+P7b's pages were run back through the same rules, so this compares the rules with
+a person's reading of the SAME page - not with a different page.
+
+  rows = read by a person (P7b), columns = the rules (p7g); 22 labs
+    auto_eligibility  closed  open  silent
+    hand                                  
+    closed                 2     0       0
+    open                   0     2       7
+    silent                 0     1      10
+
+  agreement 14 of 22 (64%)
+  refusals: 2 of 2 found, 0 false refusals
+  openings: 2 of 9 found, 1 the rules called open that a person did not
+  (4 further labs had a readable page but no hand verdict; they are left out
+  of this table, since a missing verdict proves nothing either way)
+
+  So the rules are a REFUSAL detector, not an opening detector. They caught
+  every refusal a person found and invented none, and missed most of the
+  openings, because an opening is usually a programme, an email address or a
+  past intern on a page - not a sentence saying so.
+
+  One caveat that has to be stated plainly: these same 22 labs are where the
+  rules were FIXED. Three errors found here produced three rules - 'b.e.' was
+  matching the word 'be' and flagged two labs closed on 'cannot be formulated'
+  and 'cannot be found'; a 404 page counted as a refusal; and a department's
+  or a university's own intake sentence counted as the lab's. So this table is
+  in-sample and is a ceiling, not an estimate. The honest reading is the
+  direction - refusals are findable by rule, openings are not - rather than
+  the percentage.
+
+2. VERDICTS over the labs a page could be read for
+------------------------------------------------------------------------------
+    silent      95
+    open         8
+    closed       2
+
+  closed: mean pitch score 90.0, best pitch rank 1 of 370
+  open: mean pitch score 60.2, best pitch rank 17 of 370
+
+  of the 50 highest-pitch shortlisted labs: 16 read, 2 flagged closed by the rules,
+  32 with no findable URL at all
+
+3. THE SENTENCES, for the labs the rules flagged either way
+------------------------------------------------------------------------------
+Quoted from each lab's own public page on the date below. A quoted statement of who a
+lab can host is a fact about its intake, not a judgement about a person: see this
+script's docstring for why these are named here and the 370-row table is not.
+
+  FLAGGED CLOSED - check each by eye before dropping it (2)
+    - Siddhant Kumar (Delft University of Technology), pitch rank 1
+      "Unfortunately, we are unable to offer visa sponsorship for visiting students or interns."
+      https://www.mech-mat.com/join-us
+    - Artur M. Schweidtmann (Delft University of Technology), pitch rank 3
+      "We cannot host undergraduate students from other universities at the moment."
+      https://www.pi-research.org/join-us/
+
+  FLAGGED OPEN - a stated route for an undergraduate or intern (8)
+    - Amir Barati Farimani (Carnegie Mellon University), pitch rank 17
+      "Undergrad research is highly valued in our group and we are actively looking for motivated students to join our lab."
+      https://sites.google.com/view/barati/positions
+    - Lining Yao (Carnegie Mellon University), pitch rank 70
+      "We are interested in hosting visiting scholars, research associates and student interns across disciplines, both domestically and internationally."
+      https://morphingmatter.org/opportunities
+    - Evan Spruijt (Radboud University Nijmegen), pitch rank 130
+      "Are you completing your BSc or MSc at another university or HBO and are you interested in doing an internship in our group?"
+      https://spruijtlab.com/join-us/internships/
+    - Priya R. Banerjee (University at Buffalo, State University of New York), pitch rank 142
+      [a trainee's own testimonial on the group's people page, not a
+       statement of intake - the rule fired on it, the eye would not]
+      https://www.banerjeelab.org/people
+    - Jie Yin (North Carolina State University), pitch rank 177
+      "We are recruiting undergraduate researchers and Ph.D."
+      https://jieyin.wordpress.ncsu.edu/opening/
+    - Adam W. Feinberg (Carnegie Mellon University), pitch rank 222
+      "There is currently a waiting list for undergraduate students interested in working in the Regenerative Biomaterials and Therapeutics Group."
+      https://regenerativebiomaterials.com/wordpress/?page_id=577
+    - Chaoliang Tan (City University of Hong Kong), pitch rank 323
+      "Our group welcomes Visiting Scholars/Exchange Students and highly self-motivated Undergraduate Students with similar research interests to join us."
+      https://tanchaoliangcityu.wixsite.com/website/opportunities
+    - Michael J. Mitchell (Abramson Cancer Center), pitch rank 330
+      "We have openings available for postdoctoral fellows, graduate students, undergraduate students, and research technicians."
+      https://mitchell-lab.engineering.upenn.edu/positions/
+
+    Two of these are not routes on a second look: one is a former student's
+    testimonial on a people page, and one says there is a waiting list. Six
+    of eight stand up, which is the same lesson as section 1 - open the page.
+
+LIMITS
+------------------------------------------------------------------------------
+- The verdict is keyword rules over a page's sentences, not reading. Section 1 says
+  how far that agrees with a person on the same pages; nothing here is acted on
+  without opening the page.
+- 'silent' means no sentence about undergraduates, interns, visiting students or
+  visas was found on the pages read. It is not a refusal, and on a JavaScript-rendered
+  site it may mean the text never reached this script at all.
+- Coverage is 28% of the shortlist. The two thirds with no findable URL are not
+  'silent' and not 'closed': they are unread.
+- Where P7b read a lab by hand, the hand verdict is the one the screener shows.
+- A snapshot of pages as they stood when the pass ran. Intake sentences change.

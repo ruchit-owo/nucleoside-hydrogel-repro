@@ -1,0 +1,13 @@
+pool: 8781 PIs (6325 with >= 10 papers)
+retractions: 7887 PIs, 80 batches
+independence: 2000 PIs, 282 list calls (+ partner look-ups)
+current-lab recount: 368 moved PIs
+same-institution citations: 8781 PIs to go
+  1/8781 (0 min, 1710 calls left)
+  251/8781 (4 min, 1460 calls left)
+  501/8781 (7 min, 1210 calls left)
+  751/8781 (11 min, 960 calls left)
+  1001/8781 (15 min, 710 calls left)
+  1251/8781 (19 min, 460 calls left)
+  1501/8781 (23 min, 210 calls left)
+budget reserve reached (40 calls left); rerun after 00:05 UTC to continue

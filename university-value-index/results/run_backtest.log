@@ -1,0 +1,193 @@
+
+=== Information coefficient (Spearman) of each signal vs 3-year forward price return, by formation year ===
+T0            2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   mean_IC  hit_years
+signal                                                                                                       
+P_growth       NaN    NaN  0.043  0.248  0.229  0.215  0.193  0.054  0.014  0.028  0.118  0.126889   0.818182
+VG_mkt       0.134  0.120  0.023 -0.012  0.057  0.066  0.089  0.224  0.213  0.185  0.073  0.106545   0.909091
+P_scale      0.014  0.032  0.116  0.107  0.046  0.053  0.117  0.137  0.145  0.157  0.119  0.094818   1.000000
+P_resources -0.067  0.009  0.101  0.017  0.015 -0.032  0.026  0.164  0.196  0.191  0.036  0.059636   0.818182
+P_macro      0.039  0.019  0.186  0.017 -0.009  0.058  0.068  0.013  0.120  0.093  0.049  0.059364   0.909091
+VG_stu       0.027  0.070 -0.048 -0.050  0.019  0.041  0.055  0.188  0.169  0.134  0.036  0.058273   0.818182
+VG_draft     0.141  0.092 -0.053 -0.043 -0.008  0.007  0.046  0.125  0.119  0.049  0.038  0.046636   0.727273
+contrarian   0.111  0.015 -0.027  0.013  0.087  0.054 -0.019  0.049  0.047  0.032  0.022  0.034909   0.818182
+P_talent    -0.045 -0.016 -0.005 -0.011 -0.042 -0.037  0.029  0.063  0.054  0.050  0.034  0.006727   0.454545
+mom_price3     NaN    NaN  0.009  0.018 -0.072 -0.057  0.025 -0.014 -0.005  0.028 -0.014 -0.009111   0.363636
+P_outcomes  -0.087 -0.060  0.004  0.002 -0.066 -0.067 -0.007  0.015  0.014  0.039 -0.001 -0.019455   0.454545
+P_quality   -0.003  0.010 -0.092 -0.049 -0.128 -0.048  0.061 -0.051 -0.049 -0.084 -0.003 -0.039636   0.181818
+P_network    0.117  0.125 -0.076 -0.159 -0.171 -0.140 -0.042 -0.095 -0.098 -0.129 -0.111 -0.070818   0.181818
+
+=== The 2019 test: signals formed with 2019 data, outcome = price change 2020 -> 2026 ===
+                n     IC      p  IC_rep_only  IC_fund  Q5_minus_Q1  t_beyond_price
+signal                                                                            
+VG_draft     1184  0.093  0.001        0.121   -0.164        0.109           3.788
+VG_mkt       1184  0.170  0.000        0.176   -0.127        0.213           7.383
+VG_stu       1184  0.113  0.000        0.108   -0.136        0.162           4.819
+contrarian   1184  0.045  0.125        0.046    0.213        0.113             NaN
+mom_price3    852  0.031  0.367       -0.030    0.296        0.000          -0.538
+P_quality    1184 -0.042  0.145       -0.040   -0.253       -0.067           1.435
+P_growth     1184  0.083  0.004        0.107    0.264        0.078           0.859
+P_scale      1184  0.178  0.000        0.141   -0.159        0.151          13.297
+P_talent     1184  0.050  0.085        0.061   -0.266        0.021           6.191
+P_resources  1184  0.127  0.000        0.107   -0.181        0.099           7.876
+P_network    1184 -0.136  0.000       -0.048   -0.306       -0.149          -3.606
+P_outcomes   1184  0.010  0.720        0.013   -0.287       -0.011           3.315
+P_macro      1154  0.061  0.039       -0.040   -0.048       -0.007           4.461
+
+=== Robustness: mean 3y IC against different definitions of price (THE+reputation, reputation-heavy pillars only, QS rank) ===
+                IC  IC_rep_only  IC_qs  IC_fund
+signal                                         
+P_growth     0.127        0.116  0.193    0.198
+VG_mkt       0.106        0.084  0.000   -0.078
+P_scale      0.095        0.063  0.008   -0.042
+P_resources  0.060        0.054 -0.024   -0.069
+P_macro      0.059        0.029 -0.004   -0.017
+VG_stu       0.058        0.054  0.000   -0.116
+VG_draft     0.047        0.053 -0.044   -0.152
+contrarian   0.035        0.031  0.039    0.080
+P_talent     0.007        0.009 -0.083   -0.133
+mom_price3  -0.009       -0.020  0.075    0.145
+P_outcomes  -0.020       -0.016 -0.079   -0.140
+P_quality   -0.040       -0.028 -0.049   -0.175
+P_network   -0.071       -0.030 -0.094   -0.168
+
+undervalued in 2019 (top 600 by price): mean return +0.051, share that rose 53%, median THE-cohort rank 252 -> 220
+                                          name       country  price_rank  fair_rank_mkt  VG_mkt  rank_base  rank_end     R  R_fund
+                           University of Basel   Switzerland       160.0           27.0    0.88       89.0     110.0 -0.04   -0.25
+King Fahd University of Petroleum and Minerals  Saudi Arabia       577.0          220.0    0.82      468.0     174.0  0.86    0.86
+                          University of Geneva   Switzerland       174.0           43.0    0.73      145.0     163.0 -0.05   -0.12
+                            Radboud University   Netherlands       216.0           64.0    0.69      132.0     160.0 -0.08   -0.17
+                            Harvard University United States         5.0            1.0    0.66        3.0       6.0 -0.48   -0.34
+                         Vanderbilt University United States       184.0           57.0    0.64      108.0      92.0  0.06   -0.41
+                      University of Copenhagen       Denmark        93.0           25.0    0.61       81.0      81.0  0.05   -0.18
+              Claude Bernard Lyon 1 University        France       508.0          250.0    0.59      532.0     620.0 -0.27   -0.51
+                 Graz University of Technology       Austria       592.0          314.0    0.59      512.0     381.0  0.45   -0.97
+               Dalian University of Technology         China       597.0          320.0    0.59      630.0     332.0  0.57    0.41
+              Rensselaer Polytechnic Institute United States       429.0          199.0    0.58      486.0     558.0 -0.16   -0.39
+                           Brandeis University United States       415.0          202.0    0.55      235.0     468.0 -0.32   -1.10
+
+overvalued in 2019 (top 600 by price): mean return -0.167, share that rose 30%, median THE-cohort rank 438 -> 578
+                                            name        country  price_rank  fair_rank_mkt  VG_mkt  rank_base  rank_end     R  R_fund
+        Bauman Moscow State Technical University         Russia       489.0         1166.0   -1.59      448.0     544.0  0.32    0.86
+          Université Paris I - Panthéon-Sorbonne         France       279.0          920.0   -1.34      667.0     704.0 -0.25   -0.19
+                               Howard University  United States       327.0          967.0   -1.33      219.0     826.0 -0.86   -0.31
+                                  HSE University         Russia       252.0          802.0   -1.16      280.0     573.0 -0.50    0.01
+            al-Farabi Kazakh National University     Kazakhstan       599.0         1103.0   -1.14      961.0     998.0 -0.06    1.53
+                            University of Passau        Germany       238.0          745.0   -1.09      300.0     571.0 -0.53   -0.47
+                  Humboldt-Universität zu Berlin        Germany        61.0          321.0   -0.99       79.0      91.0 -0.16    0.22
+                       Oxford Brookes University United Kingdom       388.0          841.0   -0.91      566.0     670.0 -0.20   -0.01
+London School of Economics and Political Science United Kingdom        30.0          178.0   -0.91       27.0      47.0 -0.28   -0.48
+                    Nova Southeastern University  United States       503.0          945.0   -0.89      278.0     896.0 -0.86    0.02
+                Pontificia Universidad Javeriana       Colombia       579.0          991.0   -0.85      409.0    1175.0 -0.71   -0.30
+                    Novosibirsk State University         Russia       297.5          700.0   -0.84      611.0     978.0 -0.74   -0.35
+
+=== Bias audit of the 2019 calls: average signal vs average realised return, by region ===
+                        n  mean_VG  mean_return  mean_fund_return  macro  growth
+region                                                                          
+China                  64    0.268        0.336             0.552  0.678   0.788
+India                  37   -0.194        0.150            -0.001  0.423   0.590
+Middle East           108   -0.046        0.131             0.355  0.552   0.548
+Continental Europe    308    0.098        0.008            -0.086  0.473   0.428
+East Asia (ex-China)  150   -0.033       -0.045            -0.123  0.510   0.367
+Rest of world         203   -0.155       -0.078            -0.024  0.295   0.635
+Anglo (ex-US)         171   -0.024       -0.113             0.056  0.552   0.520
+USA                   143    0.032       -0.123            -0.487  0.693   0.349
+
+=== Does the signal work in every price tier? (2019 formation, 6y) ===
+                 n  IC_VG_mkt  IC_contrarian  mean_return
+size_bucket                                              
+top 100       96.0      0.018          0.005       -0.009
+101-300      191.0      0.089         -0.087       -0.031
+301-700      367.0      0.224          0.054       -0.013
+700+         530.0      0.201          0.216       -0.008
+
+=== Tuned weights learned from pre-2019 outcomes (standardised ridge coefficients; + raises expected re-rating) ===
+            ridge_coef_trained_to_2019  gbm_perm_importance_on_2019_test
+p_the                           -0.128                             0.199
+f_s_ptop10                       0.061                             0.024
+f_s_p                            0.053                             0.100
+p_rep                           -0.042                            -0.001
+f_m_rd                           0.036                             0.014
+f_t_hici                        -0.034                            -0.003
+f_n_int                          0.033                             0.010
+f_q_mncs                         0.032                             0.021
+f_t_award                        0.030                             0.007
+f_q_pp1                          0.025                             0.014
+f_n_ind                         -0.024                             0.013
+f_t_fac                         -0.022                             0.000
+f_o_edu                         -0.022                             0.001
+f_o_emp                          0.022                             0.003
+MPS_z                            0.021                             0.009
+f_t_pcp                          0.017                            -0.001
+f_m_gdp                          0.015                             0.140
+VG_stu                          -0.012                            -0.002
+
+=== Out-of-sample test of the tuned models (trained only on outcomes known by 2019) ===
+               model               test    n    IC  Q5_minus_Q1  t_beyond_price
+               ridge 2019 formation, 3y 1216 0.281        0.216          11.246
+         elastic_net 2019 formation, 3y 1216 0.317        0.242          12.788
+       random_forest 2019 formation, 3y 1216 0.185        0.162           7.732
+                 gbm 2019 formation, 3y 1216 0.266        0.201           9.959
+            ensemble 2019 formation, 3y 1216 0.312        0.265          12.707
+    baseline: VG_mkt 2019 formation, 3y 1216 0.224        0.192           8.683
+  baseline: VG_draft 2019 formation, 3y 1216 0.125        0.108           5.098
+baseline: contrarian 2019 formation, 3y 1216 0.049        0.065             NaN
+               ridge 2019 formation, 6y 1184 0.364        0.363          14.348
+         elastic_net 2019 formation, 6y 1184 0.388        0.395          15.513
+       random_forest 2019 formation, 6y 1184 0.252        0.240           8.946
+                 gbm 2019 formation, 6y 1184 0.348        0.346          12.630
+            ensemble 2019 formation, 6y 1184 0.408        0.419          15.858
+    baseline: VG_mkt 2019 formation, 6y 1184 0.170        0.213           7.383
+  baseline: VG_draft 2019 formation, 6y 1184 0.093        0.109           3.788
+baseline: contrarian 2019 formation, 6y 1184 0.045        0.113             NaN
+
+=== Regional bias before / after tuning (prediction minus outcome, both as z-scores; 0 = unbiased) ===
+                        n  pred_untuned  pred_tuned  realised  err_untuned  err_tuned
+region                                                                               
+Anglo (ex-US)         171        -0.098       0.131    -0.305        0.207      0.436
+China                  64         0.662       1.134     1.048       -0.386      0.086
+Continental Europe    308         0.229      -0.001     0.084        0.144     -0.085
+East Asia (ex-China)  150        -0.096      -0.305    -0.076       -0.019     -0.228
+India                  37        -0.379       0.159     0.400       -0.779     -0.241
+Middle East           108        -0.119       0.398     0.375       -0.494      0.023
+Rest of world         203        -0.310      -0.148    -0.180       -0.129      0.033
+USA                   143         0.056      -0.475    -0.337        0.393     -0.138
+
+=== Walk-forward IC (3y horizon; each year trained only on earlier, completed outcomes) ===
+       n_train    n_test  ridge  elastic_net  random_forest    gbm  ensemble  VG_mkt  VG_draft  contrarian
+T0                                                                                                        
+2016   367.000   886.000  0.062        0.047         -0.026 -0.012     0.023   0.057    -0.008       0.087
+2017   732.000   993.000  0.168        0.164          0.061 -0.011     0.129   0.066     0.007       0.054
+2018  1119.000  1105.000  0.145        0.145          0.050 -0.001     0.109   0.089     0.046      -0.019
+2019  1862.000  1216.000  0.281        0.317          0.185  0.266     0.312   0.224     0.125       0.049
+2020  2748.000  1305.000  0.312        0.325          0.257  0.258     0.335   0.213     0.119       0.047
+2021  3741.000  1402.000  0.285        0.274          0.226  0.255     0.289   0.185     0.049       0.032
+2022  4846.000  1468.000  0.264        0.276          0.250  0.239     0.280   0.073     0.038       0.022
+mean  2202.143  1196.429  0.217        0.221          0.143  0.142     0.211   0.129     0.054       0.039
+
+=== Pillar weights learned from all completed 3-year windows (Fama-MacBeth style: mean of yearly fits) ===
+             weight_all_years  mean_yearly  sd_yearly  share_years_same_sign  t_stat
+P_quality              -0.023       -0.016      0.022                  0.909  -2.371
+P_scale                 0.073        0.061      0.038                  1.000   5.266
+P_growth                0.023        0.020      0.015                  1.000   4.414
+P_talent                0.003        0.001      0.012                  0.455   0.139
+P_resources             0.016        0.014      0.037                  0.455   1.225
+P_network              -0.008       -0.002      0.029                  0.818  -0.271
+P_outcomes             -0.021       -0.015      0.014                  0.909  -3.598
+P_macro                 0.020        0.019      0.013                  1.000   4.872
+MPS_z                  -0.046       -0.045      0.057                  0.818  -2.643
+mom_price3             -0.007       -0.006      0.006                  0.818  -3.305
+VG_mkt                  0.014        0.014      0.017                  0.909   2.701
+
+live model trained on 10237 university-windows; top ridge weights:
+p_the          -0.133
+f_s_ptop10      0.067
+f_m_gdp         0.029
+f_n_int         0.026
+f_s_p           0.024
+f_g_ptop10      0.023
+f_r_industry    0.022
+f_t_pcp         0.019
+f_t_award       0.019
+f_q_pp1         0.018
+f_g_pp10       -0.016
+MPS_z          -0.016

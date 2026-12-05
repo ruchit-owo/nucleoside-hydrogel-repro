@@ -1,0 +1,164 @@
+name,country,price_rank,fair_rank_mkt,wiki_views_recent,attention_rank,fair_rank_in_covered,quiet_ratio
+Ecole Polytechnique Fédérale de Lausanne,Switzerland,35.0,14.0,7054.91,85.0,14.0,6.07
+California Institute of Technology,United States,12.0,6.0,28845.61,31.0,6.0,5.17
+Imperial College London,United Kingdom,6.0,9.0,20026.87,44.0,9.0,4.89
+University of Copenhagen,Denmark,93.0,23.0,4979.48,100.0,23.0,4.35
+Katholieke Universiteit Leuven,Belgium,58.0,33.0,1071.65,136.0,32.0,4.25
+Université PSL,France,46.5,39.0,281.26,148.0,38.0,3.89
+The University of Tokyo,Japan,19.0,16.0,12894.13,61.0,16.0,3.81
+National University of Singapore,Singapore,14.0,18.0,12064.13,66.0,18.0,3.67
+Technical University of Munich,Germany,24.0,44.0,142.48,156.0,43.0,3.63
+ETH Zürich,Switzerland,13.0,13.0,18911.04,47.0,13.0,3.62
+Karolinska Institutet,Sweden,60.0,42.0,830.87,139.0,41.0,3.39
+Université Paris-Saclay (EPE),France,65.0,45.0,285.26,147.0,44.0,3.34
+Shanghai Jiao Tong University,China,32.0,30.0,5687.22,96.0,29.0,3.31
+Ludwig-Maximilians-Universität München,Germany,43.0,28.0,6820.35,86.0,27.0,3.19
+Aarhus University,Denmark,113.0,36.0,3678.35,110.0,35.0,3.14
+Stanford University,United States,4.0,1.0,80171.65,3.0,1.0,3.0
+Peking University,China,10.0,20.0,14805.0,55.0,20.0,2.75
+Kyoto University,Japan,39.0,38.0,4864.87,101.0,37.0,2.73
+University of Geneva,Switzerland,172.0,46.0,3493.35,113.0,45.0,2.51
+Tsinghua University,China,7.5,15.0,25001.78,37.0,15.0,2.47
+Johns Hopkins University,United States,28.0,11.0,32016.17,27.0,11.0,2.45
+Seoul National University,South Korea,33.0,32.0,10425.78,71.0,31.0,2.29
+Fudan University,China,30.0,48.0,5820.3,95.0,47.0,2.02
+Massachusetts Institute of Technology,United States,1.5,4.0,62243.52,8.0,4.0,2.0
+University of Cambridge,United Kingdom,3.0,5.0,59107.04,10.0,5.0,2.0
+Institut Polytechnique de Paris (EPE),France,63.0,75.0,1690.13,128.0,65.0,1.97
+Heidelberg University,Germany,66.0,41.0,9265.0,77.0,40.0,1.92
+Wageningen University & Research,Netherlands,123.0,96.0,231.26,152.0,79.0,1.92
+Université de Paris-Cité (EPE),France,270.0,105.0,86.61,158.0,84.0,1.88
+University of Science and Technology of China,China,94.0,63.0,3915.65,108.0,58.0,1.86
+"University of Illinois, Urbana-Champaign",United States,52.0,73.0,3211.96,116.0,63.0,1.84
+University of Queensland,Australia,62.0,50.0,6251.04,90.0,49.0,1.84
+"University of California, San Diego",United States,54.0,31.0,16064.87,53.0,30.0,1.77
+Nanyang Technological University,Singapore,23.0,47.0,7901.48,80.0,46.0,1.74
+University of Groningen,Netherlands,124.0,72.0,3991.0,106.0,62.0,1.71
+Delft University of Technology,Netherlands,49.0,55.0,6399.52,89.0,53.0,1.68
+Ghent University,Belgium,116.0,76.0,3851.52,109.0,66.0,1.65
+Zhejiang University,China,36.0,49.0,8461.7,79.0,48.0,1.65
+Uppsala University,Sweden,109.0,51.0,7600.26,81.0,50.0,1.62
+University of Hong Kong,China,29.0,53.0,7376.43,84.0,52.0,1.62
+Osaka University,Japan,80.0,101.0,1235.13,132.0,82.0,1.61
+Princeton University,United States,9.0,7.0,58496.35,11.0,7.0,1.57
+University of Toronto,Canada,22.0,29.0,20192.04,43.0,28.0,1.54
+Duke University,United States,44.0,10.0,47125.91,15.0,10.0,1.5
+University of New South Wales,Australia,56.0,57.0,8583.35,78.0,54.0,1.44
+Australian National University,Australia,57.0,74.0,6199.87,92.0,64.0,1.44
+National Taiwan University,Taiwan,69.0,84.0,4854.39,102.0,72.0,1.42
+University of Helsinki,Finland,117.0,99.0,4279.26,105.0,80.0,1.31
+Pohang University of Science and Technology,South Korea,108.0,173.0,1175.22,135.0,105.0,1.29
+Nanjing University,China,68.0,114.0,3462.87,114.0,89.0,1.28
+Korea Advanced Institute of Science and Technology,South Korea,55.0,81.0,6546.78,88.0,69.0,1.28
+University of Melbourne,Australia,25.0,61.0,10910.7,70.0,56.0,1.25
+AGH University of Science and Technology,Poland,736.5,426.0,188.87,153.0,124.0,1.23
+University of Oslo,Norway,138.0,118.0,3589.09,111.0,91.0,1.22
+Washington University in St. Louis,United States,131.0,43.0,16887.22,51.0,42.0,1.21
+The University of Manchester,United Kingdom,45.0,58.0,12719.22,62.0,55.0,1.13
+Beijing Institute of Technology,China,193.0,202.0,1702.91,127.0,113.0,1.12
+Aalborg University,Denmark,282.0,239.0,1462.83,130.0,116.0,1.12
+University of Chicago,United States,18.0,26.0,31833.35,28.0,25.0,1.12
+Amirkabir University of Technology,Iran,447.0,355.0,1199.78,134.0,121.0,1.11
+Aichi Medical University,Japan,1199.0,1167.0,75.52,161.0,146.0,1.1
+"Applied Science Private University, Jordan",Jordan,576.0,937.0,233.09,151.0,139.0,1.09
+Asia University,Taiwan,733.0,810.0,360.13,144.0,133.0,1.08
+Hong Kong University of Science and Technology,China,61.0,143.0,3975.04,107.0,99.0,1.08
+Georgia Institute of Technology,United States,70.0,116.0,5219.61,97.0,90.0,1.08
+Arts et Métiers ParisTech,France,841.0,636.0,803.87,140.0,130.0,1.08
+Beihang University,China,244.0,203.0,2325.83,122.0,114.0,1.07
+Abdul Wali Khan University Mardan,Pakistan,1354.0,884.0,431.17,143.0,135.0,1.06
+McGill University,Canada,34.0,35.0,26425.39,36.0,34.0,1.06
+University of Amsterdam,Netherlands,64.0,125.0,5158.13,98.0,94.0,1.04
+University College London,United Kingdom,15.0,25.0,32949.0,25.0,24.0,1.04
+Ahvaz Jundishapur University of Medical Sciences,Iran,725.0,1090.0,271.87,150.0,144.0,1.04
+Autonomous University of Queretaro,Mexico,1781.0,1665.0,34.39,162.0,157.0,1.03
+Abant İzzet Baysal University,Turkey,1755.0,1678.0,21.0,163.0,158.0,1.03
+Aalto University,Finland,148.0,191.0,3521.83,112.0,109.0,1.03
+Aswan University,Egypt,1454.0,1376.0,150.43,155.0,151.0,1.03
+Beijing Normal University,China,153.0,277.0,2684.17,120.0,118.0,1.02
+Austral University of Chile,Chile,1233.0,1212.0,272.7,149.0,148.0,1.01
+Bharath University,India,1750.0,1685.0,83.26,160.0,159.0,1.01
+Anhui University,China,1223.0,1006.0,466.35,142.0,142.0,1.0
+Amasya University,Turkey,1788.0,1700.0,83.96,159.0,160.0,0.99
+Tel Aviv University,Israel,197.0,112.0,6755.52,87.0,88.0,0.99
+Technion - Israel Institute of Technology,Israel,283.0,176.0,4737.78,104.0,107.0,0.97
+Monash University,Australia,50.0,82.0,11329.35,68.0,70.0,0.97
+Afyon Kocatepe University,Turkey,1793.5,1716.0,126.96,157.0,162.0,0.97
+Bilkent University,Turkey,414.0,557.0,1855.7,124.0,128.0,0.97
+Ben-Gurion University of the Negev,Israel,431.0,381.0,2751.87,118.0,122.0,0.97
+Bahauddin Zakariya University,Pakistan,916.0,1028.0,859.78,138.0,143.0,0.97
+Adam Mickiewicz University in Poznań,Poland,662.0,922.0,1207.7,133.0,138.0,0.96
+University of British Columbia,Canada,38.0,71.0,14071.52,58.0,61.0,0.95
+The Hebrew University of Jerusalem,Israel,216.0,91.0,10290.04,72.0,76.0,0.95
+Balıkesir University,Turkey,1827.5,1784.0,174.22,154.0,163.0,0.94
+Andalas University,Indonesia,1439.0,1623.0,326.04,145.0,154.0,0.94
+Boğaziçi University,Turkey,277.0,587.0,2634.0,121.0,129.0,0.94
+Çanakkale Onsekiz Mart University,Turkey,1819.0,1658.0,310.22,146.0,156.0,0.94
+Bar-Ilan University,Israel,614.0,403.0,3303.96,115.0,123.0,0.93
+Bangladesh Agricultural University,Bangladesh,1283.0,994.0,1352.04,131.0,141.0,0.93
+Abdelmalek Essaâdi University,Morocco,1530.0,1608.0,469.04,141.0,153.0,0.92
+An-Najah National University,Palestinian Territory,849.0,1257.0,1070.17,137.0,149.0,0.92
+University of Sydney,Australia,41.0,83.0,12082.22,65.0,71.0,0.92
+Ain Shams University,Egypt,658.0,891.0,1996.35,123.0,136.0,0.9
+The Chinese University of Hong Kong,China,48.0,194.0,5134.87,99.0,110.0,0.9
+"University of Washington, Seattle",United States,51.0,37.0,28370.35,32.0,36.0,0.89
+The University of Edinburgh,United Kingdom,26.0,52.0,19976.74,45.0,51.0,0.88
+University of Bonn,Germany,133.0,168.0,6223.87,91.0,104.0,0.88
+"University of California, Santa Barbara",United States,115.0,86.0,12412.48,64.0,74.0,0.86
+Ariel University,Israel,1220.0,1268.0,1679.22,129.0,150.0,0.86
+University of Bristol,United Kingdom,67.0,110.0,10168.78,73.0,87.0,0.84
+Brock University,Canada,1264.0,1095.0,2691.61,119.0,145.0,0.82
+"University of Wisconsin, Madison",United States,74.0,66.0,17978.87,49.0,60.0,0.82
+Bangladesh Medical University,Bangladesh,1423.0,1637.0,1751.1,126.0,155.0,0.81
+"University of California, Los Angeles",United States,20.0,27.0,39303.09,21.0,26.0,0.81
+Freie Universität Berlin,Germany,100.0,260.0,5825.0,94.0,117.0,0.8
+University of Rochester,United States,213.5,137.0,9379.65,76.0,97.0,0.78
+Belgorod State University,Russia,1619.5,1711.0,1799.39,125.0,161.0,0.78
+Banasthali University,India,1175.5,1539.0,3085.7,117.0,152.0,0.77
+Sapienza University of Rome,Italy,99.0,180.0,7415.26,83.0,108.0,0.77
+Georg-August-Universität Göttingen,Germany,175.0,100.0,13439.04,60.0,81.0,0.74
+"University of North Carolina, Chapel Hill",United States,104.0,62.0,22518.22,42.0,57.0,0.74
+Amrita University,India,913.0,944.0,4797.13,103.0,140.0,0.74
+"University of California, Berkeley",United States,11.0,17.0,50420.04,12.0,17.0,0.71
+Amity University Noida,India,708.0,832.0,5983.96,93.0,134.0,0.69
+University of Oxford,United Kingdom,1.5,3.0,87574.74,2.0,3.0,0.67
+Northwestern University,United States,37.0,21.0,47929.04,14.0,21.0,0.67
+"University of California, Irvine",United States,156.0,146.0,11974.87,67.0,101.0,0.66
+"University of California, Davis",United States,85.0,107.0,14189.22,57.0,86.0,0.66
+Keio University,Japan,359.0,477.0,7528.17,82.0,125.0,0.66
+"University of Minnesota, Twin Cities",United States,135.0,94.0,17611.96,50.0,78.0,0.64
+University of Pittsburgh,United States,205.0,106.0,15787.65,54.0,85.0,0.64
+Yale University,United States,7.5,8.0,70008.17,5.0,8.0,0.62
+Humboldt-Universität zu Berlin,Germany,92.0,341.0,9728.74,74.0,120.0,0.62
+University of Michigan,United States,27.0,34.0,40102.65,20.0,33.0,0.61
+University of Utah,United States,351.0,142.0,13628.09,59.0,98.0,0.6
+Waseda University,Japan,362.0,505.0,9631.22,75.0,126.0,0.6
+King's College London,United Kingdom,40.0,79.0,23370.61,40.0,68.0,0.59
+"University of Maryland, College Park",United States,151.0,102.0,18116.61,48.0,83.0,0.58
+Rice University,United States,118.0,93.0,23252.74,41.0,77.0,0.53
+Aligarh Muslim University,India,752.0,728.0,11317.04,69.0,131.0,0.53
+University of Pennsylvania,United States,16.0,12.0,67168.48,6.0,12.0,0.5
+Harvard University,United States,5.0,2.0,138576.78,1.0,2.0,0.5
+Banaras Hindu University,India,581.0,514.0,12591.17,63.0,127.0,0.5
+Cornell University,United States,17.0,19.0,61099.22,9.0,19.0,0.47
+University of Arizona,United States,178.0,198.0,16827.17,52.0,111.0,0.47
+New York University,United States,31.0,40.0,45956.87,16.0,39.0,0.41
+Pennsylvania State University,United States,75.5,87.0,29578.35,30.0,75.0,0.4
+Al-Azhar University,Egypt,900.0,1207.0,14630.83,56.0,147.0,0.38
+Vanderbilt University,United States,187.0,64.0,35431.52,22.0,59.0,0.37
+University of Virginia,United States,179.0,155.0,24305.74,38.0,103.0,0.37
+University of Florida,United States,143.0,135.0,26874.13,35.0,96.0,0.36
+University of Texas at Austin,United States,46.5,77.0,33020.91,24.0,67.0,0.36
+Anna University,India,671.0,774.0,19375.04,46.0,132.0,0.35
+Boston University,United States,79.0,144.0,27801.43,33.0,100.0,0.33
+Ohio State University,United States,112.0,175.0,26896.78,34.0,106.0,0.32
+American University,United States,547.0,894.0,23764.96,39.0,137.0,0.28
+Carnegie Mellon University,United States,42.0,85.0,41862.39,19.0,73.0,0.26
+Purdue University,United States,72.0,149.0,32542.17,26.0,102.0,0.25
+London School of Economics and Political Science,United Kingdom,53.0,329.0,30755.48,29.0,119.0,0.24
+"Rutgers, The State University of New Jersey",United States,242.0,201.0,33125.52,23.0,112.0,0.21
+University of Southern California,United States,97.0,119.0,43579.3,18.0,92.0,0.2
+Columbia University,United States,21.0,22.0,76584.78,4.0,22.0,0.18
+"Texas A&M University, College Station",United States,110.5,206.0,43730.22,17.0,115.0,0.15
+Dartmouth College,United States,189.0,129.0,49234.17,13.0,95.0,0.14
+Brown University,United States,71.0,121.0,66767.52,7.0,93.0,0.08

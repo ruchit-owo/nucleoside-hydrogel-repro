@@ -1,0 +1,84 @@
+=== Materials-sector gap vs later QS Materials re-rating (to 2026) ===
+ formation  horizon_y                                       signal   n     IC  Q5_minus_Q1  t_beyond_price
+      2023          3                                          gap 604  0.222        0.376           7.280
+      2023          3                                  gap_guarded 604  0.207        0.328           6.541
+      2023          3                                gap_wos_guard 604  0.255        0.388           7.912
+      2023          3                                         fund 604  0.274        0.218           6.688
+      2023          3                       contrarian (low price) 604 -0.094        0.152             NaN
+      2023          3         gap (listed both years, rank change) 384  0.359          NaN           6.990
+      2023          3 gap -> entered list (AUC, 79 of 214 entered) 214  0.587          NaN             NaN
+      2024          2                                          gap 621  0.160        0.222           6.115
+      2024          2                                  gap_guarded 621  0.157        0.196           5.635
+      2024          2                                gap_wos_guard 621  0.197        0.242           6.825
+      2024          2                                         fund 621  0.244        0.197           5.235
+      2024          2                       contrarian (low price) 621 -0.136        0.047             NaN
+      2024          2         gap (listed both years, rank change) 386  0.369          NaN           7.142
+      2024          2 gap -> entered list (AUC, 86 of 232 entered) 232  0.562          NaN             NaN
+      2025          1                                          gap 642  0.228        0.111           2.855
+      2025          1                                  gap_guarded 642  0.199        0.140           2.493
+      2025          1                                gap_wos_guard 642  0.191        0.130           2.320
+      2025          1                                         fund 642 -0.036        0.002           2.898
+      2025          1                       contrarian (low price) 642  0.300        0.135             NaN
+      2025          1         gap (listed both years, rank change) 451  0.039          NaN           0.839
+      2025          1 gap -> entered list (AUC, 21 of 166 entered) 166  0.445          NaN             NaN
+
+=== Top-fifth under-rated calls: confirmed vs not confirmed by Web of Science (ShanghaiRanking) ===
+ formation  n_top_fifth_confirmed  mean_R_confirmed  n_top_fifth_unconfirmed  mean_R_unconfirmed  p_mannwhitney
+      2023                     78            0.3102                       43              0.0165         0.0007
+      2024                     82            0.1519                       43             -0.0183         0.0144
+      2025                     80            0.0219                       49              0.0357         0.0405
+
+formation 2023: rank agreement of OpenAlex and ShanghaiRanking materials fundamentals = 0.73
+
+formation 2024: rank agreement of OpenAlex and ShanghaiRanking materials fundamentals = 0.72
+
+=== Which fundamentals predict QS Materials re-rating best? ===
+ formation fundamentals   n    IC  t_beyond_price  IC_listed_both
+      2023     openalex 604 0.222           7.280           0.359
+      2023         gras 604 0.129           4.769           0.189
+      2023    consensus 604 0.214           6.657           0.279
+      2024     openalex 621 0.160           6.115           0.369
+      2024         gras 621 0.068           3.837           0.213
+      2024    consensus 621 0.154           5.498           0.299
+
+=== Sensitivity, 2023 formation: weight on top-10% share (rest on volume of top-10% papers) ===
+ weight_on_share    IC  t_beyond_price
+             0.0 0.243           7.605
+             0.2 0.237           7.561
+             0.4 0.222           7.280
+             0.6 0.197           6.753
+             0.8 0.163           6.003
+             1.0 0.127           5.149
+
+=== 2023 calls and what happened ===
+               call                                                                                name country QS Materials 2023 QS Materials 2026      n  share    gap      R
+under-rated in 2023                                                                Zhengzhou University      CN        not listed              ~375 3239.0  0.306  3.437  0.726
+under-rated in 2023                                                                  Jiangsu University      CN        not listed              ~475 1858.0  0.251  2.331  0.427
+under-rated in 2023                                                                 Nanchang University      CN        not listed        not listed 1287.0  0.250  2.162 -0.265
+under-rated in 2023                                                                 Shenzhen University      CN              ~325              ~175 2972.0  0.291  2.104  0.601
+under-rated in 2023                                                               University of Chicago      US        not listed        not listed 2236.0  0.199  2.015 -0.265
+under-rated in 2023                                                                    Jinan University      CN        not listed              ~475 1037.0  0.243  1.949  0.427
+under-rated in 2023                                                           Ocean University of China      CN        not listed        not listed  523.0  0.289  1.935 -0.265
+under-rated in 2023                                                                 Jiangnan University      CN        not listed        not listed 1802.0  0.201  1.922 -0.265
+under-rated in 2023                                                                   Deakin University      AU        not listed               129  766.0  0.255  1.895  1.723
+under-rated in 2023                                                                  Dongguk University      KR        not listed              ~475  658.0  0.263  1.882  0.427
+under-rated in 2023                                                                 University of Macau      MO        not listed              ~475  444.0  0.291  1.850  0.427
+under-rated in 2023                                                                  Lanzhou University      CN        not listed              ~475 1395.0  0.202  1.825  0.427
+under-rated in 2023                                              China University of Petroleum, Beijing      CN        not listed        not listed  903.0  0.230  1.747 -0.265
+under-rated in 2023                                                South China University of Technology      CN              ~175               141 4305.0  0.269  1.732  0.172
+under-rated in 2023                                  Ulsan National Institute of Science and Technology      KR        not listed               110  938.0  0.221  1.718  1.840
+ over-rated in 2023 National Technical University of Ukraine “Igor Sikorsky Kyiv Polytechnic Institute”      UA              ~410              ~475  473.0  0.027 -2.505 -0.159
+ over-rated in 2023                       National Technical University "Kharkiv Polytechnic Institute"      UA        not listed        not listed  337.0  0.000 -2.248 -0.265
+ over-rated in 2023                                            Bauman Moscow State Technical University      RU              ~375              ~475  461.0  0.035 -2.010 -0.280
+ over-rated in 2023                               Peter the Great St. Petersburg Polytechnic University      RU              ~325              ~325  781.0  0.031 -1.997  0.021
+ over-rated in 2023                                          National Research Nuclear University MEPhI      RU              ~275              ~375 1012.0  0.035 -1.922 -0.351
+ over-rated in 2023                                                          Institute of Science Tokyo      JP                46                28 2298.0  0.064 -1.847  0.241
+ over-rated in 2023                                                               Politecnico di Milano      IT                34                48  766.0  0.137 -1.784 -0.187
+ over-rated in 2023                                                Lviv Polytechnic National University      UA        not listed        not listed  513.0  0.027 -1.744 -0.265
+ over-rated in 2023                                                         National Central University      TW              ~375        not listed  377.0  0.053 -1.738 -0.972
+ over-rated in 2023                                                                  Swansea University      GB                95               145  394.0  0.142 -1.648 -0.297
+ over-rated in 2023                                                             Universitas Gadjah Mada      ID        not listed        not listed  399.0  0.035 -1.628 -0.265
+ over-rated in 2023                                                                     Lund University      SE              ~125              ~175  647.0  0.096 -1.625 -0.258
+ over-rated in 2023                                                 Institut Teknologi Sepuluh Nopember      ID        not listed        not listed  335.0  0.042 -1.539 -0.265
+ over-rated in 2023                                                Czech Technical University in Prague      CZ              ~225              ~275  476.0  0.084 -1.529 -0.191
+ over-rated in 2023                                                   Lomonosov Moscow State University      RU              ~125              ~225 3327.0  0.040 -1.528 -0.468

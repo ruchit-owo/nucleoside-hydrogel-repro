@@ -1,0 +1,41 @@
+P9 internship shortlist
+
+pool: 6520 PIs (tier A, the measured screen: 4890; tier B, the early-signal list: 1630)
+shortlisted: 370
+
+score coverage: 57% of the internship weight of PLAN section 6 is measured (Q, T, letter value, fit).
+   missing: mentorship, capacity, adaptability, resources, stability, outcomes.
+   so this is a candidate list for enrichment, not a ranking to apply from.
+   percentiles are ranked within stage AND tier: a tier-B score is not comparable
+   to a tier-A one, because it rests on 6-9 papers rather than 10 or more.
+
+by tier and reachability (shortlisted / available):
+   A measured     program country   150 /  1264
+   A measured     second tier        40 /   141
+   A measured     india domestic     30 /   110
+   A measured     other               0 /  3375
+   B early signal program country   100 /   678
+   B early signal second tier        25 /    68
+   B early signal india domestic     25 /    54
+   B early signal other               0 /   830
+
+on the shortlist:
+   countries: {'US': 117, 'IN': 55, 'HK': 30, 'DE': 18, 'KR': 18, 'SG': 14, 'TW': 14, 'CH': 12, 'GB': 12, 'NL': 10, 'AU': 9, 'CA': 8, 'FR': 8, 'PT': 7}
+   stages: {'early': 117, 'established': 99, 'new': 93, 'senior': 61}
+   median current-lab papers 2021-25: 14
+   median gap percentile: 74 -- NOT the top of the gap ranking, because letter value pulls the other way
+   median share of work in your own topics: 22% against 0% across the pool
+   carrying at least one watch: 109 of 370
+   individual researchers rather than labs (p2f): 0
+   already enriched by the P7 pilot: 19, so 351 need people-signal evidence
+
+tier B by career stage: {'new': 673, 'early': 408, 'established': 353, 'senior': 196}
+   a new PI has time and reason to take an intern, and the least evidence to judge
+   them on. That is the trade this tier exists to make explicit.
+   but tier B is NOT a list of small labs: thin evidence means few papers in OUR
+   topics, so it also holds established labs whose main work lies elsewhere. Read
+   the stage column, not the tier, to tell the two apart.
+
+outside every reachable group, for the record:
+   {'CN': 3468, 'IR': 100, 'SA': 50, 'EG': 32, 'PK': 31, 'TH': 27}
+   those rows stay in the CSV with reachability=other and shortlist=False.

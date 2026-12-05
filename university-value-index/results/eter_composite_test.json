@@ -1,0 +1,11 @@
+{
+ "composite_within_country_ic_in_sample": 0.333094335817495,
+ "t_in_sample": 6.868319714985943,
+ "n": 380,
+ "top_fifth_R": 0.07038243243243243,
+ "bottom_fifth_R": -0.13752666666666669,
+ "held_out_mean_ic": 0.25125736173204993,
+ "held_out_p5": 0.17748853028329223,
+ "held_out_p95": 0.322372263088301,
+ "held_out_share_positive": 1.0
+}

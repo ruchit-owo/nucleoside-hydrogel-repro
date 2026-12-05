@@ -1,0 +1,19 @@
+PIs with data: 1281 ({'control': 540, 'top': 402, 'shortlist': 339})
+pipeline cross-check, top-10% count here vs p2a: identical for 75.8%, within 1 for 94.1%; median absolute difference 0 (paper counts identical for 70.6%)
+indicator robustness: Spearman(share top-10%, share FWCI>=2) = 0.92; vs median FWCI = 0.92 (n=1281)
+  top quartile by the two indicators overlaps 84%
+venue and quality by group (medians):
+             n  watch  mdpi   fwci    s10
+grp                                      
+control    540    0.0   0.0  1.731  0.357
+shortlist  339    0.0   0.0  2.844  0.556
+top        402    0.0   0.0  2.184  0.444
+PIs with 30%+ of papers in MDPI/Hindawi/Frontiers: 5 (0.4%); their median share top-10% 0.364 vs 0.429 for the rest; median FWCI 2.33 vs 2.09
+correlation of watch-publisher share with share top-10%: -0.06; with median FWCI: -0.04
+byline position on the PI's own corresponding-author papers (median share): last 0.62, middle 0.31, first 0.00 (n=1281, position resolved on 100% of papers)
+corresponding AND first author on 70%+ of papers: 28 (2.2%) - individual researchers or self-submitting postdocs rather than group heads; by group {'top': 16, 'shortlist': 10, 'control': 2}, by country {'TR': 4, 'CN': 4, 'IN': 4, 'PL': 2, 'DZ': 1, 'MA': 1}
+  their median share top-10% 0.456 vs 0.423 for the rest; median distinct co-authors 20 vs 67
+group-size proxy: median distinct co-authors 2021-25 65, median authors per paper 7.0; by group {'control': 79.0, 'shortlist': 54.0, 'top': 61.0}
+  Spearman(distinct co-authors, ...) gap -0.16, share top-10% -0.02, median FWCI 0.01, paper count 0.74
+venue records: 0 PIs have 1+ paper in a withdrawn "Deleted Journal" placeholder (0 papers); 12 PIs have 1+ paper with no venue at all (0.0% of papers)
+venue concentration: median share of papers in the single most-used journal 0.17, 90th percentile 0.33; 170 PIs at 30%+ (13.3%), median distinct journals 13

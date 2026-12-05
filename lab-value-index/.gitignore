@@ -1,0 +1,57 @@
+# Lab Value Index: what must never be committed.
+#
+# The rule this file enforces: aggregate counts may be tracked, anything that
+# names an individual may not. The index scores named people and records
+# trainee outcomes, so a committed file with a `display_name` column or a PI
+# name in a log line is a published ranking of named people, which the plan
+# rules out. Checked 26 Nov 2026: every other tracked log and summary here
+# carries counts only, and those stay tracked on purpose so the work is
+# reviewable.
+
+# Alumni and trainee outcomes. Names and per-person counts.
+logs/p7_alumni*.log
+interim/p7_lab_outcomes.csv
+interim/
+
+# Shortlists and target lists. Every one of these has `display_name` as its
+# first column, or names professors in prose.
+results/p9_shortlist_internship.csv
+results/p9b_access.csv
+results/p9d_project_targets.csv
+results/p9c_action_*.md
+results/p9d_project_targets.md
+
+# Added 5 Dec 2026: P7b's two tables. Both have `display_name` as the first column,
+# so both are shortlists of named professors under the rule above, and p7e_hand_read
+# additionally says how much each named PI publishes about their own students. They
+# were committed once by mistake and removed in the next commit. The analysis that
+# rests on them, results/p7f_handread.txt, labels the graded labs A-E and names
+# nobody, so it stays tracked.
+results/p7e_finalists.csv
+results/p7e_hand_read.csv
+
+# Added 3 Dec 2026: two more that slipped past the rule above. The screener page
+# carries all 7,261 PIs inline as JSON, so it is the ranking of named people in its
+# most complete form; its template holds no data and stays tracked. The access
+# summary's route-first section names the PIs at each programme's institution.
+web/pi_screener.html
+results/p9b_access_summary.txt
+
+# Per-person score tables, whatever they get called later. If a file lists
+# people, it is ignored by default; add an explicit exception only after
+# checking it holds no names.
+results/*_pi_*.csv
+results/*_people*.csv
+
+# Bulk pulls live outside the repo entirely (D:/lab-value-index-data), but
+# guard against a stray local copy.
+data/openalex_key.txt
+data/*.jsonl
+data/authors/
+data/works/
+
+# Caches from the resumable integrity checks. Large, regenerable, and some
+# hold per-person rows.
+cache/
+*.jsonl
+p2d_*.json

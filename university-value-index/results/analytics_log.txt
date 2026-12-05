@@ -1,0 +1,183 @@
+
+=== PCA of the 25 fundamental factors (2026 cross-section) ===
+explained variance: [0.38  0.171 0.085 0.056 0.045 0.043 0.037 0.032] -> 7 components reach 80%
+PC1 s_ptop10(+0.31) r_industry(+0.28) r_intensity(+0.28) s_p(+0.28) q_mncs(+0.27)
+PC2 g_ptop10(+0.43) g_pp10(+0.40) g_mncs(+0.39) g_p(+0.32) q_pse_pp10(+0.26)
+PC3 n_int(+0.53) m_rd_chg(-0.48) r_staff(-0.27) s_p(-0.23) q_pp1(+0.22)
+PC4 m_gdp(+0.60) g_pp10(-0.39) g_mncs(-0.36) n_ind(-0.29) m_rd(-0.24)
+
+=== Three ways to weight the pillars ===
+           draft_weight_%  pca_variance_weight_%  learned_predictive_weight  learned_t_stat  share_years_same_sign
+quality              30.0                   20.6                      -0.02           -2.37                   0.91
+scale                 NaN                   10.1                       0.06            5.27                   1.00
+growth                5.0                   19.2                       0.02            4.41                   1.00
+talent               15.0                   12.3                       0.00            0.14                   0.45
+resources            15.0                   14.5                       0.01            1.23                   0.45
+network              10.0                    7.5                      -0.00           -0.27                   0.82
+outcomes             10.0                    4.0                      -0.02           -3.60                   0.91
+macro                 5.0                   11.9                       0.02            4.87                   1.00
+
+=== K-means peer groups (k=4 by silhouette 0.21) ===
+                                                name  P_quality  P_scale  P_growth  P_talent  P_resources  P_network  P_outcomes  P_macro  price_pct  VG_mkt    n
+cluster                                                                                                                                                          
+0        Blue chips: elite price, elite fundamentals       0.73     0.81      0.29      0.78         0.70       0.72        0.79     0.53       0.86    0.03  404
+1                               Frontier / micro-cap       0.31     0.24      0.63      0.34         0.26       0.34        0.37     0.44       0.20   -0.05  610
+2                                    Core mid-market       0.67     0.72      0.70      0.51         0.64       0.41        0.48     0.66       0.62    0.06  334
+3                     Core mid-market (lower priced)       0.43     0.43      0.39      0.40         0.49       0.57        0.45     0.45       0.49    0.00  514
+
+=== Isolation-forest anomalies (profiles unlike the rest; check before trusting their score) ===
+                                      name        country  price_rank  fair_rank_mkt                                           why
+                       Kitasato University          Japan      1486.0         1261.0       t_pcp low, r_staff high, q_pse_pp10 low
+Moscow Institute of Physics and Technology         Russia       328.0          595.0        g_ptop10 low, o_edu high, t_award high
+              Novosibirsk State University         Russia       611.5          986.0              g_p low, g_ptop10 low, t_pcp low
+                       Tsinghua University          China         7.5           15.0    t_hici high, s_ptop10 high, price_pct high
+                  Scuola Normale Superiore          Italy       122.0          424.0 r_intensity high, o_edu high, q_pse_pp10 high
+                               Sciences Po         France       423.0         1254.0           r_staff low, o_emp high, t_fac high
+                     Karolinska Institutet         Sweden        60.0           42.0      r_intensity high, t_pcp high, o_edu high
+                       Stanford University  United States         4.0            1.0            t_ns high, t_hici high, o_emp high
+  National Autonomous University of Mexico         Mexico       263.0          416.0                m_rd low, s_p high, t_fac high
+     Massachusetts Institute of Technology  United States         1.5            4.0          q_pp10 high, q_pp1 high, q_mncs high
+             Osaka Metropolitan University          Japan       874.0          696.0       q_pse_pp10 low, r_staff high, m_gdp low
+          Ecole Normale Supérieure de Lyon         France       246.0          291.0        t_award high, r_staff high, o_edu high
+                        Harvard University  United States         5.0            2.0        s_ptop10 high, t_hici high, t_fac high
+                      University of Oxford United Kingdom         1.5            3.0        price_pct high, t_hici high, t_ns high
+        California Institute of Technology  United States        12.0            6.0      r_intensity high, t_pcp high, q_pp1 high
+rule flags: star-dependence 24 | volume surge 172 | noisy quality estimate 11
+
+=== Time series: does a 3-year trend continue over the next 3 years? (mean rank correlation) ===
+  quality (top-10% share)      +0.19  (momentum)
+  output volume (log)          +0.57  (momentum)
+  price                        -0.00  (no memory)
+  quality forecast 2023->2026: level coef 0.88, trend coef +0.21; error 9% lower than assuming no change; rank corr of predicted vs actual change 0.35
+
+=== Attention overlay (163 universities with Wikipedia data): strongest fundamentals, least attention ===
+                                    name        country  price_rank  fair_rank_mkt  wiki_views_recent  attention_rank  fair_rank_in_covered  quiet_ratio
+Ecole Polytechnique Fédérale de Lausanne    Switzerland        35.0           14.0             7054.9            85.0                  14.0          6.1
+      California Institute of Technology  United States        12.0            6.0            28845.6            31.0                   6.0          5.2
+                 Imperial College London United Kingdom         6.0            9.0            20026.9            44.0                   9.0          4.9
+                University of Copenhagen        Denmark        93.0           23.0             4979.5           100.0                  23.0          4.3
+          Katholieke Universiteit Leuven        Belgium        58.0           33.0             1071.7           136.0                  32.0          4.2
+                          Université PSL         France        46.5           39.0              281.3           148.0                  38.0          3.9
+                 The University of Tokyo          Japan        19.0           16.0            12894.1            61.0                  16.0          3.8
+        National University of Singapore      Singapore        14.0           18.0            12064.1            66.0                  18.0          3.7
+          Technical University of Munich        Germany        24.0           44.0              142.5           156.0                  43.0          3.6
+                              ETH Zürich    Switzerland        13.0           13.0            18911.0            47.0                  13.0          3.6
+                   Karolinska Institutet         Sweden        60.0           42.0              830.9           139.0                  41.0          3.4
+           Université Paris-Saclay (EPE)         France        65.0           45.0              285.3           147.0                  44.0          3.3
+           Shanghai Jiao Tong University          China        32.0           30.0             5687.2            96.0                  29.0          3.3
+  Ludwig-Maximilians-Universität München        Germany        43.0           28.0             6820.3            86.0                  27.0          3.2
+                       Aarhus University        Denmark       113.0           36.0             3678.3           110.0                  35.0          3.1
+                     Stanford University  United States         4.0            1.0            80171.7             3.0                   1.0          3.0
+                       Peking University          China        10.0           20.0            14805.0            55.0                  20.0          2.8
+                        Kyoto University          Japan        39.0           38.0             4864.9           101.0                  37.0          2.7
+                    University of Geneva    Switzerland       172.0           46.0             3493.3           113.0                  45.0          2.5
+                     Tsinghua University          China         7.5           15.0            25001.8            37.0                  15.0          2.5
+materials under-hype credit withheld for 73 universities not confirmed by ShanghaiRanking (Web of Science)
+
+materials sector: 592 universities with 300+ papers, 431 of them in QS Materials Science; rank correlation of QS materials rank with OpenAlex materials fundamentals = 0.55
+universities with top-300 materials fundamentals that QS Materials Science does not list: 59
+
+=== Market map 2026: cap tier x valuation (number of universities) ===
+valuation  Undervalued  Slightly undervalued  Fairly valued  Slightly overvalued  Overvalued
+cap_tier                                                                                    
+Mega-cap             1                     2             15                    7           0
+Large-cap            2                     6             38                   24           5
+Mid-cap             10                    32            112                   39           7
+Small-cap            3                    58            226                   74          39
+Micro-cap          148                   282            420                  178         134
+
+ratings: {'Hold': 745, 'Reduce': 372, 'Accumulate': 372, 'Buy': 187, 'Avoid': 186}
+styles: {'Core': 1179, 'Momentum growth': 201, 'Priced for perfection': 185, 'Hidden champion': 152, 'GARP': 150, 'Mature quality': 118, 'Blue chip': 53, 'Value trap risk': 44}
+
+=== SCREEN: under-hyped research universities for materials science (outside the top 30 by price) ===
+                                                          name              country  cap_tier  price_rank  fair_rank_stu            valuation     rating    SVS  mat_n  mat_share10  soft_share10
+                                  City University of Hong Kong                China Large-cap        78.0           52.0        Fairly valued Accumulate 92.109 2065.0        0.294         0.332
+                                            Jiangsu University                China Micro-cap       824.5          400.0          Undervalued        Buy 92.053 2463.0        0.234         0.328
+                         Northwestern Polytechnical University                China Small-cap       355.0          172.0 Slightly undervalued        Buy 90.534 5211.0        0.248         0.219
+                                             Tongji University                China   Mid-cap       126.0           90.0        Fairly valued Accumulate 89.517 2432.0        0.240         0.252
+                          South China University of Technology                China   Mid-cap       297.0          193.0        Fairly valued        Buy 89.044 4782.0        0.233         0.221
+                 Southern University of Science and Technology                China   Mid-cap       299.0          188.0 Slightly undervalued        Buy 88.500 2370.0        0.222         0.267
+                                           Shenzhen University                China Small-cap       457.0          269.0 Slightly undervalued        Buy 88.317 3535.0        0.252         0.219
+                                            Tianjin University                China   Mid-cap       192.0          112.0 Slightly undervalued        Buy 87.922 4427.0        0.205         0.187
+                                              Hunan University                China Small-cap       394.0          168.0 Slightly undervalued        Buy 87.599 2343.0        0.218         0.220
+                                            Qingdao University                China Micro-cap      1015.0          876.0 Slightly undervalued        Buy 87.433 2173.0        0.289         0.234
+                  Khalifa University of Science and Technology United Arab Emirates   Mid-cap       261.0          157.0        Fairly valued        Buy 87.427  634.0        0.278         0.333
+                                   Nanjing Forestry University                China Micro-cap       793.0          601.0 Slightly undervalued        Buy 86.228 2179.0        0.251         0.247
+                                             Fuzhou University                China Micro-cap       956.0          551.0          Undervalued        Buy 86.049 1966.0        0.214         0.253
+                King Fahd University of Petroleum and Minerals         Saudi Arabia   Mid-cap       140.0           35.0 Slightly undervalued        Buy 84.615 1077.0        0.240         0.114
+                                            Donghua University                China Small-cap       680.0          408.0 Slightly undervalued        Buy 84.458 2942.0        0.203         0.154
+                                               Jouf University         Saudi Arabia Micro-cap       944.0          563.0          Undervalued        Buy 84.304  962.0        0.223         0.223
+                     Beijing University of Chemical Technology                China Small-cap       672.0          481.0 Slightly undervalued        Buy 83.877 3033.0        0.216         0.196
+                                Australian National University            Australia Large-cap        57.0           43.0        Fairly valued       Hold 83.816  853.0        0.238         0.203
+                                           Yeungnam University          South Korea Micro-cap       845.0          440.0          Undervalued        Buy 83.568 1945.0        0.251         0.230
+                                          Chongqing University                China Small-cap       466.0          247.0 Slightly undervalued        Buy 83.517 3698.0        0.191         0.190
+                                     Xi'an Jiaotong University                China   Mid-cap       207.0          100.0 Slightly undervalued        Buy 83.209 5869.0        0.178         0.233
+                                       Northwestern University        United States Large-cap        37.0           18.0 Slightly undervalued       Hold 83.174 1324.0        0.257         0.304
+                            Swinburne University of Technology            Australia Small-cap       403.0          283.0 Slightly undervalued Accumulate 82.965  425.0        0.231         0.250
+      University of Electronic Science and Technology of China                China Small-cap       421.0          201.0 Slightly undervalued        Buy 82.835 2344.0        0.183         0.230
+                                        King Khalid University         Saudi Arabia Small-cap       417.0          343.0 Slightly undervalued        Buy 82.682 3204.0        0.210         0.186
+                                             Sejong University          South Korea Small-cap       415.0          329.0        Fairly valued       Hold 82.515  813.0        0.235         0.259
+                                           Jiangnan University                China Micro-cap       709.0          502.0 Slightly undervalued        Buy 82.491 2394.0        0.184         0.182
+                                            Beihang University                China   Mid-cap       244.0          214.0        Fairly valued Accumulate 82.077 2557.0        0.208         0.199
+                 Huazhong University of Science and Technology                China   Mid-cap       217.0          160.0 Slightly undervalued Accumulate 81.927 3893.0        0.198         0.186
+                                      Central South University                China Small-cap       369.0          195.0 Slightly undervalued        Buy 81.828 5975.0        0.188         0.144
+                                               Duke University        United States Large-cap        44.0            9.0          Undervalued Accumulate 81.426  414.0        0.217         0.217
+                                          King Saud University         Saudi Arabia   Mid-cap       168.0          151.0        Fairly valued Accumulate 81.255 5518.0        0.198         0.187
+                                             Nankai University                China   Mid-cap       230.0          194.0        Fairly valued Accumulate 80.872 2695.0        0.193         0.165
+                                     Ocean University of China                China Small-cap       668.0          555.0 Slightly undervalued        Buy 80.636  787.0        0.213         0.168
+                               United Arab Emirates University United Arab Emirates   Mid-cap       258.0          220.0        Fairly valued Accumulate 80.586  482.0        0.257         0.203
+                                               Taif University         Saudi Arabia Micro-cap      1022.0          898.0 Slightly undervalued Accumulate 80.476 1742.0        0.259         0.275
+                                          Southeast University                China   Mid-cap       268.0          179.0        Fairly valued        Buy 79.998 3305.0        0.173         0.176
+                                  East China Normal University                China Small-cap       305.0          302.0        Fairly valued Accumulate 79.905 1034.0        0.188         0.206
+                                       Nanjing Tech University                China Micro-cap       788.0          595.0 Slightly undervalued        Buy 79.757 3189.0        0.175         0.164
+                                 Southwest Jiaotong University                China Micro-cap       712.0          515.0 Slightly undervalued        Buy 79.660 1422.0        0.186         0.159
+                                    Hangzhou Normal University                China Micro-cap      1392.0         1072.0          Undervalued        Buy 79.609  441.0        0.265         0.320
+                                     Nanjing Normal University                China Micro-cap       964.0          631.0 Slightly undervalued        Buy 79.119  633.0        0.182         0.181
+                            University of Tennessee, Knoxville        United States Small-cap       528.0          323.0 Slightly undervalued Accumulate 78.731 1189.0        0.198         0.292
+                                 University of New South Wales            Australia Large-cap        56.0           29.0        Fairly valued       Hold 78.086 1455.0        0.219         0.230
+                         Tabriz University of Medical Sciences                 Iran Small-cap       640.0          564.0        Fairly valued Accumulate 78.040  749.0        0.191         0.269
+                   Princess Nourah Bint Abdulrahman University         Saudi Arabia Small-cap       597.0          526.0        Fairly valued Accumulate 77.732 2310.0        0.210         0.120
+                            Guangdong University of Technology                China Micro-cap       966.0          703.0 Slightly undervalued        Buy 77.687 2058.0        0.187         0.135
+                                              Jinan University                China Small-cap       552.0          511.0        Fairly valued Accumulate 77.618 1154.0        0.173         0.135
+                                              Jazan University         Saudi Arabia Micro-cap      1072.0          833.0 Slightly undervalued        Buy 77.580  577.0        0.211         0.202
+                                             Xiamen University                China   Mid-cap       232.0          210.0        Fairly valued Accumulate 77.556 2419.0        0.176         0.177
+                                            University of Hail         Saudi Arabia Micro-cap      1059.0          746.0          Undervalued        Buy 77.424  508.0        0.175         0.324
+                        Prince Sattam bin Abdulaziz University         Saudi Arabia Small-cap       646.0          441.0 Slightly undervalued        Buy 77.242 1024.0        0.179         0.223
+                                              Qatar University                Qatar   Mid-cap       221.0          143.0        Fairly valued Accumulate 77.027  470.0        0.202         0.176
+                                           University of Tabuk         Saudi Arabia Micro-cap       928.0          770.0 Slightly undervalued Accumulate 76.851  868.0        0.225         0.154
+                      Ecole Polytechnique Fédérale de Lausanne          Switzerland Large-cap        35.0           21.0 Slightly undervalued Accumulate 76.477 1071.0        0.205         0.194
+            Nanjing University of Aeronautics and Astronautics                China Small-cap       579.0          490.0        Fairly valued        Buy 76.475 1777.0        0.191         0.103
+King Mongkut's University of Technology North Bangkok (KMUTNB)             Thailand Micro-cap      1189.0          954.0 Slightly undervalued Accumulate 76.465  563.0        0.279         0.360
+      Nanjing University of Information Science and Technology                China Micro-cap      1089.0          696.0          Undervalued        Buy 76.307  402.0        0.197           NaN
+                                    Hangzhou Dianzi University                China Micro-cap      1297.0          738.0          Undervalued        Buy 76.287  992.0        0.178           NaN
+                                          University of Jeddah         Saudi Arabia Micro-cap      1476.5         1293.0 Slightly undervalued        Buy 76.122  497.0        0.207         0.292
+
+=== For contrast: strongest brands whose price runs ahead of their fundamentals (top 300 by price) ===
+                                            name        country  cap_tier  price_rank  fair_rank_stu           valuation rating    SVS  mat_n  mat_share10  soft_share10  VG_mkt
+        Bauman Moscow State Technical University         Russia   Mid-cap       287.0         1389.0          Overvalued  Avoid 17.880  473.0        0.025         0.000  -1.783
+London School of Economics and Political Science United Kingdom Large-cap        53.0          239.0          Overvalued  Avoid 46.595    0.0          NaN           NaN  -0.979
+                        Scuola Normale Superiore          Italy   Mid-cap       122.0          289.0          Overvalued  Avoid 41.603  160.0        0.106           NaN  -0.765
+                  Humboldt-Universität zu Berlin        Germany Large-cap        92.0          280.0          Overvalued  Avoid 58.491  398.0        0.173           NaN  -0.749
+             The Chinese University of Hong Kong          China Large-cap        48.0          152.0          Overvalued Reduce 82.965 1247.0        0.304         0.265  -0.692
+                     Southern Medical University          China   Mid-cap       234.0          561.0          Overvalued   Hold 82.674  574.0        0.239         0.196  -0.658
+                           University of Bologna          Italy Large-cap        95.0          432.0          Overvalued  Avoid 36.707  579.0        0.086         0.098  -0.620
+                             Boğaziçi University         Turkey   Mid-cap       277.0          491.0          Overvalued  Avoid 36.273  118.0          NaN           NaN  -0.561
+                            University of Malaya       Malaysia   Mid-cap       102.0          335.0          Overvalued   Hold 67.493  825.0        0.171         0.204  -0.555
+                  Universiti Kebangsaan Malaysia       Malaysia   Mid-cap       170.0          496.0          Overvalued   Hold 64.630 1109.0        0.149         0.135  -0.553
+                        Freie Universität Berlin        Germany Large-cap       100.0          199.0          Overvalued  Avoid 48.732  486.0        0.105         0.089  -0.529
+                Middle East Technical University         Turkey   Mid-cap       210.0          439.0          Overvalued Reduce 35.109  449.0        0.069         0.148  -0.515
+                          University of Mannheim        Germany   Mid-cap       251.5          364.0 Slightly overvalued  Avoid 36.508    0.0          NaN           NaN  -0.471
+                               Durham University United Kingdom   Mid-cap       105.0          264.0 Slightly overvalued Reduce 45.853  277.0        0.105           NaN  -0.463
+                          University of Campinas         Brazil   Mid-cap       191.0          486.0 Slightly overvalued Reduce 37.967  912.0        0.083         0.101  -0.429
+                       Universiti Putra Malaysia       Malaysia   Mid-cap       229.0          505.0 Slightly overvalued   Hold 72.956 1154.0        0.178         0.230  -0.427
+                    Hamad Bin Khalifa University          Qatar   Mid-cap       295.0          461.0 Slightly overvalued Reduce    NaN  153.0        0.268           NaN  -0.421
+  Hong Kong University of Science and Technology          China Large-cap        61.0           61.0 Slightly overvalued   Hold 84.786 1267.0        0.277         0.232  -0.417
+                           Politecnico di Milano          Italy Large-cap        96.0          206.0 Slightly overvalued Reduce 40.855  884.0        0.105         0.059  -0.416
+                       Michigan State University  United States   Mid-cap       110.5          307.0 Slightly overvalued  Avoid 57.134  512.0        0.156         0.158  -0.401
+                         Sungkyunkwan University    South Korea Large-cap        77.0          192.0 Slightly overvalued Reduce 63.216 1901.0        0.153         0.153  -0.387
+                         University of São Paulo         Brazil Large-cap        89.0          275.0 Slightly overvalued Reduce 37.618 1735.0        0.078         0.079  -0.379
+                         University of Melbourne      Australia  Mega-cap        25.0           71.0 Slightly overvalued Reduce 64.239  581.0        0.184         0.176  -0.376
+           Massachusetts Institute of Technology  United States  Mega-cap         1.5            1.0 Slightly overvalued   Hold 79.033 1769.0        0.279         0.267  -0.373
+                           University of Tsukuba          Japan   Mid-cap       250.0          514.0 Slightly overvalued  Avoid 35.172 1018.0        0.067         0.059  -0.369
+
+regional shortlist written: 60 universities; pool 193

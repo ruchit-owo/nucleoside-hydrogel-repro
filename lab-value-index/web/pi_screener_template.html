@@ -1,0 +1,588 @@
+<meta charset="utf-8">
+<title>Lab Value Screener</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Sibling of university-value-index/web/screener.html: same tokens, same idioms, PI-level data.
+   Colour carries one meaning only - the valuation gap (blue = fundamentals ahead of institutional standing,
+   orange = behind, grey = level). Everything else is text, so nothing is identified by colour alone. */
+:root {
+  --bg: #f4f6f8; --surface: #ffffff; --sunk: #eef1f4;
+  --ink: #142030; --ink-2: #44526a; --muted: #6c7889;
+  --line: #dce2e9; --line-strong: #c3ccd7;
+  --under: #1d5fa6; --under-soft: #d9e7f6;
+  --over: #b9531a; --over-soft: #f8e1d2;
+  --hold: #e7eaee; --on-strong: #ffffff; --focus: #1d5fa6;
+  --warn-ink: #8a4a00; --warn-soft: #fdf0d8;
+  --f-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e131a; --surface: #151c26; --sunk: #1b2430; --ink: #e5eaf0; --ink-2: #aeb9c6; --muted: #808c9b;
+    --line: #253142; --line-strong: #344357; --under: #7fb2ec; --under-soft: #1c3550;
+    --over: #f09a62; --over-soft: #4a2a17; --hold: #263040; --on-strong: #0e131a; --focus: #7fb2ec;
+    --warn-ink: #f3c27a; --warn-soft: #3d2c12; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e131a; --surface: #151c26; --sunk: #1b2430; --ink: #e5eaf0; --ink-2: #aeb9c6; --muted: #808c9b;
+  --line: #253142; --line-strong: #344357; --under: #7fb2ec; --under-soft: #1c3550;
+  --over: #f09a62; --over-soft: #4a2a17; --hold: #263040; --on-strong: #0e131a; --focus: #7fb2ec;
+  --warn-ink: #f3c27a; --warn-soft: #3d2c12; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-sans); font-size: 14px; line-height: 1.45; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 18px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--f-cond); font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-family: var(--f-cond); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
+.lede { margin: 0; max-width: 78ch; color: var(--ink-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-2); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+.caveat { background: var(--warn-soft); color: var(--warn-ink); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+.caveat b { font-weight: 600; }
+
+details.howto { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+details.howto > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; list-style: none; display: flex; gap: 8px; align-items: center; }
+details.howto > summary::before { content: "+"; font-family: var(--f-mono); color: var(--muted); width: 1ch; }
+details.howto[open] > summary::before { content: "\2212"; }
+.howto-body { padding: 0 14px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; color: var(--ink-2); }
+.howto-body dl { margin: 0; display: grid; gap: 6px; }
+.howto-body dt { font-weight: 600; color: var(--ink); }
+.howto-body dd { margin: 0 0 4px; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lbl { font-family: var(--f-cond); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 92px; }
+.search { flex: 1 1 260px; min-width: 180px; padding: 7px 10px; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; }
+select, .num { padding: 7px 10px; background: var(--sunk); border: 1px solid var(--line); border-radius: 6px; }
+.num { width: 92px; }
+.chip, .preset, .btn { padding: 5px 11px; background: var(--sunk); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--under); border-color: var(--under); color: var(--on-strong); }
+.preset, .btn { border-radius: 6px; }
+.preset:hover, .btn:hover, .chip:hover { border-color: var(--line-strong); }
+.toggle { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+
+.status { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; color: var(--ink-2); }
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 72vh; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th { position: sticky; top: 0; background: var(--surface); cursor: pointer; font-family: var(--f-cond); font-weight: 600;
+     font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); z-index: 2; }
+th.sorted { color: var(--ink); }
+td.l, th.l { text-align: left; }
+td.name { font-weight: 600; }
+td.name button { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+tbody tr:hover { background: var(--sunk); }
+.num-mono { font-family: var(--f-mono); }
+.pos { color: var(--under); font-weight: 600; }
+.neg { color: var(--over); font-weight: 600; }
+.na { color: var(--muted); }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 12px; background: var(--hold); color: var(--ink-2); }
+.tag.go { background: var(--under-soft); color: var(--under); font-weight: 600; }
+.tag.stop { background: var(--over-soft); color: var(--over); }
+.tag.warn { background: var(--warn-soft); color: var(--warn-ink); }
+.more { padding: 12px; text-align: center; }
+
+/* chart */
+.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 8px; }
+.chartbox h2 { margin: 0; font-family: var(--f-cond); font-size: 17px; font-weight: 600; }
+.chartbox p { margin: 0; color: var(--ink-2); max-width: 78ch; }
+svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ax { stroke: var(--line-strong); stroke-width: 1; }
+.gl { stroke: var(--line); stroke-width: 1; }
+.axlab { fill: var(--muted); font-size: 11px; font-family: var(--f-cond); letter-spacing: .04em; text-transform: uppercase; }
+.tick { fill: var(--muted); font-size: 10px; font-family: var(--f-mono); }
+.dot { stroke: var(--surface); stroke-width: 2; }
+
+/* profile */
+dialog { width: min(760px, 94vw); max-height: 86vh; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0; }
+dialog::backdrop { background: rgba(10, 16, 24, .55); }
+.dhead { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 14px 18px; display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.dhead h3 { margin: 0; font-family: var(--f-cond); font-size: 20px; font-weight: 600; }
+.dsub { color: var(--ink-2); }
+.dbody { padding: 14px 18px 20px; display: grid; gap: 14px; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kv div { background: var(--sunk); border-radius: 6px; padding: 8px 10px; }
+.kv dt { font-family: var(--f-cond); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kv dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 15px; }
+.dsec h4 { margin: 0 0 4px; font-family: var(--f-cond); font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dsec p { margin: 0 0 6px; color: var(--ink-2); }
+footer { color: var(--muted); display: grid; gap: 6px; font-size: 13px; }
+footer a { color: var(--ink-2); }
+@media (max-width: 720px) { .lbl { min-width: auto; } .frame { max-height: 64vh; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Lab Value Index &middot; P9 screener</div>
+  <h1>Lab Value Screener</h1>
+  <p class="lede">Principal investigators in hydrogels, biomaterials, soft matter, mechanics and machine learning for
+  materials, scored as an undervaluation gap: measured output minus the standing of the institution the work sits in.
+  Built for choosing where to apply for a research internship, a BS thesis or a master's, and nothing on this page is
+  a judgement about a person.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--under)"></i>Output ahead of institutional standing</span>
+    <span><i class="sw" style="background:var(--over)"></i>Standing ahead of output</span>
+    <span><i class="sw" style="background:var(--hold);border:1px solid var(--line-strong)"></i>Level</span>
+  </div>
+</header>
+
+<div class="caveat"><b>Read the coverage before the ranking.</b> The internship score has
+<span id="covnote">57%</span> of its intended weight measured: research quality, trajectory, letter value and topic
+fit. Mentorship, capacity, adaptability, resources, stability and outcomes are not in it yet. Watches are shown, never
+used to hide anyone, and a flag is a pointer to check rather than a finding. 24 of the 370 shortlisted labs have a
+live programme route for summer 2027; for the rest the route is direct contact.</div>
+
+<details class="howto">
+  <summary>How to read the columns</summary>
+  <div class="howto-body">
+    <dl>
+      <dt>Valuation gap</dt><dd>Percentile of measured output minus institutional standing, within career stage. High means the work is ahead of the institution's reputation, which is what this index exists to find.</dd>
+      <dt>Internship score</dt><dd>Stated-preference weighting for an internship: quality 20, trajectory 15, letter value 15, topic fit 10 of 105 points. Renormalised over what is measured, so treat it as partial.</dd>
+      <dt>Letter value</dt><dd>Institutional standing, as a proxy for what a reference letter carries. It pulls against the gap on purpose: both are shown and never combined.</dd>
+    </dl>
+    <dl>
+      <dt>Topic fit</dt><dd>Share of the lab's work in the OpenAlex topics of this repository: nucleoside hydrogels, coacervate and adhesive QSPR, the LCST model, aggregation kinetics, machine learning in materials.</dd>
+      <dt>Computational share</dt><dd>Share of output in computational topics. High means a mini-project can be built against their work from a laptop, before access.</dd>
+      <dt>Tier</dt><dd>A = 10 or more corresponding-author papers 2021&ndash;25. B = the early-signal list, 6&ndash;9. Percentiles are ranked within tier, so a B score is never compared with an A score. B is not a list of small labs: it also holds established labs whose main work is outside these topics, which the career stage column separates.</dd>
+    </dl>
+    <dl>
+      <dt>Access</dt><dd>Whether a funded programme route exists for an Indian undergraduate for summer 2027. Researched by hand, dated, with a source per programme. Not part of any score.</dd>
+      <dt>Watches</dt><dd>Sub-group, co-led unit, institution-level citation, prolific publishing, long record span, citation concentration, retraction. Shown for reading, not exclusion; the labs excluded by the screen are not on this page at all.</dd>
+      <dt>Alumni</dt><dd>Where former members went, in aggregate only, for the 77 labs in the people-signal pilot. No individual is named or linked, here or in the data.</dd>
+    </dl>
+  </div>
+</details>
+
+<section class="panel" aria-label="Filters">
+  <div class="row">
+    <input id="q" class="search" type="search" placeholder="Search PI or institution" aria-label="Search PI or institution" autocomplete="off">
+    <select id="country" aria-label="Country"><option value="">All countries</option></select>
+    <select id="sortsel" aria-label="Sort by">
+      <option value="pitch">Sort: project-pitch score</option>
+      <option value="intern">Sort: internship score</option>
+      <option value="gap">Sort: valuation gap</option>
+      <option value="fit">Sort: topic fit</option>
+    </select>
+  </div>
+  <div class="row"><span class="lbl">Quick views</span>
+    <div class="presets" id="presets">
+      <button class="preset" data-preset="shortlist">Shortlist (370)</button>
+      <button class="preset" data-preset="pitch">Project-first targets</button>
+      <button class="preset" data-preset="route">Has a live programme route</button>
+      <button class="preset" data-preset="fit">Closest to my own topics</button>
+      <button class="preset" data-preset="india">India</button>
+      <button class="preset" data-preset="clean">No watches</button>
+      <button class="preset reset" data-preset="reset">Clear all filters</button>
+    </div>
+  </div>
+  <div class="row" id="f-reach"><span class="lbl">Reachability</span></div>
+  <div class="row" id="f-stage"><span class="lbl">Career stage</span></div>
+  <div class="row" id="f-tier"><span class="lbl">Evidence tier</span></div>
+  <div class="row"><span class="lbl">Only</span>
+    <label class="toggle"><input type="checkbox" id="t-short">On the shortlist</label>
+    <label class="toggle"><input type="checkbox" id="t-route">Live programme route</label>
+    <label class="toggle"><input type="checkbox" id="t-clean">No watches</label>
+    <label class="toggle"><input type="checkbox" id="t-pilot">Has alumni data</label>
+  </div>
+  <div class="row"><span class="lbl">Thresholds</span>
+    <span class="na">topic fit &ge;</span><input id="fitmin" class="num" type="number" min="0" max="100" step="5" placeholder="0" aria-label="Minimum topic fit percent">
+    <span class="na">computational &ge;</span><input id="compmin" class="num" type="number" min="0" max="100" step="5" placeholder="0" aria-label="Minimum computational share percent">
+    <span class="na">lab papers &ge;</span><input id="papmin" class="num" type="number" min="0" placeholder="0" aria-label="Minimum current-lab papers">
+  </div>
+</section>
+
+<div class="status">
+  <div id="count" aria-live="polite"></div>
+  <div class="row" style="gap:8px">
+    <button class="btn" id="copy">Copy table as CSV</button>
+    <button class="btn" id="theme">Toggle theme</button>
+  </div>
+</div>
+<div id="copyfallback" hidden>
+  <p class="na">The browser blocked the clipboard. Select the text below and copy it.</p>
+  <textarea id="copytext" readonly rows="6" style="width:100%" aria-label="CSV text"></textarea>
+</div>
+
+<div class="frame" id="frame">
+  <table id="tbl">
+    <thead><tr id="head"></tr></thead>
+    <tbody id="body"></tbody>
+  </table>
+  <div class="more" id="morewrap" hidden><button class="btn" id="more">Show 100 more</button></div>
+</div>
+
+<section class="chartbox">
+  <h2>The two views are nearly independent</h2>
+  <p>Valuation gap across, internship score up, for the filtered labs (up to 400 drawn). The index finds labs whose
+  output runs ahead of their institution; an internship letter is worth more from a recognised one. Spearman between
+  the two is about &minus;0.06 over the shortlist, so a lab in the top right is rare rather than typical. Colour is
+  the access route, and every point is also in the table above.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--under)"></i>Live programme route</span>
+    <span><i class="sw" style="background:var(--muted)"></i>Direct contact only</span>
+    <span><i class="sw" style="background:var(--over)"></i>Route closed or not eligible</span>
+  </div>
+  <svg id="scatter" viewBox="0 0 900 420" role="img" aria-labelledby="sctitle"><title id="sctitle">Valuation gap against internship score for the filtered labs</title></svg>
+  <p id="scnote" class="na"></p>
+</section>
+
+<footer>
+  <div>Click a name for the full record. Click a column header to sort, again to reverse; missing values sort last.</div>
+  <div>Generated locally from OpenAlex by <span class="num-mono">src/p9e_screener.py</span>. <b>This page stays on
+  this machine.</b> It ranks named researchers on incomplete evidence and is a reading list for one student's own
+  decisions, not an assessment to publish or share.</div>
+  <div id="meta"></div>
+</footer>
+</div>
+
+<dialog id="prof">
+  <div class="dhead">
+    <div><h3 id="pname"></h3><div class="dsub" id="pinst"></div></div>
+    <button class="btn" id="pclose">Close</button>
+  </div>
+  <div class="dbody" id="pbody"></div>
+</dialog>
+
+<script>
+const DATA = /*__DATA__*/[];
+const META = /*__META__*/{};
+
+const REACH = ["program country", "second tier", "india domestic", "other"];
+const REACH_LABEL = { "program country": "Programme country", "second tier": "Second tier",
+  "india domestic": "India (domestic)", "other": "Outside" };
+const STAGES = ["new", "early", "established", "senior"];
+const TIERS = ["A measured", "B early signal"];
+const WATCH_LABEL = { subgroup: "Sub-group of a larger lab", "co-led": "Co-led unit",
+  "inst-level": "Institution-level citation pattern", prolific: "40+ papers in a year",
+  "long-span": "Record spans over 50 years", "cite-conc": "Concentrated citing institutions",
+  retraction: "One retraction as corresponding author" };
+
+const COLS = [
+  { k: "n", label: "PI", type: "name", cls: "l" },
+  { k: "i", label: "Institution", type: "text", cls: "l" },
+  { k: "c", label: "Country", type: "text", cls: "l" },
+  { k: "sg", label: "Stage", type: "text", cls: "l" },
+  { k: "tr", label: "Tier", type: "tier", cls: "l" },
+  { k: "ut", label: "Unit", type: "unit", cls: "l", tip: "Is this a lab? From byline position on corresponding-author papers 2021-25. Audit item 39: the index was ranking individual researchers as labs" },
+  { k: "ps", label: "Pitch", type: "n1", tip: "Project-first score: computational share, topic fit, reachability" },
+  { k: "is", label: "Internship", type: "n1", tip: "Partial: 57% of the intended weight is measured" },
+  { k: "gp", label: "Gap", type: "gap", tip: "Output minus institutional standing, percentile within stage" },
+  { k: "ft", label: "Topic fit", type: "pct", tip: "Share of work in this repository's own topics" },
+  { k: "cm", label: "Comp.", type: "pct", tip: "Share of work in computational topics" },
+  { k: "q", label: "Quality", type: "n0", tip: "Percentile within stage and tier" },
+  { k: "lv", label: "Letter", type: "n0", tip: "Institutional standing percentile" },
+  { k: "pp", label: "Lab papers", type: "n0", tip: "Corresponding-author articles 2021-25 at the current lab" },
+  { k: "st", label: "Style", type: "style", cls: "l", tip: "P4 adaptability, shortlist only: topic drift credited by quality, or for recently independent PIs the distance from their own early work" },
+  { k: "mt", label: "Trainees", type: "n0", tip: "P7c: distinct first-author trainees 2012-25 who shared an institution with the PI. Not in any score: trainee count is lab size (+0.85 against lab papers)" },
+  { k: "mf", label: "M", type: "n2", tip: "P7c mentorship: trainee first-author papers per trainee-year. Within a lab this predicts a trainee becoming independent (+0.174, n=1594); across labs it does not (+0.095, p=0.13), so it is shown and not scored" },
+  { k: "cp", label: "Per mentor", type: "n1", tip: "P7c capacity: trainees per senior mentor (PI plus anyone last author on 2+ lab papers there). Does not predict trainee launches (-0.03)" },
+  { k: "cl", label: "Load", type: "n1", tip: "P7c capacity: lab papers per active year. Predicts trainee launches at +0.181 beyond quality, which is the OPPOSITE sign to the one the internship pillar intends, so it is not scored. Read it as how busy the PI is" },
+  { k: "ol", label: "Launched", type: "text", tip: "P7c outcomes: departed trainees now corresponding author on 2+ papers in the PI's subfields, over departed trainees with a usable record. Blank means the lab is too young to have any" },
+  { k: "he", label: "Eligible?", type: "text", cls: "l", tip: "P7b, and the most useful column on this page: what the lab's OWN join/openings page says about an external undergraduate who needs a visa. 'closed' is always a quoted sentence, never an inference - the two labs that say no in writing rank 1st and 3rd of 40 on pitch score. 'silent' means the page names only PhD and postdoc routes, which is not a refusal. Hover the Note column for the words" },
+  { k: "hq", label: "In their words", type: "text", cls: "l", tip: "P7b: the sentence from the lab's own page that settles eligibility, or the evidence that it hosts undergraduates" },
+  { k: "ge", label: "Elig? (rule)", type: "text", cls: "l", tip: "P7g: the SAME question asked of every shortlisted lab, but by keyword rules over the lab's own pages rather than by eye - so it is a pointer to the page to open, not a verdict. Blank means no page could be read: two thirds of the shortlist declares no findable URL in ORCID or Wikidata, and a search engine answers a script with a bot challenge. Where the P7b hand read covered a lab, the Eligible? column is the one to trust. p7h section 1 measures the rules against a person on the same pages" },
+  { k: "gq", label: "Rule quote", type: "text", cls: "l", tip: "P7g: the sentence the rules fired on, verbatim from the page in the next column. Read it before believing the verdict" },
+  { k: "gu", label: "Rule page", type: "text", cls: "l", tip: "P7g: the page that sentence came from" },
+  { k: "hp", label: "Read", type: "text", cls: "l", tip: "P7b hand read: group-site pages read, and how many of the seven rubric grades had any evidence. Only 2 of the first 14 finalists publish alumni destinations and only 3 publish anything that counts as crediting or celebrating a trainee, so a blank here is usually the lab's website, not the lab" },
+  { k: "hc", label: "On site", type: "n0", tip: "P7b: people the lab's own site lists today, counted by hand. For young labs this is far above the OpenAlex trainee count, which needs two first-author papers before it sees anyone" },
+  { k: "hu", label: "UGs", type: "n0", tip: "P7b: undergraduate researchers or past interns the lab names on its own pages. The internship pillar's most direct signal, and one no bibliometric source can see. Not scored: it is read off 14 labs so far" },
+  { k: "hn", label: "Note", type: "text", cls: "l", tip: "P7b: what the grades rest on, in the reader's words. One reader's judgement on partial public evidence, which is why none of it is in a score" },
+  { k: "ac", label: "Access", type: "access", cls: "l" },
+  { k: "w", label: "Watches", type: "watch", cls: "l" },
+];
+
+let S, shown = 100, sortKey = "ps", sortDir = -1;
+const DEFAULT = () => ({ q: "", country: "", reach: [], stage: [], tier: [],
+  short: true, route: false, clean: false, pilot: false, fitmin: "", compmin: "", papmin: "" });
+S = DEFAULT();
+try { const sv = JSON.parse(localStorage.getItem("lvi-pi-screener-v1") || "null"); if (sv) S = Object.assign(DEFAULT(), sv); } catch (e) {}
+const save = () => { try { localStorage.setItem("lvi-pi-screener-v1", JSON.stringify(S)); } catch (e) {} };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const n1 = (v) => (v == null ? '<span class="na">&ndash;</span>' : v.toFixed(1));
+const n0 = (v) => (v == null ? '<span class="na">&ndash;</span>' : Math.round(v));
+const n2 = (v) => (v == null ? '<span class="na">&ndash;</span>' : v.toFixed(2));
+const pct = (v) => (v == null ? '<span class="na">&ndash;</span>' : Math.round(v * 100) + "%");
+
+function chips(host, values, labels, key) {
+  host.querySelectorAll(".chip").forEach((e) => e.remove());
+  values.forEach((v) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = labels ? labels[v] || v : v;
+    b.setAttribute("aria-pressed", S[key].includes(v) ? "true" : "false");
+    b.onclick = () => {
+      S[key] = S[key].includes(v) ? S[key].filter((x) => x !== v) : S[key].concat([v]);
+      b.setAttribute("aria-pressed", S[key].includes(v) ? "true" : "false");
+      shown = 100; save(); render();
+    };
+    host.appendChild(b);
+  });
+}
+
+function filtered() {
+  const q = S.q.trim().toLowerCase();
+  const fmin = S.fitmin === "" ? null : Number(S.fitmin) / 100;
+  const cmin = S.compmin === "" ? null : Number(S.compmin) / 100;
+  const pmin = S.papmin === "" ? null : Number(S.papmin);
+  return DATA.filter((r) => {
+    if (q && !(String(r.n).toLowerCase().includes(q) || String(r.i).toLowerCase().includes(q))) return false;
+    if (S.country && r.c !== S.country) return false;
+    if (S.reach.length && !S.reach.includes(r.rc)) return false;
+    if (S.stage.length && !S.stage.includes(r.sg)) return false;
+    if (S.tier.length && !S.tier.includes(r.tr)) return false;
+    if (S.short && !r.sl) return false;
+    if (S.route && !(r.lr && r.lr.length)) return false;
+    if (S.clean && r.w && r.w.length) return false;
+    if (S.pilot && !r.pl) return false;
+    if (fmin != null && !(r.ft >= fmin)) return false;
+    if (cmin != null && !(r.cm >= cmin)) return false;
+    if (pmin != null && !(r.pp >= pmin)) return false;
+    return true;
+  });
+}
+
+function sorted(rows) {
+  const col = COLS.find((c) => c.k === sortKey) || COLS[5];
+  return rows.slice().sort((a, b) => {
+    let x = a[col.k], y = b[col.k];
+    if (col.type === "name" || col.type === "text" || col.type === "tier") {
+      x = String(x || ""); y = String(y || "");
+      return sortDir * x.localeCompare(y);
+    }
+    if (col.type === "access") { x = (a.lr || []).length; y = (b.lr || []).length; }
+    if (col.type === "watch") { x = (a.w || []).length; y = (b.w || []).length; }
+    const ax = x == null || Number.isNaN(x), ay = y == null || Number.isNaN(y);
+    if (ax && ay) return 0;
+    if (ax) return 1;                                  /* missing always last */
+    if (ay) return -1;
+    return sortDir * (x - y);
+  });
+}
+
+function cell(r, col) {
+  switch (col.type) {
+    case "name": return '<button type="button" data-k="' + esc(r.k) + '">' + esc(r.n) + "</button>";
+    case "tier": return '<span class="tag">' + (r.tr === "A measured" ? "A" : "B") + "</span>";
+    case "unit": {
+      // "unmeasured" is shown, never blanked: most of the pool has no byline data and
+      // silently printing "lab" would make exactly the claim audit item 39 objected to.
+      if (!r.ut) return '<span class="na" title="no byline data for this PI">not measured</span>';
+      if (r.ut === "individual") return '<span class="tag stop" title="corresponding and first author on 70%+ of papers: a researcher without a group, not a lab head">Individual</span>';
+      if (r.ut === "small group") return '<span class="tag hold" title="high first-author share or fewer than 25 distinct co-authors">Small group</span>';
+      return '<span class="tag">Lab</span>';
+    }
+    case "n1": return n1(r[col.k]);
+    case "n2": return n2(r[col.k]);
+    case "n0": return n0(r[col.k]);
+    case "pct": return pct(r[col.k]);
+    case "gap": {
+      const v = r[col.k];
+      if (v == null) return '<span class="na">&ndash;</span>';
+      const c = v >= 60 ? "pos" : v <= 40 ? "neg" : "";
+      return '<span class="' + c + '">' + Math.round(v) + "</span>";
+    }
+    case "style": {
+      if (!r.st) return '<span class="na">&ndash;</span>';
+      const cls = r.st === "Fad-chaser" ? "stop" : r.st === "Rising" ? "go" : "";
+      return '<span class="tag ' + cls + '" title="adaptability score ' + (r.ad == null ? "n/a" : r.ad) + '">' + esc(r.st) + "</span>";
+    }
+    case "access": {
+      if (r.lr && r.lr.length) return '<span class="tag go">' + esc(r.lr[0]) + "</span>";
+      if (r.ac && r.ac.indexOf("ineligible") >= 0) return '<span class="tag stop">Not eligible</span>';
+      if (r.ac && r.ac.indexOf("closed") >= 0) return '<span class="tag stop">2027 closed</span>';
+      return '<span class="tag">Direct contact</span>';
+    }
+    case "watch":
+      return (r.w || []).length
+        ? r.w.map((x) => '<span class="tag warn" title="' + esc(WATCH_LABEL[x] || x) + '">' + esc(x) + "</span>").join(" ")
+        : '<span class="na">&ndash;</span>';
+    default: return esc(r[col.k]);
+  }
+}
+
+function render() {
+  $("q").value = S.q; $("country").value = S.country;
+  $("t-short").checked = S.short; $("t-route").checked = S.route;
+  $("t-clean").checked = S.clean; $("t-pilot").checked = S.pilot;
+  $("fitmin").value = S.fitmin; $("compmin").value = S.compmin; $("papmin").value = S.papmin;
+
+  const rows = sorted(filtered());
+  const head = $("head"); head.innerHTML = "";
+  COLS.forEach((c) => {
+    const th = document.createElement("th");
+    th.textContent = c.label; th.className = (c.cls || "") + (sortKey === c.k ? " sorted" : "");
+    if (c.tip) th.title = c.tip;
+    th.setAttribute("aria-sort", sortKey === c.k ? (sortDir === 1 ? "ascending" : "descending") : "none");
+    th.onclick = () => {
+      if (sortKey === c.k) sortDir = -sortDir;
+      else { sortKey = c.k; sortDir = (c.type === "name" || c.type === "text" || c.type === "tier") ? 1 : -1; }
+      render();
+    };
+    head.appendChild(th);
+  });
+
+  const body = $("body"); body.innerHTML = "";
+  rows.slice(0, shown).forEach((r) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = COLS.map((c) => '<td class="' + (c.cls || "") + (c.type === "name" ? " name" : "") + '">' + cell(r, c) + "</td>").join("");
+    body.appendChild(tr);
+  });
+  body.querySelectorAll("button[data-k]").forEach((b) => { b.onclick = () => profile(b.dataset.k); });
+
+  $("count").textContent = rows.length + " labs match" + (rows.length > shown ? ", showing " + shown : "")
+    + " · " + DATA.length + " in the pool";
+  $("morewrap").hidden = rows.length <= shown;
+  drawScatter(rows);
+}
+
+function drawScatter(rows) {
+  const svg = $("scatter");
+  const W = 900, H = 420, m = { t: 14, r: 16, b: 44, l: 52 };
+  const pts = rows.filter((r) => r.gp != null && r.is != null).slice(0, 400);
+  let g = '<g>';
+  for (let v = 0; v <= 100; v += 25) {
+    const x = m.l + (v / 100) * (W - m.l - m.r);
+    const y = H - m.b - (v / 100) * (H - m.t - m.b);
+    g += '<line class="gl" x1="' + x + '" y1="' + m.t + '" x2="' + x + '" y2="' + (H - m.b) + '"/>';
+    g += '<line class="gl" x1="' + m.l + '" y1="' + y + '" x2="' + (W - m.r) + '" y2="' + y + '"/>';
+    g += '<text class="tick" x="' + x + '" y="' + (H - m.b + 15) + '" text-anchor="middle">' + v + "</text>";
+    g += '<text class="tick" x="' + (m.l - 8) + '" y="' + (y + 3) + '" text-anchor="end">' + v + "</text>";
+  }
+  g += '<line class="ax" x1="' + m.l + '" y1="' + (H - m.b) + '" x2="' + (W - m.r) + '" y2="' + (H - m.b) + '"/>';
+  g += '<line class="ax" x1="' + m.l + '" y1="' + m.t + '" x2="' + m.l + '" y2="' + (H - m.b) + '"/>';
+  g += '<text class="axlab" x="' + ((W + m.l - m.r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">Valuation gap percentile</text>';
+  g += '<text class="axlab" transform="translate(14,' + ((H - m.b + m.t) / 2) + ') rotate(-90)" text-anchor="middle">Internship score</text>';
+  pts.forEach((r) => {
+    const x = m.l + (r.gp / 100) * (W - m.l - m.r);
+    const y = H - m.b - (r.is / 100) * (H - m.t - m.b);
+    const col = (r.lr && r.lr.length) ? "var(--under)"
+      : (r.ac && (r.ac.indexOf("ineligible") >= 0 || r.ac.indexOf("closed") >= 0)) ? "var(--over)" : "var(--muted)";
+    g += '<circle class="dot" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + col + '">'
+      + "<title>" + esc(r.n) + " — " + esc(r.i) + " · gap " + Math.round(r.gp)
+      + ", internship " + r.is.toFixed(0) + "</title></circle>";
+  });
+  g += "</g>";
+  svg.innerHTML = svg.querySelector("title").outerHTML + g;
+  $("scnote").textContent = pts.length < rows.length
+    ? "Showing the first " + pts.length + " of " + rows.length + " matching labs; narrow the filters to see the rest."
+    : pts.length + " labs drawn.";
+}
+
+function profile(key) {
+  const r = DATA.find((x) => String(x.k) === String(key));
+  if (!r) return;
+  $("pname").textContent = r.n;
+  $("pinst").textContent = r.i + " · " + r.c + " · " + r.sg + " · tier " + (r.tr === "A measured" ? "A" : "B");
+  const kv = [
+    ["Project-pitch score", n1(r.ps)], ["Internship score", n1(r.is) + " <span class='na'>(57% measured)</span>"],
+    ["Valuation gap", n0(r.gp)], ["Topic fit", pct(r.ft)], ["Computational share", pct(r.cm)],
+    ["Quality percentile", n0(r.q)], ["Trajectory percentile", n0(r.t)], ["Letter value", n0(r.lv)],
+    ["Lab papers 2021-25", n0(r.pp)], ["Top-10% share", pct(r.s10)],
+    ["Distinct co-authors", r.co == null ? "<span class='na'>not measured</span>" : n0(r.co)],
+    ["Journals used", n0(r.nv)],
+  ];
+  let h = '<div class="kv">' + kv.map((p) => "<div><dt>" + p[0] + "</dt><dd>" + p[1] + "</dd></div>").join("") + "</div>";
+
+  h += '<div class="dsec"><h4>Access</h4><p>' + esc(r.ac || "not assessed") + ".</p>";
+  if (r.lr && r.lr.length) h += "<p>Live route: <b>" + r.lr.map(esc).join("; ") + "</b>"
+    + (r.nd ? ", next deadline " + esc(r.nd) : "") + ".</p>";
+  if (r.br) h += '<p class="na">Closed or ineligible: ' + esc(r.br) + ".</p>";
+  h += "</div>";
+
+  if (r.w && r.w.length) {
+    h += '<div class="dsec"><h4>Watches</h4><p>Shown for reading, not exclusion.</p><ul>'
+      + r.w.map((x) => "<li>" + esc(WATCH_LABEL[x] || x) + "</li>").join("") + "</ul></div>";
+  }
+  if (r.p7) {
+    const p = r.p7;
+    h += '<div class="dsec"><h4>People signals (pilot)</h4>';
+    if (p.intake) h += "<p><b>Intake evidence:</b> " + esc(p.intake) + "</p>";
+    if (p.cov != null) h += "<p>Alumni traced: " + Math.round(p.cov * 100) + "% of those listed"
+      + (p.n != null ? " (" + p.n + " listed)" : "") + ". Aggregates only; no individual is named.</p>";
+    if (p.acad != null) h += "<p>Went to academia " + Math.round(p.acad * 100) + "%, industry R&amp;D "
+      + Math.round((p.ind || 0) * 100) + "%, founded something " + Math.round((p.found || 0) * 100) + "%.</p>";
+    if (p.enc != null) h += "<p>Public encouragement of trainees: " + p.enc + " acts per year observed.</p>";
+    if (p.admin) h += '<p class="na">Other roles: ' + esc(p.admin) + "</p>";
+    h += "</div>";
+  } else {
+    h += '<div class="dsec"><h4>People signals</h4><p class="na">Not in the 77-lab pilot: no mentorship, capacity or alumni evidence for this lab yet. That is also why the internship score is partial.</p></div>';
+  }
+  const links = [];
+  if (r.oa) links.push('<a href="https://openalex.org/' + esc(r.oa) + '" target="_blank" rel="noreferrer noopener">OpenAlex</a>');
+  if (r.or) links.push('<a href="' + esc(r.or) + '" target="_blank" rel="noreferrer noopener">ORCID</a>');
+  if (links.length) h += '<div class="dsec"><h4>Sources</h4><p>' + links.join(" &middot; ") + "</p></div>";
+  $("pbody").innerHTML = h;
+  $("prof").showModal();
+}
+
+/* wiring */
+chips($("f-reach"), REACH, REACH_LABEL, "reach");
+chips($("f-stage"), STAGES, null, "stage");
+chips($("f-tier"), TIERS, { "A measured": "A (10+ papers)", "B early signal": "B (6-9)" }, "tier");
+const countries = Array.from(new Set(DATA.map((r) => r.c).filter(Boolean))).sort();
+countries.forEach((c) => { const o = document.createElement("option"); o.value = o.textContent = c; $("country").appendChild(o); });
+
+$("q").oninput = (e) => { S.q = e.target.value; shown = 100; save(); render(); };
+$("country").onchange = (e) => { S.country = e.target.value; shown = 100; save(); render(); };
+$("sortsel").onchange = (e) => {
+  sortKey = { pitch: "ps", intern: "is", gap: "gp", fit: "ft" }[e.target.value]; sortDir = -1; render();
+};
+[["t-short", "short"], ["t-route", "route"], ["t-clean", "clean"], ["t-pilot", "pilot"]].forEach(([id, key]) => {
+  $(id).onchange = (e) => { S[key] = e.target.checked; shown = 100; save(); render(); };
+});
+[["fitmin", "fitmin"], ["compmin", "compmin"], ["papmin", "papmin"]].forEach(([id, key]) => {
+  $(id).oninput = (e) => { S[key] = e.target.value; shown = 100; save(); render(); };
+});
+$("more").onclick = () => { shown += 100; render(); };
+$("pclose").onclick = () => $("prof").close();
+$("theme").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : cur === "light" ? "dark" : (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark");
+  document.documentElement.setAttribute("data-theme", next);
+};
+$("presets").onclick = (e) => {
+  const p = e.target.dataset && e.target.dataset.preset;
+  if (!p) return;
+  S = DEFAULT();
+  if (p === "reset") { S.short = false; }
+  if (p === "pitch") { S.short = true; sortKey = "ps"; sortDir = -1; S.compmin = "20"; }
+  if (p === "route") { S.route = true; S.short = true; }
+  if (p === "fit") { S.short = true; S.fitmin = "30"; sortKey = "ft"; sortDir = -1; }
+  if (p === "india") { S.short = false; S.country = "IN"; }
+  if (p === "clean") { S.short = true; S.clean = true; }
+  chips($("f-reach"), REACH, REACH_LABEL, "reach");
+  chips($("f-stage"), STAGES, null, "stage");
+  chips($("f-tier"), TIERS, { "A measured": "A (10+ papers)", "B early signal": "B (6-9)" }, "tier");
+  shown = 100; save(); render();
+};
+$("copy").onclick = async () => {
+  const rows = sorted(filtered());
+  const head = COLS.map((c) => c.label).join(",");
+  const lines = rows.map((r) => COLS.map((c) => {
+    let v = r[c.k];
+    if (c.type === "access") v = (r.lr || []).join("; ") || r.ac;
+    if (c.type === "watch") v = (r.w || []).join(" ");
+    if (v == null) return "";
+    return /[",]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+  }).join(","));
+  const csv = [head].concat(lines).join("\n");
+  try { await navigator.clipboard.writeText(csv); $("copy").textContent = "Copied " + rows.length + " rows"; setTimeout(() => ($("copy").textContent = "Copy table as CSV"), 1800); }
+  catch (err) { $("copyfallback").hidden = false; $("copytext").value = csv; }
+};
+if (META.coverage) $("covnote").textContent = Math.round(META.coverage * 100) + "%";
+$("meta").textContent = "Pool " + DATA.length + " labs · shortlist " + DATA.filter((r) => r.sl).length
+  + " · access table " + (META.programmes || 0) + " programmes · built " + (META.built || "");
+render();
+</script>

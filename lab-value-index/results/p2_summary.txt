@@ -1,0 +1,11 @@
+people scored: 51473
+stage: {'new': 16803, 'established': 14462, 'early': 13117, 'senior': 7091}
+institution reputation source: {'uvi': 30640, 'h': 20832, 'none': 1}
+flags: hyperprolific 666, salami 324, merged record 79 (excluded), long career 816 (watch), first year unusable 168
+corr(Q, PS) 0.33; corr(T, PS) -0.04; corr(Q, T) 0.51
+citation guard: measured 10267, ring flag 850, watch 766; concentration quartiles [0.073, 0.112, 0.177, 0.273]
+attribution: {'career = current lab': 29613, 'includes previous lab (moved, not recounted)': 2730, 'current lab only (moved)': 1288}
+evidence (PIs): {'measured': 20273, 'thin': 12942, 'too few': 416}
+p2d: retraction as corresponding author 397 (2+: 71); sub-group 843, watch 286 / co-led 452 of 8872 checked; same-institution flag 447, watch 422 of 8809 measured; institution-level watch 22 institutions (908 people); CIDRE null model: 4264 flagged of 7195 tested, agreeing with the size-bin flag on 354
+prolific watch (40-72 papers in a year) 2131
+screen passes: 4890 measured (294 of the top 300 fully checked), 1630 on the early-signal list; top 300 countries {'CN': 201, 'IN': 10, 'US': 9, 'EG': 6, 'JP': 4, 'IR': 4, 'KR': 4, 'BD': 4, 'SA': 3, 'PK': 3, 'GB': 3, 'TR': 2}

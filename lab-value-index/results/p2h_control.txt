@@ -1,0 +1,47 @@
+P2h: the integrity flags against an externally labelled set
+
+Labelled set: the 14 universities named by Meho and Akl (Quantitative Science Studies 2025,
+doi:10.1162/qss_a_00339) for output growth over 100% together with a first-authorship decline over
+15 points, 2019-2023. Control set: the four universities that study uses as its own comparison group.
+An institution-level label from an outside study, used to calibrate our checks. Not a finding about
+any individual.
+
+labelled: 109 measured PIs across 13 of the 14 institutions; control: 84 across 4 of 4; rest of pool: 20080
+
+check                                 labelled                   control              rest of pool
+                          fires (n)   data for      fires (n)   data for      fires (n)   data for
+flag_cite_ring              6.4% (7  )    28%        2.4% (2  )    49%        3.5% (706)    36%
+flag_inst_cite              1.8% (2  )    19%        0.0% (0  )    38%        1.2% (244)    30%
+flag_subgroup               0.0% (0  )    19%        2.4% (2  )    38%        2.3% (466)    30%
+flag_salami                 8.3% (9  )   100%        1.2% (1  )   100%        1.6% (314)   100%
+flag_hyperprolific          9.2% (10 )   100%        4.8% (4  )   100%        2.3% (461)   100%
+flag_merged                 0.0% (0  )   100%        2.4% (2  )   100%        0.2% (40 )   100%
+prolific_watch             20.2% (22 )   100%       11.9% (10 )   100%        7.6% (1531)   100%
+subgroup_watch              0.9% (1  )    19%        0.0% (0  )    38%        0.8% (169)    30%
+inst_cite_watch             0.9% (1  )    19%        1.2% (1  )    38%        1.4% (291)    30%
+inst_level_watch           13.8% (15 )    19%        0.0% (0  )    38%        2.1% (415)    30%
+long_span_watch             0.0% (0  )   100%        4.8% (4  )   100%        1.6% (318)   100%
+flag_retraction             2.8% (3  )    19%        1.2% (1  )    38%        1.7% (334)    30%
+flag_cidre                 12.8% (14 )    17%       31.0% (26 )    38%       15.4% (3095)    22%
+passes the screen          17.4% (19 )              38.1% (32 )              26.6% (5342)       
+
+per institution in the labelled set:
+   Future University in Egypt                     not in the pool
+   Chandigarh University                          n=5    any hard flag 2   passes screen 0  
+   GLA University                                 n=7    any hard flag 3   passes screen 1  
+   Lovely Professional University                 n=4    any hard flag 2   passes screen 0  
+   Saveetha University                            n=15   any hard flag 3   passes screen 3  
+   University of Petroleum and Energy Studies     n=7    any hard flag 1   passes screen 3  
+   Al-Mustaqbal University                        n=2    any hard flag 1   passes screen 0  
+   Lebanese American University                   n=1    any hard flag 0   passes screen 0  
+   Imam Mohammad ibn Saud Islamic University      n=6    any hard flag 2   passes screen 1  
+   King Khalid University                         n=7    any hard flag 3   passes screen 2  
+   King Saud University                           n=32   any hard flag 2   passes screen 4  
+   Prince Sattam Bin Abdulaziz University         n=12   any hard flag 3   passes screen 4  
+   Princess Nourah bint Abdulrahman University    n=8    any hard flag 3   passes screen 1  
+   Taif University                                n=3    any hard flag 0   passes screen 0  
+
+verdict: any hard flag fires on 22.9% of the labelled set, 13.1% of the control set and 10.7% of the rest.
+         the screen admits 17.4% of the labelled set against 38.1% of the control set.
+         NOT yet interpretable for these checks, which have data for under 80% of the labelled PIs: {'flag_cite_ring': '28%', 'flag_inst_cite': '19%', 'inst_cite_watch': '19%', 'inst_level_watch': '19%', 'flag_subgroup': '19%', 'subgroup_watch': '19%', 'flag_retraction': '19%', 'flag_cidre': '17%'}.
+         Until those passes finish, read a low rate there as missing data, not a clean result.

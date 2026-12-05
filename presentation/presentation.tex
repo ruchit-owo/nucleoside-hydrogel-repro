@@ -1,0 +1,791 @@
+%=====================================================================
+%  Project presentation  --  Ruchit Ambilduke
+%  Minimalist white academic Beamer theme, 16:9, ~30 minutes.
+%
+%  To see the speaker notes while presenting, uncomment ONE of these:
+%     \setbeameroption{show notes}                 % notes on their own pages
+%     \setbeameroption{show notes on second screen=right}
+%  Leave them commented for a clean slides-only PDF.
+%
+%  The IISc logo is a placeholder box; replace \iisclogo with
+%     \includegraphics[height=1.3cm]{iisc-logo.png}
+%  once you have the official logo file in this folder.
+%=====================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+
+% ---------- colours ----------
+\definecolor{accent}{HTML}{2B4C6F}
+\definecolor{muted}{HTML}{6C7783}
+\definecolor{good}{HTML}{2F6B4F}
+\definecolor{flag}{HTML}{9B3B32}
+\definecolor{rulegrey}{HTML}{D7DEE5}
+
+% ---------- minimalist theme (white background) ----------
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=accent,bg=white}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=muted}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=black,bg=accent!6}
+
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}{--}
+
+% frame title: bold accent, thin rule beneath
+\setbeamertemplate{frametitle}{%
+  \vspace{0.8em}%
+  {\color{accent}\bfseries\large\insertframetitle}\par
+  \vspace{0.25em}%
+  {\color{rulegrey}\rule{\textwidth}{0.6pt}}%
+  \vspace{-0.2em}%
+}
+
+% minimalist footer: small muted page number, bottom-right corner
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\scriptsize\insertframenumber}\hspace{1.2em}\vspace{0.8em}%
+}
+
+% ---------- IISc logo placeholder ----------
+\newcommand{\iisclogo}{%
+  \setlength{\fboxrule}{0.6pt}\color{muted}%
+  \fbox{\parbox[c][1.2cm][c]{2.6cm}{\centering\footnotesize IISc logo\\[2pt]\tiny(placeholder)}}%
+}
+
+% small helper for coloured inline words
+\newcommand{\hl}[1]{{\color{accent}\textbf{#1}}}
+\newcommand{\bad}[1]{{\color{flag}\textbf{#1}}}
+\newcommand{\ok}[1]{{\color{good}\textbf{#1}}}
+
+%=====================================================================
+\begin{document}
+
+% ---------------- Title ----------------
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vspace{0.4cm}
+  \hfill\iisclogo\par
+  \vspace{0.8cm}
+  {\color{accent}\bfseries\Large From a published model to honest predictions\par}
+  \vspace{0.3em}
+  {\color{black}\large Reproducing and re-examining a machine-learning model\\
+  for nucleoside hydrogels\par}
+  \vspace{1.4cm}
+  {\bfseries Ruchit Ambilduke}\par
+  \vspace{0.2em}
+  {\color{muted} Indian Institute of Science, Bengaluru\par}
+  \vspace{0.2em}
+  {\color{muted}\small Project presentation}\par
+  \vfill
+  {\color{muted}\footnotesize Based on: Li et al., \textit{Nature Communications} \textbf{15}, 2603 (2024)}
+\note{
+Good [morning/afternoon]. Over the next half hour I will walk through a project
+where I took a published machine-learning model --- one that predicts whether a
+molecule forms a water gel --- reproduced it exactly, then asked a simple question:
+is the reported performance real? I will show that most of it reproduces, that a
+part of it was measured in a way that made it look better than it is, and that the
+model is still genuinely useful once measured honestly. I will keep the language
+plain and explain each idea as we go.
+}
+\end{frame}
+}
+
+% ---------------- Outline + timing ----------------
+\begin{frame}{What this talk covers}
+  \begin{columns}[T]
+  \column{0.58\textwidth}
+  \begin{enumerate}
+    \item The problem and the paper I started from
+    \item The data and the original model
+    \item Did it reproduce?
+    \item The catch: a hidden measurement error
+    \item How much the choices really matter
+    \item Knowing when \emph{not} to trust the model
+    \item New predictions, and what I take away
+  \end{enumerate}
+  \column{0.40\textwidth}
+  {\color{muted}\small Rough timing (30 min):}\par
+  \vspace{0.3em}
+  {\small
+  \begin{tabular}{@{}ll@{}}
+  Problem \& data      & 6 min \\
+  Reproduction         & 3 min \\
+  The hidden error     & 7 min \\
+  Sensitivity checks   & 5 min \\
+  Trust \& uncertainty & 6 min \\
+  Predictions \& wrap  & 3 min \\
+  \end{tabular}}
+  \end{columns}
+\end{frame}
+\note{
+Here is the road map. The heart of the talk is item four --- the hidden
+measurement error --- and item six, knowing when not to trust the model, which is
+the part I think is most useful. I have put a rough time budget on the right so I
+keep to thirty minutes. I will pause for questions at the end, but feel free to
+stop me if anything is unclear.
+}
+
+%=====================================================================
+\section{The problem}
+%=====================================================================
+
+\begin{frame}{The question a chemist actually asks}
+  \begin{columns}[T]
+  \column{0.60\textwidth}
+  \textbf{If I draw a new molecule, will it turn water into a gel?}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item A \hl{gel} is mostly water, yet holds its shape --- like jelly.
+    \item Certain small molecules, called \hl{gelators}, stack into fibres that
+    trap the water.
+    \item We study \hl{nucleosides} --- the sugar-plus-base building blocks of
+    DNA/RNA --- and their close relatives.
+    \item Gelators are usually found \emph{by accident}. A reliable predictor
+    would save a lot of synthesis.
+  \end{itemize}
+  \column{0.38\textwidth}
+  \begin{block}{Why it is hard}
+  \small Gelation is a \emph{group} behaviour of millions of molecules. It is hard
+  to read off the structure of a single molecule --- like guessing whether a crowd
+  will queue or crush from one person's photo.
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+The whole project sits on one practical question: will a molecule gel water? A gel
+is mostly water but behaves like a soft solid --- think of jelly. The molecules
+that cause this, gelators, stack into long fibres that hold the water still. We
+focus on nucleosides, the building blocks of DNA and RNA, because their shapes are
+rich in the kind of sticky, directional bonding that gels need. The catch, on the
+right, is that gelation is a collective behaviour --- it depends on how millions of
+copies interact --- so it is genuinely hard to predict from one molecule's
+structure. That is exactly the kind of problem people hope machine learning can
+help with.
+}
+
+\begin{frame}{The paper I started from}
+  \begin{itemize}
+    \item Li et al.\ (2024) built a model to predict gelation for nucleosides.
+    \item From \hl{71 molecules} (38 gelators, 33 non-gelators) they computed
+    thousands of numerical ``descriptors'' of structure, trimmed them down, and
+    trained a simple classifier.
+    \item Reported result: \hl{71\% accuracy}. They then tested 24 new molecules
+    in the lab and got 20 right.
+    \item Crucially, they \ok{shared everything} --- data, descriptors, code. That
+    openness is what made this project possible.
+  \end{itemize}
+  \vspace{0.4em}
+  {\color{muted}\small My goal was not to criticise, but to check: reproduce it,
+  then measure honestly how much it really knows.}
+\end{frame}
+\note{
+The starting point is a 2024 paper in Nature Communications. They collected 71
+nucleoside molecules, each labelled gelator or not, described each with thousands
+of structural numbers, selected a small subset, and trained a classifier that
+reached 71 percent accuracy. They also did something many machine-learning papers
+skip: they tested 24 fresh molecules at the bench and got 20 right. Most
+importantly for me, they published their data and code. I want to stress the tone
+here: this is not a hit piece. The openness of the paper is exactly what let me
+examine it, and I will keep the credit where it is due throughout.
+}
+
+\begin{frame}{My project in one picture}
+  \begin{center}
+  \vspace{0.2em}
+  {\large
+  \ok{Reproduce} \;\;$\longrightarrow$\;\;
+  \bad{Check honestly} \;\;$\longrightarrow$\;\;
+  \hl{Improve} \;\;$\longrightarrow$\;\;
+  \hl{Predict}}
+  \end{center}
+  \vspace{0.6em}
+  \begin{itemize}
+    \item \ok{Reproduce} the published numbers exactly, from their data.
+    \item \bad{Check} whether the headline was measured fairly (it was not, quite).
+    \item \hl{Improve} the method and test what the result depends on.
+    \item \hl{Predict} new candidates --- and, importantly, flag which predictions
+    to distrust.
+  \end{itemize}
+\end{frame}
+\note{
+The project has four stages, and this arrow sums up the whole talk. First,
+reproduce their numbers exactly, so that any later difference is clearly due to a
+change in method, not a mistake on my side. Second, check whether the headline
+number was measured fairly --- and I will show it was slightly not. Third, improve
+the method and ask how sensitive the result is to the many choices they made.
+Fourth, make new predictions, but with an honest label on each saying how much to
+trust it. Keep this arrow in mind; every section maps onto one of these words.
+}
+
+%=====================================================================
+\section{The data and the model}
+%=====================================================================
+
+\begin{frame}{How a molecule becomes numbers}
+  \begin{columns}[T]
+  \column{0.55\textwidth}
+  A model only understands numbers, so each molecule is turned into a long list of
+  measurements:
+  \begin{itemize}
+    \item written first as a short text code (\hl{SMILES});
+    \item then measured in thousands of ways --- weight, atom counts, surface
+    charge, shape indices --- giving \hl{4175 descriptors} per molecule.
+  \end{itemize}
+  \vspace{0.4em}
+  {\color{muted}\small Like describing a person by height, weight, age --- you can't
+  hand over the person, so you hand over measurements.}
+  \column{0.43\textwidth}
+  \begin{block}{The awkward shape of the data}
+  \small
+  \begin{center}
+  \textbf{71} molecules \\[2pt] described by \\[2pt] \textbf{4175} numbers
+  \end{center}
+  Far more columns than rows. With so many measurements and so few molecules, a
+  model can separate them \emph{by luck}. This one fact drives everything that
+  follows.
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+Before any learning, the molecules become numbers. Each is written as a compact
+text string called SMILES, and then software measures it in thousands of ways ---
+weight, counts of atoms, surface charge, shape. The analogy on the left: you cannot
+hand a computer a molecule, so you hand it a measurement sheet, the way you would
+describe a person by height and weight rather than shipping the person. Now look at
+the box on the right, because it is the single most important fact in the talk: 71
+molecules, but 4175 measurements each. Far more columns than rows. When you have
+that many knobs and so few examples, a model can nearly always find some
+combination that separates them purely by chance. Everything that follows is about
+that danger.
+}
+
+\begin{frame}{The model, and the number to beat}
+  \begin{columns}[T]
+  \column{0.58\textwidth}
+  \textbf{The recipe (four algorithms tried; the simplest won):}
+  \begin{enumerate}
+    \item Keep only descriptors that differ between gelators and non-gelators.
+    \item Drop descriptors that repeat the same information.
+    \item Trim to a final \hl{24 descriptors}.
+    \item Train \hl{logistic regression} --- a simple ``points system'' that adds up
+    weighted features into a probability.
+  \end{enumerate}
+  \column{0.40\textwidth}
+  \begin{block}{The honest yardstick}
+  \small Always guessing ``gelator'' (the commoner class) is right
+  \textbf{53.5\%} of the time. \\[3pt]
+  So \textbf{any accuracy must be compared to 0.535}, not to zero. The paper's 0.71
+  is above it --- the question is by how much, honestly.
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+The model is built in four steps: filter the descriptors down to those that seem to
+differ between gelators and non-gelators, remove redundant ones, trim to a final
+24, and train a logistic regression. That last one is worth a sentence: it is
+essentially a points system, adding up each descriptor times a weight and turning
+the total into a probability. It is the simplest of the four methods they tried,
+and --- a recurring theme --- it also worked best. Now the box on the right is the
+yardstick everyone forgets. Because 38 of 71 are gelators, a model that always
+guesses gelator is already right 53.5 percent of the time. So 71 percent should be
+read against 53.5, not against zero. The real question is how far above that floor
+the model truly sits.
+}
+
+%=====================================================================
+\section{Reproduction}
+%=====================================================================
+
+\begin{frame}{Step 1: Does it reproduce?}
+  \textbf{Yes --- closely.} Starting from their data and rebuilding the whole pipeline:
+  \vspace{0.5em}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \begin{itemize}
+    \item The descriptor-trimming reproduces \emph{exactly} (same 144, then 40,
+    then 24 descriptors).
+    \item The best model reproduces to \ok{three decimal places}.
+  \end{itemize}
+  \column{0.5\textwidth}
+  {\small
+  \begin{tabular}{@{}lcc@{}}
+  \toprule
+  & mine & paper \\
+  \midrule
+  accuracy & 0.710 & 0.71 \\
+  AUC      & 0.840 & 0.84 \\
+  descriptors & 24 & 24 \\
+  \bottomrule
+  \end{tabular}}
+  \end{columns}
+  \vspace{0.7em}
+  \begin{block}{Why this step matters before any criticism}
+  \small If I can reproduce their exact number, then any \emph{later} difference is
+  clearly caused by a change I make on purpose --- not by an error in my code. This
+  is what makes the rest of the talk a fair comparison.
+  \end{block}
+\end{frame}
+\note{
+The first job is pure reproduction. Working only from their published data, I
+rebuilt the entire pipeline. The descriptor trimming reproduces exactly --- the same
+144, then 40, then 24 descriptors, name for name. And the final model matches to
+three decimal places: accuracy 0.710 against their 0.71, AUC 0.84, 24 descriptors.
+Why spend a slide on this? Because it is what makes everything afterwards fair.
+Once I can hit their exact number, any change I see later must be due to a
+deliberate change in method on my side, not a bug. Reproduction is the control
+condition for the whole study.
+}
+
+%=====================================================================
+\section{The hidden error}
+%=====================================================================
+
+\begin{frame}{The catch: the test wasn't fully blind}
+  \begin{columns}[T]
+  \column{0.56\textwidth}
+  To measure fairly, you hide some molecules, train, then test on the hidden ones.
+  \vspace{0.4em}
+
+  But in the paper, the descriptor \emph{selection} looked at \bad{all 71
+  molecules} --- including the ones later hidden for testing --- \emph{before} the
+  test.
+  \vspace{0.4em}
+
+  So the features were chosen partly using the answers to the test. The test was no
+  longer blind. This is called \bad{data leakage}.
+  \column{0.42\textwidth}
+  \begin{block}{Everyday version}
+  \small A teacher writes an exam, but first peeks at the students' answer sheets to
+  decide which topics to include. The class scores brilliantly --- but did they
+  understand, or was the exam shaped around what they knew? You can no longer tell.
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+Now the heart of the talk. To measure a model fairly, you hide some molecules,
+train on the rest, and test on the hidden ones --- so the test is genuinely blind.
+The problem is that in the paper, the step that selects which descriptors to keep
+looked at all 71 molecules, including the ones later hidden for testing, and it did
+this before the testing. So the features were chosen using information from the
+test molecules. The test stopped being blind. The name for this is data leakage.
+The everyday version on the right is the one I would use with a non-specialist: a
+teacher who peeks at the answer sheets before writing the exam. The class scores
+well, but you can no longer tell whether they understood or whether the exam was
+quietly shaped around them.
+}
+
+\begin{frame}{The fix, and what it costs}
+  \begin{columns}[T]
+  \column{0.46\textwidth}
+  \textbf{The honest way:} redo the descriptor selection \emph{inside} the hidden-
+  and-test loop, so the test molecules are never seen while choosing features.
+  \vspace{0.5em}
+
+  I then added the leaks back \emph{one at a time} to see which one mattered.
+  \vspace{0.5em}
+
+  {\small\color{muted} Bars: accuracy as each shortcut is added back.
+  The number in each bar is the jump it causes.}
+  \column{0.53\textwidth}
+  \includegraphics[width=\linewidth]{fig_leak_ladder.pdf}
+  \end{columns}
+\end{frame}
+\note{
+The fix is simple to state: redo the feature selection inside the hide-and-test
+loop, so the hidden molecules are never used to choose features. When you do that,
+the accuracy drops. To find out exactly where the drop comes from, I added the
+shortcuts back one at a time --- that is this bar chart. The leftmost green bar is
+the fully honest result. Each bar to the right adds one shortcut back, and the
+number inside each bar is the jump it causes. The story jumps out: almost the whole
+gap comes from the very first shortcut.
+}
+
+\begin{frame}{The honest number, and the one guilty step}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \begin{itemize}
+    \item Honest accuracy: \bad{0.645}, not 0.71.
+    \item Almost the entire gap comes from \bad{one step}: choosing which
+    descriptors to keep using all the labels ($+0.069$).
+    \item The other shortcuts barely matter.
+    \item The honest error bar is also \bad{5$\times$ wider} than reported ---
+    71 molecules simply cannot pin a number tightly.
+  \end{itemize}
+  \column{0.5\textwidth}
+  \begin{block}{Not ``the model is wrong''}
+  \small The number was \emph{measured} optimistically. The fix is precise: choose
+  features without peeking, or --- as I show later --- don't hand-pick features at
+  all. Naming the one guilty step is more useful than saying ``there is leakage.''
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+Two things to take away. First, the honest accuracy is 0.645, not 0.71. Second, and
+more useful, almost the entire difference comes from a single step: choosing which
+of 4175 descriptors to keep while looking at all the labels. The other shortcuts
+barely move the needle. I also found the reported error bar was about five times too
+narrow --- with only 71 molecules you genuinely cannot pin the accuracy tighter than
+roughly plus or minus ten points. I want to be careful with the framing here: this
+does not mean the model is wrong. It means the number was measured optimistically,
+for a reason we can point to precisely. And a precise diagnosis is what lets us fix
+it.
+}
+
+\begin{frame}{But is the model real? A shuffle test}
+  \begin{columns}[T]
+  \column{0.44\textwidth}
+  If the honest number dips near the ``always guess'' floor, does the model know
+  \emph{anything}?
+  \vspace{0.4em}
+
+  \textbf{Test:} shuffle the labels randomly --- now there is nothing real to learn
+  --- and re-run everything 1000 times. See how often chance alone scores as well as
+  the real model.
+  \vspace{0.4em}
+
+  \ok{The real model beats the shuffles clearly} (odds of it being a fluke: about
+  1 in 500 on the ranking score). \ok{The signal is real --- just modest.}
+  \column{0.55\textwidth}
+  \includegraphics[width=\linewidth]{fig_permutation_null.pdf}
+  \end{columns}
+\end{frame}
+\note{
+The honest accuracy sits close enough to the floor that a fair sceptic asks: does
+the model know anything at all? Here is a clean way to answer without any new data.
+Shuffle the labels at random, so by construction there is nothing real to learn,
+and run the whole pipeline again --- a thousand times. That builds a picture of what
+``pure luck'' looks like. The green histogram is luck for the honest pipeline; the
+vertical line is the real model, sitting well to the right of it. The odds that the
+real result is a fluke are about one in five hundred on the ranking score. So the
+model is genuinely better than chance --- modest, but real. The correction was to the
+size and the certainty of the claim, not to its existence.
+}
+
+\begin{frame}{A bonus from the same test: the leak, seen directly}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  Look at the \bad{red} histogram (the leaky pipeline on shuffled labels).
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Even with \emph{random} labels --- nothing to learn --- the leaky method
+    scores \bad{above the floor}.
+    \item It ``predicts'' noise, because it got to pick the best-looking descriptors
+    for that noise, then graded itself on it.
+    \item So the reported ranking score of 0.84 should be read against a
+    \bad{noise floor of 0.69}, not against 0.5.
+  \end{itemize}
+  \column{0.5\textwidth}
+  \begin{block}{Two methods, same answer}
+  \small The gap between the red and green histograms is the size of the leak. It
+  matches the ``one guilty step'' number from the bar chart --- two completely
+  different tests agreeing. That agreement is why I trust the conclusion.
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+The same shuffle test gives a bonus. Look at the red histogram, which is the leaky
+pipeline on shuffled labels. Even when the labels are pure noise, with nothing to
+learn, the leaky method still scores above the floor. That is the leak, drawn: it
+gets to pick the descriptors that best fit that particular random noise and then
+grades itself on the same molecules. The practical consequence is that the leaky
+ranking score of 0.84 should be compared with a noise floor of 0.69, not with 0.5.
+And the gap between the red and green histograms is the size of the leak --- which
+matches the number I got from the bar chart by a completely different route. When
+two independent methods give the same answer, that is when I start to trust it.
+}
+
+%=====================================================================
+\section{Sensitivity checks}
+%=====================================================================
+
+\begin{frame}{How much do their specific choices matter?}
+  \begin{columns}[T]
+  \column{0.52\textwidth}
+  The paper interprets its \emph{24 chosen descriptors} chemically. Would a slightly
+  different dataset choose the same 24?
+  \vspace{0.4em}
+
+  \textbf{Test:} re-pick the descriptors on 200 resampled versions of the data and
+  see how often each returns.
+  \vspace{0.4em}
+
+  \bad{They mostly don't return.} Only 2 of 24 come back reliably. The specific list
+  is largely an accident of \emph{which} 71 molecules we happen to have.
+  \column{0.47\textwidth}
+  \includegraphics[width=\linewidth]{fig_selection_stability.pdf}
+  \end{columns}
+\end{frame}
+\note{
+Next I asked how much the paper's specific choices matter, starting with the 24
+descriptors it highlights and interprets chemically. If those 24 are meaningful,
+a slightly different dataset should pick roughly the same ones. So I resampled the
+data 200 times and re-ran the selection each time. The result, on the right: most of
+the 24 do not reliably come back. Only two of them return in most resamples. So the
+specific list is largely an accident of which 71 molecules we happen to have, and
+reading deep chemical meaning into each one is risky. The consolation --- and I say
+this to keep it fair --- is that the descriptors that do return are the interpretable,
+hydrogen-bonding ones the paper's chemical story rests on. The big-picture story
+survives; the exact list does not.
+}
+
+\begin{frame}{Do fancier or free descriptors do better?}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  I compared the paper's commercial descriptors against several \ok{free,
+  open-source} alternatives (including molecular ``fingerprints'').
+  \vspace{0.4em}
+  \begin{itemize}
+    \item Free descriptors match or slightly beat the commercial ones.
+    \item But \emph{everything} tops out around the same ceiling.
+    \item The descriptors are \emph{not} the bottleneck.
+  \end{itemize}
+  \vspace{0.3em}
+  {\color{muted}\small Bonus: a free 150-number descriptor set works as well ---
+  useful for screening new molecules without a licence.}
+  \column{0.5\textwidth}
+  \includegraphics[width=\linewidth]{fig_representation_grid.pdf}
+  \end{columns}
+\end{frame}
+\note{
+A natural follow-up: maybe the descriptors were the limitation, and a richer or
+different set would do better. I compared the paper's commercial descriptors against
+several free, open-source alternatives, including the bit-vector ``fingerprints''
+chemists often use. Two findings. The free options match or slightly beat the
+commercial one --- so you do not need the paid software. But more importantly,
+everything tops out at about the same ceiling. Changing the descriptors buys almost
+nothing. So the descriptors are not the bottleneck. As a practical bonus, one free
+set of just 150 numbers works as well as the paid 4175, which matters for screening
+new molecules later without a licence.
+}
+
+\begin{frame}{So what \emph{is} the bottleneck? The data}
+  \begin{columns}[T]
+  \column{0.46\textwidth}
+  Accuracy versus number of training molecules:
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \ok{Honest (green): still climbing} at 71 molecules --- more data would
+    help.
+    \item \bad{Leaky (red): flat and high} at every size.
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{The punchline:} the leaky measurement would tell a lab they have
+  \emph{enough} data --- because its score is already high everywhere --- and to stop
+  collecting. The honest one says: keep going.
+  \column{0.53\textwidth}
+  \includegraphics[width=\linewidth]{fig_learning_curve.pdf}
+  \end{columns}
+\end{frame}
+\note{
+If the descriptors are not the bottleneck, what is? This chart answers it. On the
+left panel I plot accuracy against the number of training molecules, for both the
+honest and the leaky method. The honest green curve is still climbing at 71
+molecules and has not levelled off --- the classic sign that more data would help.
+The red leaky curve is flat and high at every size. Here is the punchline, and it
+is my favourite point in the whole project: a lab using the leaky measurement would
+see a high score at every dataset size and conclude they already have enough
+molecules, and stop collecting. The leak does not just inflate one number --- it
+hides the fact that the real need is more data. The honest curve is the one that
+tells the truth.
+}
+
+%=====================================================================
+\section{Trust and uncertainty}
+%=====================================================================
+
+\begin{frame}{The most useful question: when to \emph{not} trust it}
+  A prediction is helpful. A prediction that also says ``don't trust me here'' is
+  far more helpful --- a chemist can then skip the shaky ones.
+  \vspace{0.6em}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \textbf{Two ideas of ``uncertain'':}
+  \begin{itemize}
+    \item \hl{Confidence} --- is the predicted probability near 50/50?
+    \item \hl{Familiarity} --- is the molecule like anything the model was trained
+    on, or far from home?
+  \end{itemize}
+  \column{0.5\textwidth}
+  \begin{block}{The test we can actually run}
+  \small The paper tested 24 molecules at the bench and got \textbf{4 wrong}. Those
+  4 real mistakes let me ask: would either idea of ``uncertain'' have warned us?
+  \end{block}
+  \end{columns}
+\end{frame}
+\note{
+Now the part I find most useful. A model that predicts is helpful; a model that also
+tells you when not to trust it is far more helpful, because a chemist can then ignore
+the shaky calls and act on the confident ones. There are two very different ideas of
+``uncertain.'' One is confidence: is the predicted probability close to a coin flip?
+The other is familiarity: is this molecule anything like what the model was trained
+on, or has it wandered somewhere unfamiliar? To decide which idea is the right one,
+I use a gift the paper handed me: they tested 24 molecules at the bench and got four
+wrong. Those four real mistakes let me ask, honestly, would either notion of
+uncertainty have warned us in advance?
+}
+
+\begin{frame}{The answer: familiarity, not confidence}
+  \begin{columns}[T]
+  \column{0.44\textwidth}
+  \begin{itemize}
+    \item \bad{Confidence fails.} The model was, if anything, \emph{more} sure on
+    its mistakes than on its correct calls. Following its confidence would mislead.
+    \item \ok{Familiarity helps.} The mistakes tend to be molecules \emph{far from}
+    the training set --- though it is not perfect.
+  \end{itemize}
+  \vspace{0.3em}
+  {\small\color{muted} Red diamonds = the 4 bench mistakes. They spread across the
+  confidence axis, but sit high on ``distance from training.''}
+  \column{0.55\textwidth}
+  \includegraphics[width=\linewidth]{fig_uncertainty.pdf}
+  \end{columns}
+\end{frame}
+\note{
+The answer is clear and a little surprising. Confidence fails: as a way to spot the
+mistakes it does worse than a coin toss, because the model was actually slightly
+more sure on its errors than on its correct calls. Following its confidence would
+have led you straight into the mistakes. Familiarity, on the other hand, helps: the
+errors tend to be molecules structurally far from anything in the training set. In
+the left panel the red diamonds are the four bench mistakes; notice they are spread
+all across the horizontal confidence axis --- confidence does not separate them ---
+but they sit high on the vertical ``distance from training'' axis. I want to be
+honest that it is not a perfect separator: two of the four are only middling in
+distance. But the direction is right, and it is validated on genuine bench mistakes.
+}
+
+\begin{frame}{Why this matters for real screening}
+  \begin{block}{The key insight}
+  \small When you screen a big database, \emph{most} candidates are unfamiliar --- far
+  from the small training set. That is exactly the situation where the model's
+  confidence stops being trustworthy and its \emph{distance from home} becomes the
+  signal that matters.
+  \end{block}
+  \vspace{0.5em}
+  \begin{itemize}
+    \item In fact, by a standard measure, only about \emph{9\%} of the 7000+ screening
+    candidates sit inside the model's comfort zone --- it is extrapolating on the rest.
+    \item So the paper's ``20 out of 24 correct'' is better read as: it extrapolated
+    on most of them, got 20 of 24 right, and its misses were among its furthest reaches.
+    \item \textbf{Practical rule:} attach a ``distance from training'' flag to every
+    prediction, and be wary of confident guesses about unfamiliar molecules.
+  \end{itemize}
+\end{frame}
+\note{
+Why does this matter in practice? Because when you screen a large database, most
+candidates are unfamiliar --- far from your small training set. That is
+precisely the regime where confidence becomes untrustworthy and distance-from-home
+becomes the signal that carries information. In fact, by a standard yardstick, only
+about nine percent of the seven thousand screening candidates sit inside the model's
+comfort zone --- it is extrapolating on the rest. So the paper's
+twenty-out-of-twenty-four is better read not as
+``the model is reliable'' but as ``it extrapolated on most of them, got 20 right, and
+its four misses were among its furthest reaches.'' The practical takeaway is a simple
+rule: put a distance-from-training flag on every prediction, and treat confident
+guesses about unfamiliar molecules as the ones most likely to disappoint.
+}
+
+%=====================================================================
+\section{Predictions and wrap-up}
+%=====================================================================
+
+\begin{frame}{New predictions --- with their blind spots labelled}
+  Re-scoring the 7000+ candidate molecules with the honest model, I produce
+  \emph{two} lists:
+  \vspace{0.5em}
+  \begin{columns}[T]
+  \column{0.5\textwidth}
+  \begin{block}{Shortlist}
+  \small Molecules that are both likely to gel \emph{and} reasonably close to known
+  gelators --- the safer bets to try first.
+  \end{block}
+  \column{0.5\textwidth}
+  \begin{block}{``Do not trust'' list}
+  \small Molecules the model is confident about but that sit far from anything it
+  knows --- most likely to be wrong.
+  \end{block}
+  \end{columns}
+  \vspace{0.6em}
+  {\color{muted}\small A screen that names its own blind spots is more useful, and
+  more honest, than one ranked by probability alone.}
+\end{frame}
+\note{
+For the final stage I re-scored the seven thousand candidate molecules with the
+honest, recalibrated model, and deliberately produced two lists instead of one. The
+first is a shortlist: molecules that are both likely to gel and reasonably close to
+known gelators --- the safer bets to synthesise first. The second is a
+do-not-trust list: molecules the model is confident about but that sit far from
+anything it has seen, and which are therefore most likely to be wrong. Publishing
+that second list might look odd, but it is the honest product of the uncertainty
+work: a screen that names its own blind spots is more useful, and far more
+credible, than one ranked by probability alone.
+}
+
+\begin{frame}{What I take away}
+  \begin{itemize}
+    \item The published model \ok{reproduces}, and its central claim ---
+    ``better than chance'' --- \ok{holds}.
+    \item Its headline was measured \bad{optimistically}; the honest accuracy is
+    lower (0.645) and less certain, and I can point to the exact cause.
+    \item The specific descriptors are shaky; the descriptors aren't the limit ---
+    \hl{the data are}.
+    \item For deciding when to trust a prediction, \hl{distance from the training
+    set beats the model's own confidence}.
+  \end{itemize}
+  \vspace{0.5em}
+  \begin{block}{The one-line lesson}
+  \small On small scientific datasets, the hard part is not building a model that
+  scores well --- it is measuring honestly how much it really knows, and knowing when
+  it doesn't.
+  \end{block}
+\end{frame}
+\note{
+To summarise. The published model reproduces, and its central claim --- that it beats
+chance --- holds up under an honest test. But its headline number was measured
+optimistically; the honest accuracy is 0.645, with a wider error bar, and I can name
+the exact step responsible. The specific descriptors it highlights are not stable,
+and changing descriptors does not help --- the real limit is the amount of data. And
+for the practically important question of when to trust a prediction, distance from
+the training set beats the model's own confidence. If there is one line to remember,
+it is this: on small scientific datasets, the hard part is not building a model that
+scores well, it is measuring honestly how much it really knows.
+}
+
+\begin{frame}{Next steps}
+  \begin{itemize}
+    \item A \ok{free, open descriptor model} (validated here) lets the screen extend
+    to new molecules with no licence.
+    \item A small \hl{bench test} would sharpen the uncertainty result: pick a few
+    candidates from inside, at the edge of, and outside the model's comfort zone ---
+    with predictions registered in advance --- and see if the ``distance'' flag
+    really predicts the failures.
+    \item Well suited to a lab with standard rheology and microscopy.
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{center}
+  {\color{accent}\large Thank you --- questions welcome.}
+  \end{center}
+\end{frame}
+\note{
+Two next steps. First, the free open-source descriptor model I validated means the
+screen can be extended to brand-new molecules without any commercial licence. Second,
+and more interesting, a small bench test would turn the uncertainty finding from
+suggestive into solid: choose a handful of candidates from inside, at the edge of,
+and clearly outside the model's comfort zone, register the predictions in advance,
+and check whether the distance flag really does predict the failures. That design
+fits a lab with standard rheology and microscopy. Thank you --- I am happy to take
+questions.
+}
+
+\end{document}

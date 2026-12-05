@@ -1,0 +1,22 @@
+formation,horizon_y,signal,n,IC,Q5_minus_Q1,t_beyond_price
+2023,3,gap,604,0.2223,0.3762,7.2797
+2023,3,gap_guarded,604,0.2074,0.3276,6.5411
+2023,3,gap_wos_guard,604,0.2546,0.3884,7.9117
+2023,3,fund,604,0.274,0.2182,6.6876
+2023,3,contrarian (low price),604,-0.0938,0.1519,
+2023,3,"gap (listed both years, rank change)",384,0.3586,,6.9904
+2023,3,"gap -> entered list (AUC, 79 of 214 entered)",214,0.5872,,
+2024,2,gap,621,0.1605,0.2215,6.1154
+2024,2,gap_guarded,621,0.1571,0.1956,5.6354
+2024,2,gap_wos_guard,621,0.1968,0.2423,6.8248
+2024,2,fund,621,0.2439,0.1966,5.2347
+2024,2,contrarian (low price),621,-0.1356,0.0475,
+2024,2,"gap (listed both years, rank change)",386,0.3686,,7.1424
+2024,2,"gap -> entered list (AUC, 86 of 232 entered)",232,0.5616,,
+2025,1,gap,642,0.2279,0.1113,2.8554
+2025,1,gap_guarded,642,0.1986,0.1399,2.4934
+2025,1,gap_wos_guard,642,0.191,0.1298,2.3201
+2025,1,fund,642,-0.036,0.0023,2.8979
+2025,1,contrarian (low price),642,0.2996,0.1346,
+2025,1,"gap (listed both years, rank change)",451,0.0389,,0.8392
+2025,1,"gap -> entered list (AUC, 21 of 166 entered)",166,0.445,,

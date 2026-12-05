@@ -1,0 +1,23 @@
+P2i: individual researchers, small groups and labs
+
+PIs with byline data: 1281
+labels: {"lab": 1094, "small group": 159, "individual": 28}
+first-author share: median 0.000, 90th 0.286
+
+by label: quality and size, to show this is a category question and not a flag
+  individual   n   28   median top-10% share 0.361   median co-authors    20   median gap pct 0.98
+  lab          n 1094   median top-10% share 0.376   median co-authors    74   median gap pct 0.65
+  small group  n  159   median top-10% share 0.341   median co-authors    21   median gap pct 0.94
+
+of the 370 shortlisted labs, 370 have byline data
+  their labels: {"lab": 285, "small group": 75, "individual": 10}
+  the other 0 are 'unmeasured' in the screener until
+  p2f_quality_robustness.py --shortlist has run (about one call per PI).
+
+--- limits ---
+  Byline position is read from OpenAlex author_position, which is the order on the
+  paper, not a statement about who did the work. Fields where authors are listed
+  alphabetically would read as noise here; none of this pool's main fields do that.
+  The thresholds are the audit's observed ones, not fitted: 70% first-author share
+  is where section 26 drew the line, and the 25-co-author cut is the gap between
+  that group's median of 20 and everyone else's 72.

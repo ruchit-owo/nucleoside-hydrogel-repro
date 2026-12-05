@@ -1,0 +1,69 @@
+P8: multi-PI units detected from shared top-cited papers
+
+pool: 33631 PIs with status PI; 196511 distinct works seen; 2623 same-institution co-authorship edges
+p2c covers 10353 of them with a works list, which is where edges can exist
+units (3-25 members, >= 2 fields): 363
+members per unit: median 4, max 21
+PIs inside a unit: 1677 (5.0% of the pool)
+units by country: {"CN": 267, "US": 20, "KR": 13, "IR": 4, "DE": 3, "HK": 3, "AU": 3, "PK": 3, "SG": 2, "JP": 2}
+
+Do units look better? Only against the right comparison group:
+  inside a unit                 0.929  (n 1677)
+  covered by p2c, not in a unit 0.866  (n 8676)
+  whole pool                    0.530  (n 33631)
+  The third line is not a comparison. p2c only ran on PIs in the top quarter of FS,
+  so an edge can only exist between two already-strong PIs and 'units are better than
+  the pool' is selection, not a result. The honest contrast is the first two lines.
+
+top 15 units by median member FS percentile (counts only, no names):
+  Zhengzhou University                       CN  members  3  fields  5  FS 1.00  gap 0.99  joint  30  [Medicine; Biochemistry, Genetics and Molecular B]
+  Huazhong University of Science and Technol CN  members  3  fields  3  FS 1.00  gap 0.91  joint  41  [Medicine; Biochemistry, Genetics and Molecular B]
+  Yangtze University                         CN  members  3  fields  6  FS 1.00  gap 1.00  joint  33  [Materials Science; Physics and Astronomy; Engine]
+  Wenzhou Medical University                 CN  members  6  fields  9  FS 1.00  gap 0.99  joint  12  [Medicine; Biochemistry, Genetics and Molecular B]
+  Southeast University                       CN  members  5  fields  6  FS 1.00  gap 0.80  joint  79  [Medicine; Biochemistry, Genetics and Molecular B]
+  Southern Medical University                CN  members  4  fields  4  FS 0.99  gap 0.91  joint  20  [Engineering; Materials Science; Biochemistry, Ge]
+  Institute of Biomedical Engineering, Chine CN  members  3  fields  6  FS 0.99  gap 0.81  joint  33  [Biochemistry, Genetics and Molecular Biology; Ma]
+  Harbin Engineering University              CN  members  5  fields  4  FS 0.99  gap 0.79  joint  89  [Materials Science; Engineering; Medicine]
+  Zhongnan Hospital of Wuhan University      CN  members  5  fields  7  FS 0.99  gap 0.84  joint  26  [Engineering; Materials Science; Biochemistry, Ge]
+  Max Planck Institute for Intelligent Syste DE  members  3  fields  3  FS 0.99  gap 0.78  joint   6  [Engineering; Physics and Astronomy; Materials Sc]
+  Westlake University                        CN  members  3  fields  3  FS 0.99  gap 0.97  joint   6  [Engineering; Materials Science; Physics and Astr]
+  Chongqing University                       CN  members  8  fields  6  FS 0.99  gap 0.79  joint 126  [Engineering; Materials Science; Biochemistry, Ge]
+  Southern University of Science and Technol CN  members  5  fields  5  FS 0.99  gap 0.80  joint  19  [Engineering; Materials Science; Biochemistry, Ge]
+  State Key Laboratory of Rare Earth Resourc nan  members  5  fields  5  FS 0.99  gap 0.63  joint 149  [Materials Science; Engineering; Physics and Astr]
+  Lawrence Berkeley National Laboratory      US  members  3  fields  4  FS 0.99  gap 0.40  joint   6  [Engineering; Materials Science; Physics and Astr]
+
+--- the curated list of PLAN section 8: how much of it is even in the pool? ---
+  livMatS / Freiburg                           34 PIs  median FS pct 0.50  in screen 6
+  3D Matter Made to Order (KIT/Heidelberg)     46 PIs  median FS pct 0.46  in screen 4
+  Physics of Life / TU Dresden                 19 PIs  median FS pct 0.23  in screen 1
+  MPI-CBG Dresden                               3 PIs  median FS pct 0.84  in screen 2
+  Wyss Institute                                9 PIs  median FS pct 0.95  in screen 5
+  Francis Crick Institute                       2 PIs  median FS pct 0.72  in screen 0
+  EMBL                                          4 PIs  median FS pct 0.92  in screen 3
+  Janelia                                       1 PIs  median FS pct 0.92  in screen 0
+  Arc Institute                                 0 PIs  (outside this project's topic pool)
+  CZ Biohub                                     7 PIs  median FS pct 0.90  in screen 2
+  ISTA                                          5 PIs  median FS pct 0.82  in screen 2
+  OIST                                          3 PIs  median FS pct 0.54  in screen 0
+  AMOLF                                         0 PIs  (outside this project's topic pool)
+  ICMS Eindhoven                               48 PIs  median FS pct 0.53  in screen 4
+  NUS Mechanobiology Institute                  7 PIs  median FS pct 0.79  in screen 4
+  KAUST                                        11 PIs  median FS pct 0.64  in screen 3
+  Westlake                                     10 PIs  median FS pct 0.96  in screen 4
+  RIKEN                                        24 PIs  median FS pct 0.63  in screen 4
+  NCBS / inStem                                12 PIs  median FS pct 0.56  in screen 2
+  IISc                                         66 PIs  median FS pct 0.21  in screen 4
+
+--- limits ---
+  Edges come from best-cited works only (about 22 per PI), so the graph is a floor:
+  a real collaboration with no highly cited paper is invisible here. Shared trainees,
+  the other link PLAN section 8 names, need P7 enrichment at scale and are absent.
+  Interdisciplinarity is Simpson diversity over OpenAlex fields, not the Rao-Stirling
+  measure PLAN asks for, which needs a field-distance matrix this project lacks.
+  Components over 25 members are dropped: connected components merge any two groups
+  that share one person, so at a large institution they grow into one blob rather than
+  a unit. A proper community detection would split those; this does not attempt it.
+  The country mix follows p2c's coverage, which followed the gap ranking, so it says
+  nothing about where collaborative units are common in the world.
+  Units are not ranked against single labs: with a floor graph, an absent unit means
+  absent evidence, and a table that mixes the two would read as a finding.

@@ -39,8 +39,9 @@ uncertainty measure can be scored against a genuine prospective outcome.
 | 02 | Nested cross-validation | **complete** — honest acc 0.645 (paper 0.71); model still beats chance p=0.014; see `docs/PHASE2_REANALYSIS.md` |
 | 03 | Descriptors and fingerprints | **complete** — 24 descriptors ~arbitrary (Jaccard 0.20); rdkit2d/LR (0.767) beats alvaDesc (0.713); see `docs/PHASE3_DESCRIPTORS.md` |
 | 04 | Learning curves | **complete** — honest curve still rising at n=71; leakage hides data-hunger; see `docs/PHASE4_LEARNING_CURVES.md` |
-| 05 | Uncertainty quantification | **complete** — confidence fails on errors (AUROC 0.47), novelty works (0.74); see `docs/PHASE5_UNCERTAINTY.md` |
-| 06 | New predictions | **complete** — entire screen is extrapolation; ranked shortlist + do-not-trust list; see `docs/PHASE6_SCREEN.md` |
+| 05 | Uncertainty quantification | **complete** — confidence fails on errors (AUROC 0.29), novelty (0.74) and leverage (0.67) work; see `docs/PHASE5_UNCERTAINTY.md` |
+| 06 | New predictions | **complete** — most of the screen is extrapolation (~9% in-domain); ranked shortlist + do-not-trust list; see `docs/PHASE6_SCREEN.md` |
+| 06b | alvaDesc like-for-like arm | **complete** — alvaDesc 3.0.16 descriptors computed for 6,453 fresh PubChem molecules; scored (7.2% in-domain); harness reproduces 06 to 0.0e0; see `docs/PHASE6B_ALVADESC_ARM.md` |
 | 07 | Manuscript and release | **draft complete** — `manuscript/manuscript.tex` (reproduction → re-analysis → comparison → predictions) |
 
 ## Layout
@@ -78,7 +79,9 @@ after it reads from `data/raw/` and is deterministic given `config.yaml`.
   should be read against, and one the paper does not state
 - Descriptor cascade 5666 → 4175 → 144 → 40 → 24 reproduces exactly
 - Prospective experimental accuracy 20/24 = 0.8333 reproduces exactly
-- Predicted probabilities across the 7257-molecule screen span only 0.236–0.683
+- The paper's own published probabilities across the 7257-molecule screen
+  (Supplementary Data 7) span only 0.236–0.683 (median 0.516) — the compression
+  that motivates the uncertainty analysis (BUGS.md M-06)
 
 ## Licence and attribution
 

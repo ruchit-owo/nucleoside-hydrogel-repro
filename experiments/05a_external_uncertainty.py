@@ -59,9 +59,13 @@ def main() -> int:
         Xtr_full = Xtr_full.drop(columns=["Hydrogel-forming ability"])
     Xtr = Xtr_full.loc[y.index, desc24]
 
-    # external molecules
+    # external molecules.
+    # NB: use X_test_ORIGINAL_data.csv (raw descriptors), NOT X_test_data.csv,
+    # which is a pre-scaled matrix. The model's StandardScaler is fit on raw
+    # training descriptors, so candidates must be raw too; feeding the pre-scaled
+    # file double-scales them and inflates leverage (see BUGS.md C-01).
     ext = pd.read_csv(ROOT / "data" / "interim" / "external_validation_24.csv")
-    Xte_all = pd.read_csv(UP / "X_test_data.csv")
+    Xte_all = pd.read_csv(UP / "X_test_original_data.csv")
     Xte_all = Xte_all.set_index("cid")
     pc = pd.read_csv(UP / "Pubchem_data_clearn.csv").drop_duplicates("cid").set_index("cid")
 

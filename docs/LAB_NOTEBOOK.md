@@ -465,3 +465,72 @@ Grid resume at 30/32 rows; learning curves through n=40 and showing the
 predicted divergence beautifully: n=20 honest AUC 0.635 vs leaky AUC 0.927;
 n=40 honest 0.656 vs leaky 0.859. Both will be folded into Phase 3/4 reports
 when done.
+
+---
+
+## 2026-09-01 · Phase 6b — alvaDesc like-for-like arm, and a scaling bug it exposed
+
+### The arm
+Got the alvaDesc academic trial (v3.0.16). Loaded the 6,453 fresh-pull molecules
+(`alvadesc_input.smi`), calculated the 24 optimal-model descriptors across 8
+blocks ([7] 2D matrix-based, [8] 2D autocorrelations, [10] P_VSA-like, [12] edge
+adjacency, [21] functional-group counts, [22] atom-centred fragments, [24]
+pharmacophore/CATS2D, [25] 2D atom pairs), declined variable reduction, exported
+to `alvadesc_export.csv` (tab-separated, `No.`+`NAME` id columns). Fixed the
+loader's delimiter sniff and cid-column pick, dropped 1 molecule with an
+incomplete row, scored 6,452: **7.2% in-domain, median leverage 2**.
+
+### The bug it exposed (BUGS.md C-01)
+Sanity-checking the fresh 3.0.16 descriptors against the deposit showed they
+matched the raw training values and `X_test_original_data.csv`, but *not*
+`X_test_data.csv` — whose integer count descriptors had non-integer sub-1 medians.
+`X_test_data.csv` is **pre-scaled**. Phases 5 and 6 had been reading it and then
+re-standardising with a raw-fit `StandardScaler` → double-scaling.
+
+Decisive check: the raw file reproduces the paper's own Supplementary Data 7
+probabilities at r = 0.91; the pre-scaled file at r = 0.62. Fixed both scripts to
+read `X_test_original_data.csv`.
+
+**Impact.** Phase 6 median leverage 178 → 2; formally in-domain 0% → 8.7% (22% by
+leverage alone); paper top-10% overlap 35.6% → 30.9%. Phase 5 leverage→error AUROC
+0.65 → 0.67, externals in-domain 0% → 22%; confidence AUROC recomputed to 0.29
+(still anti-works); novelty 0.74 unchanged. The Phase 6 headline "the whole screen
+is extrapolation" was substantially a bug artefact — corrected to "most of the
+screen is extrapolation, ~9% in-domain." Phase 5's qualitative story survives and
+is slightly stronger. `06c` self-validation reproduces corrected `06` to 0.0e0.
+
+---
+
+## 2026-09-02 · Full audit: rerun everything, fix calibration (C-02), add tests
+
+Reran every deterministic stage from raw data and checked each documented number
+against the live output. All reproduced: cascade 4175→144→40 exact (01c);
+Table 1 LR/REF acc 0.710 / AUC 0.840 (01b table); honest acc 0.645 and full leak
+ladder (02a); representation grid alvaDesc/LR 0.713, rdkit2d/LR 0.767 (03a);
+selection stability Jaccard 0.197, Kuncheva 0.318, 2/24 ≥80% (03b); selector
+spread 0.125/0.128 (03c); learning curve rising 0.635→0.738 to n=71 (04);
+calibration Brier 0.221, ECE 0.078, coverage 0.91/0.92 (05b).
+
+**Found and fixed C-02 (calibration across models).** The isotonic recalibrator
+was fit on the nested-CV pipeline's OOF probabilities (support ≈0.37–0.64) but
+applied to the fixed-24 model's raw probabilities (≈0.01–0.92), clipping ~24% to
+1.0. Added `honest.fixed_model_oof` (leak-free OOF of the *same* scoring model)
+and calibrate on that. Consequence: recalibration is monotone, so it barely moves
+the paper's ranking (top-10% overlap 30.9%→75.3%); the earlier 30.9% was the tie
+among the 24% saturated at 1.0. The genuine re-ranking is the composite
+probability×domain score, which overlaps the paper's top-10% by 38.1%. AD numbers
+unchanged. `06c` self-validation still 0.0e0.
+
+**Doc-vs-output inconsistencies found and fixed (all pre-fix stale numbers):**
+PHASE6B "entirely out-of-domain" language; PHASE6 shortlist description (types and
+ranges); calibration saturation (17.5%→8.1%); README probability-span attribution
+(it is the paper's Supp Data 7, not ours).
+
+**Added a test suite** (`tests/`, pytest) — the README had advertised one that did
+not exist. 23 tests: data/cascade/transformer/uncertainty/alvaDesc invariants plus
+regression guards that encode C-01 (raw file reproduces the paper at r=0.91, beats
+the pre-scaled file) and C-02 (calibrator support matches the scored model;
+saturation <15%). Slow marker on the one nested-CV reproduction test. All pass.
+
+**Minor, not fixed:** `results/metrics/phase2_ci.json` stores `runtime_s`, so it
+shows a spurious diff on every rerun.

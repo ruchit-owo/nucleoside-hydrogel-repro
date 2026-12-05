@@ -1,0 +1,99 @@
+P6 backtest: formation date 2020, outcome window 2021-25
+
+PIs with 5+ corresponding-author papers in all three windows, not merged: 11443
+stage in 2020: {'established': 9178, 'senior': 2265}
+
+--- 1. Does the score predict future quality at all? (Spearman IC) ---
+  FS_2020                                vs O1_quality   rho +0.487  p 0.0e+00  n 11443
+    Q_2020 alone                         vs O1_quality   rho +0.541  p 0.0e+00  n 11443
+    T_2020 alone                         vs O1_quality   rho +0.224  p 1.8e-130  n 11443
+  past quality alone (share10_16_20)     vs O1_quality   rho +0.543  p 0.0e+00  n 11443
+  past count alone (log top10_16_20)     vs O1_quality   rho +0.478  p 0.0e+00  n 11443
+  PS_2020 (fame)                         vs O1_quality   rho +0.311  p 1.3e-255  n 11443
+
+  FS_2020                                vs O2_cit_accel rho -0.084  p 3.5e-19  n 11443
+  gap_2020 (under-valuation)             vs O2_cit_accel rho +0.048  p 2.9e-07  n 11443
+  PS_2020 (fame)                         vs O2_cit_accel rho -0.143  p 3.2e-53  n 11443
+
+--- 2. Beyond past quality and beyond fame ---
+  Each line removes the control from BOTH the score and the outcome (rank space),
+  then correlates what is left. A score that only re-states the control goes to zero.
+  FS_2020    vs O1_quality, both residual of past quality    rho -0.020  p 3.6e-02  n 11443
+  Q_2020     vs O1_quality, both residual of past quality    rho +0.056  p 1.9e-09  n 11443
+  T_2020     vs O1_quality, both residual of past quality    rho -0.038  p 5.5e-05  n 11443
+  FS_2020    vs O1_quality, both residual of fame (PS_2020)  rho +0.431  p 0.0e+00  n 11443
+  Q_2020     vs O1_quality, both residual of fame (PS_2020)  rho +0.469  p 0.0e+00  n 11443
+  T_2020     vs O1_quality, both residual of fame (PS_2020)  rho +0.253  p 7.5e-167  n 11443
+
+--- 3. Top fifth against bottom fifth, by FS_2020 ---
+  O1_quality     top fifth +0.304   bottom fifth +0.143   spread +0.161
+  O1_lab         top fifth +0.303   bottom fifth +0.142   spread +0.161
+  O2_cit_accel   top fifth -1.049   bottom fifth -0.905   spread -0.144
+
+  the same, ranked by the 2020 valuation gap (the stock-market test):
+  O1_quality     top fifth +0.238   bottom fifth +0.177   spread +0.060
+  O2_cit_accel   top fifth -0.939   bottom fifth -1.011   spread +0.071
+
+--- 4. Bias checks: is the IC the same for everyone? ---
+  by career stage in 2020:
+    established                  rho +0.484  n 9178
+    senior                       rho +0.503  n 2265
+  by country:
+    CN                           rho +0.495  n 3082
+    US                           rho +0.455  n 1941
+    JP                           rho +0.352  n 527
+    KR                           rho +0.448  n 484
+    DE                           rho +0.419  n 479
+    IN                           rho +0.300  n 464
+    GB                           rho +0.409  n 360
+    IT                           rho +0.387  n 360
+    FR                           rho +0.405  n 288
+    CA                           rho +0.433  n 241
+  by institution type:
+    education                    rho +0.472  n 8516
+    facility                     rho +0.515  n 2039
+    healthcare                   rho +0.483  n 638
+    government                   rho +0.520  n 160
+  by lab size (corresponding-author papers 2016-20, quartiles):
+    Q1 small                     rho +0.306  n 3300
+    Q2                           rho +0.429  n 2574
+    Q3                           rho +0.484  n 2830
+    Q4 large                     rho +0.618  n 2739
+
+--- 5. What weight does the trajectory term earn? ---
+  p2_scores sets FS = 0.6 Q + 0.4 T by judgement. Sweeping that weight against the
+  outcome is the test PLAN section 7 asks for, and the rule it sets is explicit:
+  a guard that lowers out-of-sample accuracy is dropped.
+    w(T) = 0.0   IC +0.541   beyond past quality +0.056
+    w(T) = 0.1   IC +0.537   beyond past quality +0.030
+    w(T) = 0.2   IC +0.527   beyond past quality +0.005
+    w(T) = 0.3   IC +0.510   beyond past quality -0.011
+    w(T) = 0.4   IC +0.487   beyond past quality -0.020   <- p2_scores
+    w(T) = 0.5   IC +0.455   beyond past quality -0.025
+    w(T) = 0.6   IC +0.416   beyond past quality -0.029
+    w(T) = 0.8   IC +0.321   beyond past quality -0.035
+    w(T) = 1.0   IC +0.224   beyond past quality -0.038
+  best plain IC at w(T) = 0.0
+
+--- 6. The cohort the shortlist is actually made of ---
+  Everything above is cohort A: PIs already publishing as corresponding author in
+  2011-15, so established or senior by 2020. The internship shortlist is dominated by
+  new and early-career PIs, who have no 2011-15 window and therefore no T term at all.
+  Cohort B is tested on Q_2020 and past quality only.
+  cohort B: 9080 PIs, stage in 2020 {'early': 6373, 'established': 2473, 'senior': 234}
+    Q_2020                             vs O1_quality   rho +0.490  p 0.0e+00  n 9080
+    past quality (share10_16_20)       vs O1_quality   rho +0.493  p 0.0e+00  n 9080
+    PS_2020 (fame)                     vs O1_quality   rho +0.287  p 3.0e-171  n 9080
+    gap_2020                           vs O1_quality   rho +0.208  p 1.5e-89  n 9080
+    Q_2020 beyond past quality (residual)      rho +0.043  n 9080
+    top fifth +0.312  bottom fifth +0.150  spread +0.163
+
+--- 5b. What this does not test ---
+  One formation date, so nothing here shows stability across time.
+  O2 is a citation-acceleration proxy, not the re-rating events PLAN section 7 names
+  (first Highly Cited listing, major grant, academy election); those need Wikidata and
+  funder APIs. O3 (trainee launches), O4 (later retractions) and O5 (industry outcomes)
+  are not tested: O3 and O5 need the P7 enrichment at scale, and O4 would be circular,
+  since the retraction flags and the retractions are read from the same snapshot.
+  Institution and country are current, not 2020, so a PI who moved is scored at the
+  new place.

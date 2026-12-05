@@ -1,0 +1,145 @@
+top10_21_25: 392 batches to go
+  top10_21_25 1/392  (0 min)
+budget exhausted during top10_21_25; rerun after the reset (midnight UTC)
+top10_21_25: 292 batches to go
+budget exhausted during top10_21_25; rerun after the reset (midnight UTC)
+waiting 18.5 h for the budget reset
+using the keyless budget
+top10_21_25: 292 batches to go
+  top10_21_25 1/292  (0 min)
+  top10_21_25 101/292  (5 min)
+  top10_21_25 201/292  (10 min)
+ca_16_20: 783 batches to go
+  ca_16_20 1/783  (15 min)
+budget exhausted during ca_16_20; rerun after the reset (midnight UTC)
+waiting up to 17.2 h (resumes early if an API key is added)
+using your API key
+top10_21_25: 0 batches to go
+ca_16_20: 720 batches to go
+  ca_16_20 1/720  (0 min)
+  ca_16_20 101/720  (3 min)
+  ca_16_20 201/720  (8 min)
+  ca_16_20 301/720  (13 min)
+  ca_16_20 401/720  (16 min)
+  ca_16_20 501/720  (19 min)
+  ca_16_20 601/720  (22 min)
+  ca_16_20 701/720  (25 min)
+top10_16_20: 392 batches to go
+  top10_16_20 1/392  (26 min)
+  top10_16_20 101/392  (29 min)
+  top10_16_20 201/392  (31 min)
+  top10_16_20 301/392  (34 min)
+top1_21_25: 392 batches to go
+  top1_21_25 1/392  (37 min)
+  top1_21_25 101/392  (41 min)
+  top1_21_25 201/392  (44 min)
+  top1_21_25 301/392  (46 min)
+ca_11_15: 783 batches to go
+  ca_11_15 1/783  (47 min)
+  ca_11_15 101/783  (49 min)
+  ca_11_15 201/783  (51 min)
+  ca_11_15 301/783  (52 min)
+  ca_11_15 401/783  (54 min)
+  ca_11_15 501/783  (57 min)
+  ca_11_15 601/783  (59 min)
+  ca_11_15 701/783  (63 min)
+top10_11_15: 392 batches to go
+  top10_11_15 1/392  (65 min)
+  top10_11_15 101/392  (67 min)
+  top10_11_15 201/392  (69 min)
+  top10_11_15 301/392  (71 min)
+all metrics done
+Traceback (most recent call last):
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\ops\array_ops.py", line 220, in _na_arithmetic_op
+    result = func(left, right)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\computation\expressions.py", line 252, in evaluate
+    return _evaluate(op, op_str, left_op, right_op)  # type: ignore[misc]
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\computation\expressions.py", line 83, in _evaluate_standard
+    return op(left_op, right_op)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\roperator.py", line 20, in rmul
+    return right * left
+           ~~~~~~^~~~~~
+TypeError: can't multiply sequence by non-int of type 'float'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\RUCHIT\Desktop\RUCHIT-DATA\nucleoside-hydrogel-repro\lab-value-index\src\run_until_done.py", line 22, in <module>
+    p2_scores.main()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\RUCHIT\Desktop\RUCHIT-DATA\nucleoside-hydrogel-repro\lab-value-index\src\p2_scores.py", line 69, in main
+    u["FS_prelim"] = 0.6 * u.Q + 0.4 * u.T
+                                 ~~~~^~~~~
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\ops\common.py", line 85, in new_method
+    return method(self, other)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\arraylike.py", line 210, in __rmul__
+    return self._arith_method(other, roperator.rmul)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 9153, in _arith_method
+    new_data = self._dispatch_frame_op(other, op, axis=axis)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\frame.py", line 9185, in _dispatch_frame_op
+    bm = self._mgr.apply(array_op, right=right)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\internals\managers.py", line 443, in apply
+    applied = b.apply(f, **kwargs)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\internals\blocks.py", line 347, in apply
+    result = func(self.values, **kwargs)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\ops\array_ops.py", line 289, in arithmetic_op
+    res_values = _na_arithmetic_op(left, right, op)  # type: ignore[arg-type]
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\ops\array_ops.py", line 229, in _na_arithmetic_op
+    result = _masked_arith_op(left, right, op)
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\ops\array_ops.py", line 184, in _masked_arith_op
+    result[mask] = op(xrav[mask], y)
+                   ~~^^^^^^^^^^^^^^^
+  File "C:\Users\RUCHIT\AppData\Local\Programs\Python\Python313\Lib\site-packages\pandas\core\roperator.py", line 20, in rmul
+    return right * left
+           ~~~~~~^~~~~~
+TypeError: can't multiply sequence by non-int of type 'float'
+using your API key
+top10_21_25: 0 batches to go
+ca_16_20: 0 batches to go
+top10_16_20: 0 batches to go
+top1_21_25: 0 batches to go
+ca_11_15: 0 batches to go
+top10_11_15: 0 batches to go
+all metrics done
+people scored: 39040
+stage: {'new': 12123, 'established': 11774, 'early': 9847, 'senior': 5296}
+institution reputation source: {'uvi': 24091, 'h': 14948, 'none': 1}
+flags: hyperprolific 456, salami 265, long span 927
+corr(Q, PS) 0.32; corr(T, PS) -0.05; corr(Q, T) 0.50
+citation guard: measured 0, ring flag 0, watch 0; concentration quartiles [nan, nan, nan, nan]
+screen passes: 0; top 300 by gap, countries {}
+p2c: using your API key
+p2c stage 1: 7443 PIs in pool, 1000 list calls to go
+  list 1/1000 (0 min)
+  list 101/1000 (1 min)
+  list 201/1000 (3 min)
+  list 301/1000 (4 min)
+  list 401/1000 (6 min)
+  list 501/1000 (8 min)
+  list 601/1000 (10 min)
+  list 701/1000 (12 min)
+  list 801/1000 (14 min)
+  list 901/1000 (16 min)
+p2c stage 2: 7443 guard calls to go
+  guard 1/7443 (18 min)
+  guard 251/7443 (23 min)
+  guard 501/7443 (29 min)
+  guard 751/7443 (34 min)
+  guard 1001/7443 (39 min)
+  guard 1251/7443 (44 min)
+  guard 1501/7443 (48 min)
+  guard 1751/7443 (52 min)
+  guard 2001/7443 (58 min)
+  guard 2251/7443 (62 min)
+  guard 2501/7443 (67 min)
+  guard 2751/7443 (72 min)
+  guard 3001/7443 (76 min)
+  guard 3251/7443 (79 min)
+  guard 3501/7443 (83 min)
+  guard 3751/7443 (86 min)
+  guard 4001/7443 (91 min)
+  guard 4251/7443 (95 min)
+  guard 4501/7443 (99 min)
+  guard 4751/7443 (103 min)
+  guard 5001/7443 (107 min)

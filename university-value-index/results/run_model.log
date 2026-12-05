@@ -1,0 +1,72 @@
+2011 listed: 394  fair-value R2 mkt=0.78 stu=0.59
+2012 listed: 391  fair-value R2 mkt=0.79 stu=0.71
+2013 listed: 393  fair-value R2 mkt=0.78 stu=0.65
+2014 listed: 394  fair-value R2 mkt=0.74 stu=0.67
+2015 listed: 769  fair-value R2 mkt=0.80 stu=0.78
+2016 listed: 921  fair-value R2 mkt=0.84 stu=0.82
+2017 listed: 1034  fair-value R2 mkt=0.83 stu=0.82
+2018 listed: 1166  fair-value R2 mkt=0.82 stu=0.81
+2019 listed: 1296  fair-value R2 mkt=0.83 stu=0.82
+2020 listed: 1396  fair-value R2 mkt=0.80 stu=0.79
+2021 listed: 1513  fair-value R2 mkt=0.80 stu=0.79
+2022 listed: 1617  fair-value R2 mkt=0.80 stu=0.80
+2023 listed: 1679  fair-value R2 mkt=0.82 stu=0.81
+2024 listed: 1789  fair-value R2 mkt=0.84 stu=0.83
+2025 listed: 1834  fair-value R2 mkt=0.84 stu=0.83
+2026 listed: 1862  fair-value R2 mkt=0.85 stu=0.83
+(18448, 123)
+                                        name         country  price_rank  fair_rank_mkt  fair_rank_stu  VG_mkt  VG_stu  VG_draft
+32959  Massachusetts Institute of Technology   United States         1.5            4.0            1.0   -0.37    0.19      0.19
+41711                   University of Oxford  United Kingdom         1.5            3.0            4.0   -0.27   -0.37     -0.37
+8879                 University of Cambridge  United Kingdom         3.0            5.0            7.0   -0.18   -0.30     -0.30
+3823                     Stanford University   United States         4.0            1.0            2.0    0.56    0.26      0.10
+30975                     Harvard University   United States         5.0            2.0            5.0    0.34    0.00     -0.07
+32655                Imperial College London  United Kingdom         6.0            9.0           10.0   -0.15   -0.18     -0.22
+30895                        Yale University   United States         7.5            8.0            8.0   -0.02   -0.02     -0.02
+27375                    Tsinghua University           China         7.5           15.0           16.0   -0.25   -0.28     -0.23
+4559                    Princeton University   United States         9.0            7.0            6.0    0.09    0.15      0.21
+22799                      Peking University           China        10.0           20.0           22.0   -0.26   -0.30     -0.39
+11007     University of California, Berkeley   United States        11.0           17.0           13.0   -0.16   -0.06     -0.37
+44559     California Institute of Technology   United States        12.0            6.0            3.0    0.25    0.50      0.65
+43727                             ETH Zürich     Switzerland        13.0           13.0           14.0    0.00   -0.03      0.10
+14767       National University of Singapore       Singapore        14.0           18.0           20.0   -0.10   -0.14     -0.43
+20543              University College London  United Kingdom        15.0           25.0           40.0   -0.20   -0.39     -0.18
+                                                  name    country  price_rank  fair_rank_mkt  fair_rank_stu  VG_mkt  VG_stu  VG_draft
+21775                    Universidad Técnica de Manabí    Ecuador      1862.0         1811.0         1782.0    1.55    1.75      2.54
+2959                             Universidad de Sonora     Mexico      1857.0         1670.0         1632.0    1.49    1.60      0.70
+41471  Rajamangala University of Technology Thanyaburi   Thailand      1836.0         1459.0         1308.0    1.41    1.66      0.77
+24687                           Payame Noor University       Iran      1858.0         1739.0         1799.0    1.31    0.99      1.37
+45791          Universidad de las Fuerzas Armadas ESPE    Ecuador      1852.0         1669.0         1643.0    1.27    1.35      0.96
+28751               Civil Aviation University of China      China      1796.0         1351.0         1317.0    1.20    1.26      1.62
+38687                             University of Cuenca    Ecuador      1805.0         1412.0         1288.0    1.17    1.37      1.42
+27727                            University of Da Nang    Vietnam      1837.0         1588.0         1575.0    1.16    1.19      1.23
+45903                                 Nihon University      Japan      1821.5         1506.0         1574.0    1.14    1.00      0.65
+31247                             Trunojoyo University  Indonesia      1859.0         1789.0         1658.0    1.14    1.67      1.40
+37359                         University San Sebastian      Chile      1797.0         1425.0         1416.0    1.09    1.10      1.39
+1279                 Universidade Católica de Brasília     Brazil      1851.0         1718.0         1681.0    1.08    1.21      1.32
+5295                            University of Monastir    Tunisia      1540.0          856.0         1038.0    1.04    0.80      0.33
+3759                  Politecnica Salesiana University      India      1854.0         1753.0         1753.0    1.04    1.04      0.49
+35903             Private Technical University of Loja    Ecuador      1855.0         1765.0         1736.0    1.03    1.16      1.47
+                                                                             name     country  price_rank  fair_rank_mkt  fair_rank_stu  VG_mkt  VG_stu  VG_draft
+5519                                     Bauman Moscow State Technical University      Russia       287.0         1448.0         1389.0   -1.78   -1.68     -1.77
+12671                                             Universitas Muhammadiyah Malang   Indonesia      1778.0         1862.0         1861.0   -1.77   -1.46      0.54
+591                                        Université Paris I - Panthéon-Sorbonne      France       344.0         1489.0         1381.0   -1.74   -1.55     -1.07
+11727                                                           Herzen University      Russia      1723.0         1861.0         1860.0   -1.71   -1.56     -1.26
+37343                                                  State University of Padang   Indonesia      1541.0         1854.0         1853.0   -1.66   -1.63     -0.65
+40175  Russian Presidential Academy of National Economy and Public Administration      Russia      1107.0         1805.0         1751.0   -1.63   -1.32     -2.11
+18863                                 Abai Kazakh National Pedagogical University  Kazakhstan      1180.0         1813.0         1778.0   -1.59   -1.35     -0.95
+19935                                                State University of Semarang   Indonesia      1715.0         1860.0         1858.0   -1.59   -1.41     -1.24
+35183                                                          Mizoram University       India       777.0         1706.0         1768.0   -1.59   -1.85     -1.16
+39247                                                         University of Hagen     Germany       605.0         1612.0         1490.0   -1.56   -1.30     -1.50
+4783                                                           Babcock University     Nigeria      1390.5         1832.0         1847.0   -1.47   -1.73     -1.15
+1391                                         Universidade Nove de Julho - UNINOVE      Brazil      1722.0         1858.0         1857.0   -1.38   -1.32      0.02
+10255                                                 İstanbul Gelişim University      Turkey      1612.0         1847.0         1856.0   -1.29   -1.59     -0.23
+29199                                     Golestan University of Medical Sciences        Iran       759.0         1579.0         1301.0   -1.26   -0.75     -1.00
+37567                                                      Altai State University      Russia      1208.0         1763.0         1747.0   -1.23   -1.16     -1.56
+                                                           name      country  price_rank  fair_rank_mkt  fair_rank_stu  VG_mkt  VG_stu  VG_draft
+16431                                          Aalto University      Finland       148.0          191.0          181.0   -0.14   -0.11     -0.15
+18239  Indian Institute of Science Education and Research, Pune        India       604.0          960.0          867.0   -0.49   -0.37     -0.58
+27375                                       Tsinghua University        China         7.5           15.0           16.0   -0.25   -0.28     -0.23
+35791                               Indian Institute of Science        India       166.0          296.0          231.0   -0.35   -0.19     -1.10
+40319               Pohang University of Science and Technology  South Korea       108.0          173.0          161.0   -0.25   -0.21     -0.31
+43727                                                ETH Zürich  Switzerland        13.0           13.0           14.0    0.00   -0.03      0.10
