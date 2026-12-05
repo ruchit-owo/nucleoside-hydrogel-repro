@@ -293,6 +293,9 @@ email; companion to `EMAIL_RULES.md` and `SUMMARY_RULES.md`). The five that bind
   bar-and-SEM on a continuous distribution, no second y-axis, Okabe-Ito plus a second encoding; then render the
   page to PNG and look at it, because text extraction shows none of those faults.
 
+Those five are checked mechanically, not by eye. From the project folder:
+`python ../preflight/preflight.py --root . --tex summary/summary.tex` (`preflight/README.md` for the flags, and adjust the `../` to your depth).
+
 ---
 
 ## 10. Risks
