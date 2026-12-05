@@ -29,7 +29,7 @@ That framing makes a prediction, and section 4 is about whether it came true.
 | P5 Perception | built, declined | honours and Wikipedia measured, then rejected on coverage |
 | P6 Backtest | done, one formation date | the central result of this report |
 | P7 Enrichment | done at scale, declined | mentorship and capacity for 795 labs incl. all 370 shortlisted; neither weighted |
-| P7b Due diligence | 14 of 40 read, nothing scored | the hand read, and what it cost to get mostly nothing |
+| P7b Due diligence | all 40 read, nothing scored | found 8 phantom finalists and 2 closed doors at the top |
 | P8 Multi-PI units | done | 363 institution-local units from shared papers |
 | P9 Scores and screener | done | 6,520 screened, 370 shortlisted, local screener page |
 | P10 Report | this file | — |
@@ -179,6 +179,41 @@ too high - was wrong in direction. What the proxy shows no sign of is ordering l
 pages order them: the two rates agree at **-0.193, p = 0.62 on 9 labs**. That is the ranking a lab-level
 outcome term would have needed. Nine labs can only rule out a strong relation, not establish a weak one.
 
+**Then the other 26 were read, and two findings arrived that the rubric never asked about.**
+
+**Eight of the 40 finalists cannot be matched to a person at the institution the shortlist assigns them.** No
+faculty profile, no staff directory entry, no group page, after two searches each - spread across Hong Kong,
+Singapore, India, Australia and Korea, and one of them ranking 4th of 40 on pitch score. In two cases the near
+misses suggest a name assembled the wrong way round. Section 5 reports that 85 of the 370 shortlisted entries
+are not labs; this says a further slice may not be findable people. Nothing bibliometric could have shown it,
+because OpenAlex is where the names came from. Every P7b number is therefore computed over the 32 identified,
+and the screener says "name not found at this institution" on the other eight rather than leaving them blank.
+
+**The page that decides an application is the "Join us" page, and two labs say no in writing - at pitch ranks
+1 and 3 of 40.** One cannot sponsor visas for visiting students or interns and takes external students from
+the EU/EEA only; the other "cannot host undergraduate students from other universities at the moment". Across
+the 32: 9 labs state an undergraduate or visiting route, 2 refuse in a quotable sentence, 16 name only PhD and
+postdoc routes (which is not a refusal), 5 publish nothing readable. Mean pitch score is 90.0 for the two
+closed labs against 78.0 for the nine open ones. This index spent eleven phases ranking labs on quality,
+trajectory, fit and reachability and put two ineligible ones at the top; one page each was enough to find that
+out. Eligibility is now a field in the reading schema and the leading P7b column in the screener, with the
+lab's own sentence beside it.
+
+**And the most useful single item in the project came out of the same reading.** One finalist, whom the
+shortlist still places at EPFL, in fact moved to Jena in June 2023 - so his institution, access route and
+address in the shortlist are three years stale - and runs a standing mentoring programme open to "students at
+any stage - high school, bachelor's, or master's level - from anywhere in the world", explicitly prioritising
+students from regions with limited access to scientific resources. One email, no visa, no funding, no
+application season. A second finalist states that the way in for a B.Tech project student is to present a
+paper from the group, which is exactly what this project built for that group on 4 December. No score in this
+index could surface either.
+
+At full n the rubric still separates nobody: mean grade against quality -0.159, lab papers -0.208, P7c
+mentorship +0.144, trainee count -0.143, pitch score +0.077, every p above 0.26. The near-signal reported
+above at -0.457 on 11 labs did not survive the other 21 - it was flagged as not yet anything, and it was not.
+Coverage improved less than expected with the European half: a roster for 14 of 32, an alumni list for 7,
+**destinations for 4**, crediting a trainee evidenced for 9 labs and celebrating one for 5.
+
 **Nothing here is scored, and no grade value is in this repository.** What is committed is how much each lab
 publishes about its own people and whether a grade had any evidence; the grades themselves, and which lab got
 which, sit on the local disk and in the local screener only. Alumni are one anonymous row each - role,
@@ -294,10 +329,10 @@ In order of how much they would move:
    author on two papers" as independence. Faculty appointments, from a source such as a national academic
    register, would settle both the mentorship question and the capacity sign conflict, and no amount of
    OpenAlex data substitutes for them.
-4. **The other 26 finalists, and a bigger rubric sample.** Section 4b read 14 and found the rubric separates
-   nobody and that 3 labs of 14 publish anything about crediting or celebrating a trainee. The one near-signal,
-   mean grade against pitch score at -0.457, is the thing a larger read would settle: it would say whether a
-   reader disagrees with this index about its own top labs.
+4. **An eligibility pass over the whole shortlist, not the rubric.** Section 4b's two useful findings - 8 of 40
+   finalists unidentifiable, and 2 of the top 3 closed to this applicant in writing - both came from one page
+   per lab and neither needed a judgement. Running that pass over all 370 would change which applications get
+   written; running the seven-grade rubric over them would not, on the evidence of all 40.
 5. **Duplicate-DOI collapse**, which would lower paper counts unevenly and may matter most for exactly the
    high-output profiles the integrity checks look at.
 

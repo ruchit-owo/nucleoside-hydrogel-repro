@@ -54,7 +54,8 @@ def main():
     sheet = pd.read_csv(INTERIM / "p7e_profiles.csv")
     sheet = sheet.set_index("display_name")
     # An untouched sheet reads back as all-NaN float columns, which refuse a URL or a note.
-    for c in ("src_pages", "src_news", "src_other", "note", "read_on", "reader"):
+    for c in ("src_pages", "src_news", "src_other", "note", "read_on", "reader",
+              "eligibility", "elig_quote"):
         if c in sheet:
             sheet[c] = sheet[c].astype(object)
     for r in recs:
@@ -67,6 +68,9 @@ def main():
         sheet.loc[pi, "src_pages"] = " ".join(r.get("pages") or [])
         sheet.loc[pi, "src_news"] = " ".join(r.get("news") or [])
         sheet.loc[pi, "src_other"] = " ".join(r.get("other") or [])
+        sheet.loc[pi, "identified"] = r.get("identified")
+        sheet.loc[pi, "eligibility"] = r.get("eligibility")
+        sheet.loc[pi, "elig_quote"] = r.get("elig_quote")
         sheet.loc[pi, "note"] = r.get("note")
         sheet.loc[pi, "read_on"] = r.get("read_on")
         sheet.loc[pi, "reader"] = r.get("reader")
@@ -102,6 +106,11 @@ def main():
         al = pd.DataFrame(r.get("alumni") or [])
         g = r.get("grades") or {}
         row = {"display_name": r["pi"], "inst": r.get("inst"),
+               "eligibility": r.get("eligibility"),
+               # False when no page at the shortlist's institution carries this name at all.
+               # Not a judgement about a person: a defect in the universe build, and the
+               # strongest thing the hand read found.
+               "identified": r.get("identified"),
                "n_current": r.get("n_current"), "n_senior": r.get("n_senior"),
                "n_undergrad_listed": r.get("n_undergrad_listed"),
                "hand_alumni": len(al), "read_on": r.get("read_on"),
@@ -127,6 +136,13 @@ def main():
 
     print("applied %d hand-read labs" % len(recs))
     print("  %d alumni rows written with source %r" % (len(new), SRC))
+    if "identified" in out:
+        print("  could not be matched to a person at the institution the shortlist assigns: "
+              "%d of %d" % (int((out.identified == False).sum()), len(out)))  # noqa: E712
+    if "eligibility" in out:
+        print("  eligibility for an external undergraduate needing a visa: %s"
+              % ", ".join("%s %d" % (k, v) for k, v in
+                          out.eligibility.fillna("not read").value_counts().items()))
     print("  grades with evidence: %s"
           % ", ".join("%s %d" % (c[4:], int(out["had_" + c[4:]].sum()))
                       for c in ("had_credit", "had_celebrate", "had_curiosity", "had_tone",

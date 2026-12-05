@@ -134,12 +134,17 @@ def main():
         h["hp"] = [None if not r.read_on or pd.isna(r.read_on)
                    else "%d pages, %d/7 grades" % (r.pages_read, r.g_known)
                    for r in h.itertuples()]
-        d = d.merge(h[["display_name", "hp", "n_current", "n_undergrad_listed", "note"]]
+        d = d.merge(h[["display_name", "hp", "n_current", "n_undergrad_listed", "note",
+                       "eligibility", "elig_quote", "identified"]]
                     .rename(columns={"n_current": "hc", "n_undergrad_listed": "hu",
-                                     "note": "hn"}),
+                                     "note": "hn", "eligibility": "he",
+                                     "elig_quote": "hq"}),
                     on="display_name", how="left")
+        # 8 of the 40 finalists had no page at the institution the shortlist assigns them.
+        # That is a universe defect, so it is said on the row rather than left blank.
+        d.loc[d.identified == False, "he"] = "name not found at this institution"  # noqa: E712
     else:
-        for c in ("hp", "hc", "hu", "hn"):
+        for c in ("hp", "hc", "hu", "hn", "he", "hq"):
             d[c] = None
 
     p7 = pilot_records()
@@ -166,6 +171,9 @@ def main():
             "cl": num(getattr(r, "lab_papers_per_yr", None), 1),
             "ol": (f"{int(r.n_launched)}/{int(r.n_departed)}"
                    if pd.notna(getattr(r, "n_departed", None)) and r.n_departed else None),
+            "he": getattr(r, "he", None) if isinstance(getattr(r, "he", None), str) else None,
+            "hq": (str(getattr(r, "hq"))[:500]
+                   if isinstance(getattr(r, "hq", None), str) else None),
             "hp": getattr(r, "hp", None) if isinstance(getattr(r, "hp", None), str) else None,
             "hc": num(getattr(r, "hc", None), 0),
             "hu": num(getattr(r, "hu", None), 0),

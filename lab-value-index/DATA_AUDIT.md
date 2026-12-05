@@ -1126,3 +1126,71 @@ awards pages, which only some labs keep; that is why the celebrate grade is 3 of
 | 60 | Where a lab does publish, it shows what OpenAlex cannot | 12 named former interns at one lab; 20 current members where P7c sees 0 trainees | Shown in the screener as "On site" and "UGs", not scored |
 | 61 | The rubric separates nobody at this n | Mean grade spans 2.00–2.50 over 5 fully read labs; flat against Q, lab papers and M | Grades displayed, never weighted |
 | 62 | The launch proxy's level is about right; its lab-level ranking is not | 22.1% proxy vs 19.8% hand-read faculty rate on 9 labs; rates agree at −0.193 (p = 0.62) | REPORT section 4a's base-rate worry corrected; the ranking caveat kept |
+
+## 34. P7b finished: all 40 finalists read, and the rubric was the wrong instrument (5 December 2026)
+
+Section 33 reported the first 14. The other 26 are now read, and **the headline numbers in section 33 are
+superseded by the ones here** — not because they were wrong, but because the first 14 were all
+programme-route labs in Asia and the full 40 spans 11 countries. Two findings arrived that the first batch
+could not have produced, and both are larger than anything the mentorship rubric measured.
+
+**First: 8 of the 40 finalists cannot be matched to a person at the institution the shortlist assigns them.**
+Not "no group page" — no page at all: no faculty profile, no staff directory entry, no group site, after two
+searches each. They are spread across HK 2, SG 2, IN 2, AU 1, KR 1, five of them on the programme-route side
+and three direct-contact, and one of them ranks 4th of 40 on pitch score. In two cases the near-matches
+suggest a name assembled the wrong way round. P8 already established that 85 of the 370 shortlisted entries
+are not labs; this says a further slice may not be findable people, and no amount of bibliometric data could
+reveal it, because OpenAlex is where the names came from. Every other number in this section is computed over
+the 32 that could be identified.
+
+**Second: the decisive page is the "Join us" page, not anything the rubric grades.** Section 14e sends a
+reader to grade credit-giving, celebration, tone and curiosity. What the reading actually settles is whether
+this applicant — an Indian undergraduate, external to the institution, needing a visa — may come at all:
+
+| What the lab's own join/openings page says | Labs |
+|---|---|
+| open: an undergraduate or visiting-student route in writing | 9 |
+| **closed: a quoted sentence saying no** | **2** |
+| silent: only PhD and postdoc routes named, which is not a refusal | 16 |
+| not readable | 5 |
+
+The two that say no in writing **rank 1st and 3rd of 40 on pitch score**. One: "we are unable to offer visa
+sponsorship for visiting students or interns … external students from the EU/EEA" only. The other: "We cannot
+host undergraduate students from other universities at the moment." Mean pitch score is 90.0 for the closed
+labs against 78.0 for the open ones. The index spent eleven phases ranking labs by quality, trajectory, fit
+and reachability and put two ineligible labs at the top; a reader needed one page each to find that out. An
+`eligibility` field and the lab's own sentence are now in the reading schema and in the screener, and the
+screener says "name not found at this institution" on the eight unidentified rows rather than leaving them
+blank.
+
+**The eligibility reading also found the single most useful item in the project.** One finalist — listed in the
+shortlist at EPFL, who in fact left for Jena in June 2023, so the institution, route and address in the
+shortlist are all stale — runs a standing mentoring programme open to "students at any stage — high school,
+bachelor's, or master's level — from anywhere in the world", explicitly prioritising students "from regions
+with limited access to scientific resources", applied for by one email. It needs no visa, no funding and no
+application season. Another finalist's "Join us" page states that the entry route for a B.Tech project student
+is to present a paper from the group — which is what the COMPLETION_TABLE.md built for that group on 4
+December already is. Neither item is derivable from any score in this project.
+
+**What the rubric did at full n: nothing.** Over 32 identified labs the mean grade correlates with quality at
+−0.159, lab papers −0.208, P7c mentorship +0.144, trainee count −0.143, pitch score +0.077 — all p > 0.26.
+Note in particular that **section 33's one near-signal, mean grade against pitch score at −0.457 on 11 labs,
+did not survive**: at n = 30 it is +0.077. Flagged there as "not yet anything", and it stayed that way. The
+coverage numbers improved a little with the European half but less than expected: a roster for 14 of 32, an
+alumni list for 7, **alumni with a destination for 4**, and crediting or celebrating a trainee evidenced for 9
+and 5 labs respectively. By cut side: route labs 7 of 19 with a roster and 3.1 of 7 grades fillable,
+direct-contact 7 of 13 and 3.9 of 7. Documentation is an institutional habit, not a quality, and reading
+rewards labs that keep websites — which is the reason none of it is in a score.
+
+The launch-proxy comparison is unchanged from section 33 (9 labs, 22.1% proxy against 19.8% hand-read faculty
+rate, rates agreeing at −0.193, p = 0.62): the newly read labs added destinations but few of them overlap the
+P7c arms.
+
+| # | Finding | Evidence | What was done |
+|---|---------|----------|---------------|
+| 63 | 8 of 40 finalists cannot be matched to a person at their assigned institution | no faculty profile, staff entry or group page after two searches each; HK 2, SG 2, IN 2, AU 1, KR 1; one ranks 4th of 40 | Flagged per row in the screener; all P7b statistics computed over the 32 identified |
+| 64 | The decisive page is "Join us", not the mentorship rubric | 9 open, 2 closed in writing, 16 silent, 5 unreadable | An `eligibility` field and the lab's own quote added to the schema and the screener |
+| 65 | The index's two highest-ranked eligible-looking labs are closed to this applicant | quoted refusals at pitch ranks 1 and 3; mean pitch 90.0 closed vs 78.0 open | Recorded; the shortlist is not rescored, because eligibility is not a quality |
+| 66 | One finalist's affiliation in the shortlist is three years stale | listed at EPFL; moved to Jena in June 2023, where he runs an open worldwide mentoring programme for bachelor's students | Written into the note and the eligibility quote; a route no score could surface |
+| 67 | The rubric separates nobody at full n, and section 33's near-signal vanished | mean grade vs pitch score −0.457 (n=11) became +0.077 (n=30); all other \|r\| < 0.21 | Grades stay displayed and unweighted; no score term |
+| 68 | Documentation quality splits by cut side, mildly | route labs 7 of 19 with a roster, 3.1 of 7 grades; direct-contact 7 of 13, 3.9 of 7 | Reported as a reading bias, not a lab property |

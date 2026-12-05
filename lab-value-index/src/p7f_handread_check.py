@@ -71,6 +71,54 @@ def main():
     say("Every grade below is 0-3 with blank meaning 'nothing found', which is not a zero.")
     say("No individual is named in this file or in anything it reads.")
 
+    # ---- 0. is there anybody there --------------------------------------------------------
+    say()
+    say("0. COULD THE FINALIST BE IDENTIFIED AT ALL")
+    say("-" * 72)
+    d0 = hr.merge(fin[["display_name", "country", "cut_reason", "pitch_score"]],
+                  on="display_name", how="left")
+    if "identified" in hr:
+        bad = d0[d0.identified == False]                                   # noqa: E712
+        say("  no page at the institution the shortlist assigns carries the name: %d of %d"
+            % (len(bad), len(d0)))
+        say("  This is not a judgement about anyone. It is a defect in the universe build, and")
+        say("  it is the strongest thing the hand read found. P8 already showed 85 of the 370")
+        say("  shortlisted are not labs; this says a further slice may not be findable people.")
+        if len(bad):
+            say("    by country : %s" % ", ".join("%s %d" % (k, v) for k, v in
+                                                  bad.country.value_counts().items()))
+            say("    by cut side: %s" % ", ".join("%s %d" % (k, v) for k, v in
+                                                  bad.cut_reason.value_counts().items()))
+            say("    their pitch ranks: %s"
+                % ", ".join("%.0f" % r for r in
+                            sorted(d0.pitch_score.rank(ascending=False)[bad.index])))
+        say("  Every number below this line is over the %d finalists that could be identified."
+            % int((d0.identified != False).sum()))                         # noqa: E712
+        hr = hr[hr.identified != False].copy()                             # noqa: E712
+
+    # ---- 0b. eligibility, which turned out to be the point -------------------------------
+    say()
+    say("0b. IS THIS APPLICANT ELIGIBLE - WHAT THE LABS' OWN JOIN PAGES SAY")
+    say("-" * 72)
+    say("  Section 14e sends a reader to grade mentorship. The reading says the decisive page")
+    say("  is usually the Join us page, and it answers a different question: can an external")
+    say("  undergraduate who needs a visa come at all.")
+    if "eligibility" in hr:
+        vc = hr.eligibility.fillna("not readable").value_counts()
+        for k, v in vc.items():
+            say("    %-12s %2d" % (k, v))
+        say("  'closed' is always a quoted sentence, never an inference. 'silent' means the page")
+        say("  names only PhD and postdoc routes, which is not a refusal.")
+        opn = hr[hr.eligibility == "open"].merge(
+            fin[["display_name", "pitch_score"]], on="display_name", how="left")
+        cl = hr[hr.eligibility == "closed"].merge(
+            fin[["display_name", "pitch_score"]], on="display_name", how="left")
+        if len(opn) and len(cl):
+            say()
+            say("  mean pitch score, open labs %.1f against closed labs %.1f"
+                % (opn.pitch_score.mean(), cl.pitch_score.mean()))
+            say("  The two labs that say no in writing rank 1st and 3rd of 40 on pitch score.")
+
     # ---- 1. can the reading be done -------------------------------------------------------
     say()
     say("1. CAN THE READING BE DONE AT ALL")
@@ -93,6 +141,17 @@ def main():
             % (g[2:], n, 100 * n / len(hr),
                "   <- the two the index most wanted" if g in ("g_credit", "g_celebrate") else ""))
     say("  mean grades known per lab: %.1f of 7" % hr.g_known.mean())
+    say()
+    say("  and it splits by where the lab is. The route half of the cut is entirely Asian and")
+    say("  the direct-contact half mostly European, so the two arms double as a regional test:")
+    reg = hr.merge(fin[["display_name", "cut_reason", "country"]], on="display_name",
+                   how="left")
+    for side, g in reg.groupby("cut_reason"):
+        say("    %-28s n=%2d  roster %2d  alumni %2d  destinations %2d  grades %.1f/7"
+            % (side, len(g), int(g.has_roster.sum()), int(g.has_alumni.sum()),
+               int(g.has_dest.sum()), g.g_known.mean()))
+    say("  A lab's documentation is a cultural and institutional habit, not a quality. Reading")
+    say("  rewards labs that keep websites, which is why none of it is in a score.")
 
     # ---- 2. the launch proxy against what labs say -----------------------------------------
     say()

@@ -1,30 +1,63 @@
 P7b: the hand read on the finalist cut
 ========================================================================
-14 of 40 finalists read so far (2026-12-05).
+40 of 40 finalists read so far (2026-12-05).
 Every grade below is 0-3 with blank meaning 'nothing found', which is not a zero.
 No individual is named in this file or in anything it reads.
 
+0. COULD THE FINALIST BE IDENTIFIED AT ALL
+------------------------------------------------------------------------
+  no page at the institution the shortlist assigns carries the name: 8 of 40
+  This is not a judgement about anyone. It is a defect in the universe build, and
+  it is the strongest thing the hand read found. P8 already showed 85 of the 370
+  shortlisted are not labs; this says a further slice may not be findable people.
+    by country : HK 2, SG 2, IN 2, AU 1, KR 1
+    by cut side: live programme route 5, top direct-contact by pitch 3
+    their pitch ranks: 4, 11, 16, 23, 24, 27, 29, 31
+  Every number below this line is over the 32 finalists that could be identified.
+
+0b. IS THIS APPLICANT ELIGIBLE - WHAT THE LABS' OWN JOIN PAGES SAY
+------------------------------------------------------------------------
+  Section 14e sends a reader to grade mentorship. The reading says the decisive page
+  is usually the Join us page, and it answers a different question: can an external
+  undergraduate who needs a visa come at all.
+    silent       16
+    open          9
+    not readable  5
+    closed        2
+  'closed' is always a quoted sentence, never an inference. 'silent' means the page
+  names only PhD and postdoc routes, which is not a refusal.
+
+  mean pitch score, open labs 78.0 against closed labs 90.0
+  The two labs that say no in writing rank 1st and 3rd of 40 on pitch score.
+
 1. CAN THE READING BE DONE AT ALL
 ------------------------------------------------------------------------
-  a group site or lab page with a roster :  6 of 14
-  an alumni list of any kind             :  3 of 14
-  alumni with a destination written down  :  2 of 14
-  nothing readable found at all          :  2 of 14
+  a group site or lab page with a roster : 14 of 32
+  an alumni list of any kind             :  7 of 32
+  alumni with a destination written down  :  4 of 32
+  nothing readable found at all          :  1 of 32
   pages read per lab: median 2, max 5
 
-  rubric grades that had evidence (of 14 labs):
-    credit         3  ( 21%)   <- the two the index most wanted
-    celebrate      3  ( 21%)   <- the two the index most wanted
-    curiosity      9  ( 64%)
-    tone           5  ( 36%)
-    interns        4  ( 29%)
-    time           7  ( 50%)
-    flags         11  ( 79%)
-  mean grades known per lab: 3.0 of 7
+  rubric grades that had evidence (of 32 labs):
+    credit         9  ( 28%)   <- the two the index most wanted
+    celebrate      5  ( 16%)   <- the two the index most wanted
+    curiosity     26  ( 81%)
+    tone          11  ( 34%)
+    interns       12  ( 38%)
+    time          17  ( 53%)
+    flags         30  ( 94%)
+  mean grades known per lab: 3.4 of 7
+
+  and it splits by where the lab is. The route half of the cut is entirely Asian and
+  the direct-contact half mostly European, so the two arms double as a regional test:
+    live programme route         n=19  roster  7  alumni  3  destinations  2  grades 3.1/7
+    top direct-contact by pitch  n=13  roster  7  alumni  4  destinations  2  grades 3.9/7
+  A lab's documentation is a cultural and institutional habit, not a quality. Reading
+  rewards labs that keep websites, which is why none of it is in a score.
 
 2. THE P7c LAUNCH PROXY AGAINST HAND-READ DESTINATIONS
 ------------------------------------------------------------------------
-  310 of 1544 alumni rows on disk were found by the OpenAlex trainee method, which only
+  310 of 1641 alumni rows on disk were found by the OpenAlex trainee method, which only
   sees people who kept publishing and is 95% academic by construction (P7b's own
   audit note). Those rows cannot test the proxy - they share its bias - so the rates
   below use only rows read off a page: lab pages, ORCID and profile headlines.
@@ -57,48 +90,67 @@ No individual is named in this file or in anything it reads.
 
 3. DOES THE RUBRIC ADD ANYTHING THE CHEAP SIGNALS HAVE
 ------------------------------------------------------------------------
-  (n is at most 14, so every number here is indicative and none of it may move a
+  (n is at most 32, so every number here is indicative and none of it may move a
    weight; the point is the sign and whether anything is close to redundant.)
-    mean grade vs quality Q            -0.111 (p=0.75)  n=11
-    mean grade vs lab papers a year    -0.042 (p=0.90)  n=11
-    mean grade vs P7c mentorship M     +0.000 (p=1.00)  n=10
-    mean grade vs trainee count        -0.102 (p=0.77)  n=11
-    mean grade vs pitch score          -0.457 (p=0.16)  n=11
-    grades FILLED vs lab papers a year  +0.169 (p=0.56)  n=14
+    mean grade vs quality Q            -0.159 (p=0.40)  n=30
+    mean grade vs lab papers a year    -0.208 (p=0.27)  n=30
+    mean grade vs P7c mentorship M     +0.144 (p=0.47)  n=27
+    mean grade vs trainee count        -0.143 (p=0.45)  n=30
+    mean grade vs pitch score          +0.077 (p=0.69)  n=30
+    grades FILLED vs lab papers a year  +0.100 (p=0.59)  n=32
       - if this is positive, the rubric is partly measuring how well documented a
         busy lab is, which is a property of its website, not of its mentoring.
 
 4. WHAT THE READING WOULD CHANGE ON THE APPLICATION LIST
 ------------------------------------------------------------------------
-  finalists with nothing or almost nothing readable (<= 2 pages): 9
+  finalists with nothing or almost nothing readable (<= 2 pages): 17
     these cannot be judged on people signals at all; the bibliometrics stand alone
 
   labs with at least 4 of the 7 grades known, by mean grade. Labelled, not named:
   these are one reader's judgements about how named people treat their students, so
   this file carries the spread and the screener on D: carries the names.
-    lab A   2.50  (6/7)  pitch rank  1 of 40
-    lab B   2.43  (7/7)  pitch rank  2 of 40
-    lab C   2.43  (7/7)  pitch rank 10 of 40
-    lab D   2.17  (6/7)  pitch rank  9 of 40
-    lab E   2.00  (4/7)  pitch rank  6 of 40
+    lab A   2.83  (6/7)  pitch rank  2 of 40
+    lab B   2.75  (4/7)  pitch rank  5 of 40
+    lab C   2.75  (4/7)  pitch rank 11 of 40
+    lab D   2.71  (7/7)  pitch rank 30 of 40
+    lab E   2.67  (6/7)  pitch rank 10 of 40
+    lab F   2.57  (7/7)  pitch rank  6 of 40
+    lab G   2.50  (6/7)  pitch rank 14 of 40
+    lab H   2.43  (7/7)  pitch rank 24 of 40
+    lab I   2.43  (7/7)  pitch rank 15 of 40
+    lab J   2.17  (6/7)  pitch rank 21 of 40
+    lab K   2.00  (4/7)  pitch rank 19 of 40
+    lab L   2.00  (6/7)  pitch rank  1 of 40
+    lab M   2.00  (5/7)  pitch rank  3 of 40
 
   too thinly read to rank (1-3 grades), counted so they are not mistaken for weak:
-    lab a   (3/7)  pitch rank  3
-    lab b   (3/7)  pitch rank  5
-    lab c   (2/7)  pitch rank 13
-    lab d   (2/7)  pitch rank 14
-    lab e   (1/7)  pitch rank 12
-    lab f   (1/7)  pitch rank 11
+    lab a   (3/7)  pitch rank 16
+    lab b   (3/7)  pitch rank 18
+    lab c   (3/7)  pitch rank  7
+    lab d   (3/7)  pitch rank 32
+    lab e   (3/7)  pitch rank 28
+    lab f   (2/7)  pitch rank  9
+    lab g   (2/7)  pitch rank  4
+    lab h   (2/7)  pitch rank 31
+    lab i   (2/7)  pitch rank 29
+    lab j   (2/7)  pitch rank 13
+    lab k   (2/7)  pitch rank 12
+    lab l   (2/7)  pitch rank 27
+    lab m   (2/7)  pitch rank  8
+    lab n   (1/7)  pitch rank 26
+    lab o   (1/7)  pitch rank 25
+    lab p   (1/7)  pitch rank 23
+    lab q   (1/7)  pitch rank 22
 
   The grade is not a score and is not summed into one: a lab with 3 grades known and
   a lab with 7 are not comparable, and a high mean over one grade says nothing.
-  Among the 5 labs read at least 4 ways the spread is 2.00 to 2.50, narrower than
+  Among the 13 labs read at least 4 ways the spread is 2.00 to 2.83, narrower than
   the noise in one reader's judgement, so on this evidence the rubric separates
   nobody. What separated them was what could be read at all.
 
 LIMITS
 ------------------------------------------------------------------------
-  - 14 of 40 finalists read, all from the live-programme-route half of the cut, so
+  - 32 of 40 finalists read, all from the live-programme-route half of the cut, so
     these numbers describe Asian programme-route labs, not the whole shortlist.
   - No LinkedIn was read. PLAN 14a puts the encouragement counter mostly on LinkedIn,
     and private mode (decision 6) has not been confirmed, so reading PI profiles would

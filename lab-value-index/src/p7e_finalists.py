@@ -50,7 +50,17 @@ GRADES = {
     "g_time": "time signals: group size per senior mentor, PI's admin load",
     "g_flags": "red flags from published reports (3 = none found)",
 }
+# Added after the first 18 labs were read, because this turned out to be the thing the hand
+# read is actually good for. Section 14e's rubric grades mentorship; a lab's own "Join us"
+# page often settles whether this applicant is eligible at all, in one sentence, and two of
+# the three highest-pitch finalists turned out to be closed to a visa-needing external
+# undergraduate. "closed" is a quoted statement, not an inference; "silent" means the page
+# names only PhD and postdoc routes, which is not a no.
+ELIGIBILITY = ("open", "closed", "silent", "")
+
 EVIDENCE = {
+    "eligibility": "open / closed / silent for an external undergraduate needing a visa",
+    "elig_quote": "the lab's own words that settle it",
     "src_pages": "lab, people, alumni and news page URLs read",
     "src_news": "news, interviews, talks, own writing read",
     "src_other": "startups, patents, archived pages, programme pages",
