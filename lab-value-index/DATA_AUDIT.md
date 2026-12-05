@@ -1194,3 +1194,85 @@ P7c arms.
 | 66 | One finalist's affiliation in the shortlist is three years stale | listed at EPFL; moved to Jena in June 2023, where he runs an open worldwide mentoring programme for bachelor's students | Written into the note and the eligibility quote; a route no score could surface |
 | 67 | The rubric separates nobody at full n, and section 33's near-signal vanished | mean grade vs pitch score −0.457 (n=11) became +0.077 (n=30); all other \|r\| < 0.21 | Grades stay displayed and unweighted; no score term |
 | 68 | Documentation quality splits by cut side, mildly | route labs 7 of 19 with a roster, 3.1 of 7 grades; direct-contact 7 of 13, 3.9 of 7 | Reported as a reading bias, not a lab property |
+
+## 35. P7g: the one P7b question asked of all 370, and the two thirds it cannot reach (5 December 2026)
+
+Section 34 ended on the finding that the mentorship rubric separates nobody while the lab's own "Join us" page
+decides whether an application is worth writing at all. Eligibility is a fact, not a judgement, and costs about
+one page per lab, so it was the only part of P7b worth scaling. `src/p7g_eligibility_scan.py` asks it of every
+shortlisted lab and `src/p7h_eligibility_report.py` writes `results/p7h_eligibility.txt`.
+
+**Finding a lab's page without a search engine is the whole problem.** A keyless search endpoint was tried
+first and answers a script with a bot challenge; working around bot detection is not something this project
+does, and guessing institutional URL patterns would invent sources rather than find them. That leaves the
+keyless, structured, researcher-asserted sources: each PI's own ORCID record (`researcher-urls`, and all 370
+shortlisted labs have an ORCID) and Wikidata's official-website property matched on ORCID. Profiles in Scholar,
+Scopus, ResearchGate, LinkedIn and the rest are kept in the record but never fetched, because none of them has
+a join page. robots.txt is honoured per host, requests are 1.5 s apart, and the User-Agent is the project's
+generic client name.
+
+| Reaching the 370 shortlisted labs | Labs |
+|---|---|
+| declare a fetchable page of their own in ORCID | 117 |
+| declare one in Wikidata and not in ORCID | 12 |
+| declare nothing fetchable - no URL, or only a profile database | 241 |
+| **a page was actually fetched and read** | **105 (28%)** |
+
+So 24 of the 129 labs with an address served nothing readable: a dead link, a redirect to a login, a PDF, or a
+site whose text is assembled by JavaScript after load, which a plain fetch never sees. By country the read
+share is US 43 of 117, IN 10 of 55, HK 9 of 30, KR 5 of 18, NL 5 of 10, DE 3 of 18, TW 1 of 14. **Coverage is
+the finding, not a nuisance.** Most of this shortlist publishes no machine-findable address of its own, which
+is the same defect section 34 found from the other side, where 8 of 40 hand-read finalists had no page at their
+assigned institution at all. Of the 50 highest-pitch shortlisted labs, 16 could be read and 32 have no findable
+URL.
+
+**What the rules found.** Over the 105 labs read: 95 silent, 8 flagged as stating a route, 2 flagged as
+refusing. The two refusals are the same two labs P7b found by hand, rediscovered word for word from their own
+pages, at pitch ranks 1 and 3 of 370; mean pitch score is 90.0 for the two closed labs against 60.2 for the
+eight open ones, whose best rank is 17. Read by eye afterwards, 6 of the 8 openings are real routes; one is a
+former trainee's testimonial on a people page and one says there is a waiting list, so even a flagged opening
+is a page to open rather than a verdict.
+
+**The rules measured against a person, on the same pages.** The 40 pages P7b opened by hand were fed back
+through the same rules, which compares rule with eye on identical evidence: 22 labs with both a hand verdict and
+a readable page, 14 agreeing. Refusals 2 of 2 found with no false refusals; openings 2 of 9 found with 1 the
+rules called open that a person did not. **The rules are a refusal detector and not an opening detector**, and
+the reason is structural: a refusal is a sentence, while an opening is usually a programme, an email address or
+a list of past interns. One caveat has to be stated rather than buried: these same 22 labs are where three rule
+defects were found and fixed, so the table is in-sample and is a ceiling, not an estimate. The direction is
+what it supports, not the percentage.
+
+**Three rule defects, all found by this comparison.** The degree abbreviation "b.e." matched the ordinary word
+"be" and flagged two labs closed on the sentences "cannot be formulated" and "cannot be found"; a 404 page
+counted as readable, so "The page you requested cannot be found" read as a refusal on a Stanford funding page
+that no longer exists; and a department's or university's own intake sentence counted as the lab's, so "As a
+department, we offer paid summer research internships" and the four-word navigation label "Applying for
+undergraduate study" both read as the lab being open. Each produced a rule that is named in the script.
+
+**A defect in my own tooling, recorded because it silently changed every number.** Patching the script through
+a shell heredoc stripped one level of backslashes, turning the regular-expression word boundary `\b` into a
+literal backspace byte. The first-person test could then never match, which suppressed **every** open verdict:
+the pass reported 1 opening where there are 8. It was caught only because a sentence that plainly said yes -
+"Our group welcomes Visiting Scholars/Exchange Students and highly self-motivated Undergraduate Students ... to
+join us" - was being scored silent. The files were scanned for stray control characters afterwards; two
+occurrences in one file, none elsewhere. The lesson is the one this audit keeps relearning: a result that looks
+tidy is not evidence that the code ran as written.
+
+**Data handling.** The per-lab verdict table is keyed by a named person, so it stays at
+`D:/lab-value-index-data/interim/p7g_eligibility.csv` under the standing rule in `.gitignore`.
+`results/p7h_eligibility.txt` is tracked and names labs only in one narrow way: the ten that state in their own
+public words whether they can host an external undergraduate, with the sentence and the URL. That is a quoted
+fact about a lab's intake rather than a judgement about a person or a rank, and tracked files in this repo
+already name labs that way in `results/p9d_project_targets.md`. No grade, no mentorship judgement and no
+trainee appears in it; the one flagged sentence that turned out to be a trainee's own testimonial is described
+rather than quoted, because a student's words do not go on disk here even unnamed. The screener shows the rule
+verdict in its own three columns and never overwrites a hand verdict.
+
+| # | Finding | Evidence | What was done |
+|---|---------|----------|---------------|
+| 69 | Only 129 of 370 shortlisted labs declare a fetchable page of their own, and 105 served one | 117 from ORCID, 12 from Wikidata, 241 nothing; 28% of the shortlist read | Reported as the binding constraint; the unread are labelled unread, never silent or closed |
+| 70 | A keyless search engine cannot be used for this, so lab discovery has no scalable route | the endpoint answers a script with a bot challenge | ORCID and Wikidata used instead; no workaround attempted |
+| 71 | The rules rediscovered both hand-found refusals verbatim, and invented none | 2 of 2 refusals, 0 false refusals, over 22 labs with a hand verdict | The refusal pass is kept as a filter over the whole shortlist |
+| 72 | The rules find openings badly: 2 of 9, and 2 of 8 flagged openings are not routes | a trainee testimonial and a waiting-list sentence among the 8 | Every flagged lab carries its sentence and URL for the eye; nothing is acted on unread |
+| 73 | Three rule defects were found by comparing against the hand read, one of which produced false refusals | "b.e." matching "be"; a 404 page read as a refusal; a department's intake read as the lab's | Each fixed with a named rule; the comparison is declared in-sample |
+| 74 | A shell heredoc corrupted regex word boundaries into backspace bytes and suppressed every open verdict | 1 opening reported where there are 8; two stray control characters in one file | Repaired, the edited files scanned for control characters, and recorded rather than tidied away |

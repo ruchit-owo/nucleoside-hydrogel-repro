@@ -2,7 +2,8 @@
 
 Sibling of `university-value-index/web/screener.html` and built the same way: one compact
 record per PI inlined into a template. Sources are the P9 shortlist, the P9b access table,
-the P9d project-pitch ranking and the P7 people-signal pilot.
+the P9d project-pitch ranking, the P7 people-signal pilot, the P7b hand read and the P7g
+eligibility pass.
 
 Two rules this page follows, both from PLAN section 13 and the audit:
 
@@ -147,6 +148,22 @@ def main():
         for c in ("hp", "hc", "hu", "hn", "he", "hq"):
             d[c] = None
 
+    # P7g: the same eligibility question asked of every shortlisted lab by keyword rules over
+    # the lab's own pages (p7g/p7h). Weaker evidence than the hand read by construction, so it
+    # is shown in its own columns and never overwrites one: where P7b read a lab by eye, that
+    # verdict stands. p7h section 1 says how far the rules agree with a person on the same page.
+    ge = INTERIM / "p7g_eligibility.csv"
+    if ge.exists():
+        g = pd.read_csv(ge)
+        g = g[g.url_src != "p7b hand read"].drop_duplicates("display_name", keep="first")
+        g["ge"] = g.auto_eligibility.where(g.pages_read.fillna(0) > 0)
+        d = d.merge(g[["display_name", "ge", "auto_quote", "auto_url"]]
+                    .rename(columns={"auto_quote": "gq", "auto_url": "gu"}),
+                    on="display_name", how="left")
+    else:
+        for c in ("ge", "gq", "gu"):
+            d[c] = None
+
     p7 = pilot_records()
     rows = []
     for k, r in enumerate(d.itertuples()):
@@ -179,6 +196,10 @@ def main():
             "hu": num(getattr(r, "hu", None), 0),
             "hn": (str(getattr(r, "hn"))[:700]
                    if isinstance(getattr(r, "hn", None), str) else None),
+            "ge": getattr(r, "ge", None) if isinstance(getattr(r, "ge", None), str) else None,
+            "gq": (str(getattr(r, "gq"))[:400]
+                   if isinstance(getattr(r, "gq", None), str) else None),
+            "gu": getattr(r, "gu", None) if isinstance(getattr(r, "gu", None), str) else None,
             "sl": bool(r.shortlist), "pl": bool(r.pilot_enriched),
             "oa": str(r.id).rsplit("/", 1)[-1] if isinstance(r.id, str) else None,
             "or": r.orcid if isinstance(r.orcid, str) else None,
@@ -211,6 +232,8 @@ def main():
              sum(1 for r in rows if r.get("sl") and "ol" in r)))
     print("  %.1f MB" % (out.stat().st_size / 1e6))
     print("  with a live route: %d" % sum(1 for r in rows if r.get("lr")))
+    print("  P7b hand eligibility: %d rows; P7g rule-based eligibility: %d rows"
+          % (sum(1 for r in rows if r.get("he")), sum(1 for r in rows if r.get("ge"))))
     print("  countries: %d" % d.country.nunique())
     return 0
 

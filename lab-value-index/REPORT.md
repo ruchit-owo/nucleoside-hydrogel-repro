@@ -30,6 +30,7 @@ That framing makes a prediction, and section 4 is about whether it came true.
 | P6 Backtest | done, one formation date | the central result of this report |
 | P7 Enrichment | done at scale, declined | mentorship and capacity for 795 labs incl. all 370 shortlisted; neither weighted |
 | P7b Due diligence | all 40 read, nothing scored | found 8 phantom finalists and 2 closed doors at the top |
+| P7g Eligibility at scale | asked of all 370, 105 readable | both refusals recovered by rule; two thirds of the shortlist has no page a script can reach |
 | P8 Multi-PI units | done | 363 institution-local units from shared papers |
 | P9 Scores and screener | done | 6,520 screened, 370 shortlisted, local screener page |
 | P10 Report | this file | — |
@@ -221,6 +222,39 @@ year left, category, destination organisation, confidence - with no name, link o
 PLAN decision 6, private mode, is unconfirmed, and reading a PI's profile without it would show the user's
 name to people they plan to email.
 
+## 4c. The same question asked of all 370, by rule
+
+Section 4b's conclusion was that the page which decides an application is the lab's own "Join us" page, not the
+mentorship rubric. That question is a fact, so P7g asks it of every shortlisted lab rather than 40.
+
+**The hard part is finding the lab, not reading it.** A keyless search engine answers a script with a bot
+challenge, which this project does not work around, and guessing institutional URL patterns would invent
+sources. The only keyless, structured, researcher-asserted addresses are ORCID's `researcher-urls` and
+Wikidata's official-website property: together they give a fetchable page for **129 of 370 labs, and 105 served
+one** - 28% of the shortlist. The other two thirds are not silent and not closed; they are **unread**, and that
+is the same defect section 4b saw from the other side when 8 of 40 hand-read finalists had no page at their
+assigned institution at all. Of the 50 highest-pitch shortlisted labs, 16 could be read and 32 have no findable
+address.
+
+**The rules are a refusal detector and nothing more.** Over the 105 labs read: 2 refuse in writing, 8 state a
+route, 95 say nothing on the subject. The two refusals are the two labs section 4b found by hand, recovered word
+for word from their own pages, at pitch ranks 1 and 3 of 370. Feeding P7b's own pages back through the same
+rules measures rule against eye on identical evidence - 22 labs, refusals **2 of 2 with no false refusals**,
+openings **2 of 9** - and the asymmetry is structural: a refusal is a sentence, while an opening is a
+programme, an email address or a list of past interns. Read by eye afterwards, 6 of the 8 flagged openings are
+real routes; one is a trainee's testimonial and one is a waiting list. So the output is an index of pages to
+open, with each lab's own sentence attached, and nothing in it is acted on unread. Those 22 labs are also where
+three rule defects were found and fixed, so that comparison is in-sample and is a ceiling rather than an
+estimate; DATA_AUDIT section 35 records them, along with a shell heredoc that corrupted regex word boundaries
+into backspace bytes and silently suppressed every open verdict until a page that plainly said yes came back
+marked silent.
+
+**What it means for the index.** Nothing is rescored: eligibility is not a quality, and a lab that cannot host
+an external undergraduate is not a worse lab. What changes is the order of work. The expensive half of due
+diligence - grading how a PI treats students - was unreadable for most labs and separated nobody. The cheap
+half - what will this lab take on - is one page, scales to the whole shortlist, and has now twice put a
+quotable refusal at the very top of the ranking.
+
 ## 5. Integrity, and three things that are not there
 
 Twelve checks run, calibrated against the one external label available: the 14 universities Meho and Akl name
@@ -311,6 +345,11 @@ all follow that slice and the order in which passes ran, not the world.
 the most-flagged institutions list should be read as "where this slice has dense local citation", not as an
 accusation.
 
+**Reaching a lab at all.** 28% of the shortlist served a page a script could read, and that is the ceiling on
+every automatic statement about eligibility here. The unread labs are unread: not silent, not closed. Lifting
+that number needs a search engine, which refuses scripts, or a person with a browser - about one minute per lab
+for 370 labs.
+
 **Ethics.** Alumni appear only as anonymous rows: role, years, destination organisation, category, source,
 confidence. No student is ever named. The screener page and the route-first access summary are excluded from
 version control because they name individuals, and so are P7b's graded judgements about how named people treat
@@ -357,6 +396,12 @@ python src/p7e_finalists.py                          # the 40-finalist cut and t
 python src/p7e_apply_reading.py                      # fold in the reader's notes  (offline)
 python src/p7c_people_at_scale.py --arm handread     # the proxy on hand-read labs, ~40 calls
 python src/p7f_handread_check.py                     # what the hand read bought  (offline)
+python src/p7g_eligibility_scan.py --stage orcid      # researcher-declared URLs, 370 ORCID calls
+python src/p7g_eligibility_scan.py --stage wikidata  # one SPARQL query per 80 labs
+python src/p7g_eligibility_scan.py --stage handread  # add the pages P7b opened, for the rule test
+python src/p7g_eligibility_scan.py --stage fetch     # lab pages, robots-respecting, 1.5 s apart
+python src/p7g_eligibility_scan.py --stage classify  # verdict + the sentence it rests on  (offline)
+python src/p7h_eligibility_report.py                 # coverage, rules against the eye  (offline)
 python src/p9e_screener.py            # the local page
 ```
 

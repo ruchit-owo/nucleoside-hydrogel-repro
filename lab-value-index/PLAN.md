@@ -1,6 +1,6 @@
 # Lab Value Index: analysis plan
 
-Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). P7 at scale ran on 5 Dec (section 24): mentorship and capacity are now measured for all 370 shortlisted labs and both were declined as score terms, so coverage stays 0.57. P7b ran on 5 Dec (section 25): all 40 finalists hand-read; the rubric separates nobody, 8 finalists cannot be matched to a person at their institution, and the two highest-pitch labs are closed to this applicant in writing. Remaining: a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
+Status (4 Dec 2026): **P1-P3, P6, P8, P9 and P10 complete; P4 and P5 complete as decisions rather than scores; P7 a pilot.** `REPORT.md` is the final write-up and is the thing to read first. The headline of this round is the backtest: the trajectory term lowered out-of-sample accuracy at every weight, so it was cut from 0.4 to 0.1 and the pool rescored (section 21); the index adds +0.056 beyond past quality alone, and the valuation gap does not predict re-rating (+0.048), so the shortlist is 'strong and reachable', not 'mispriced'. CIDRE took three attempts and ended on an empirical baseline (section 22). 85 of the 370 shortlisted entries turned out not to be labs and are now named as such. P4 and P5 were built, measured and kept out of the score on the evidence (section 23). P7 at scale ran on 5 Dec (section 24): mentorship and capacity are now measured for all 370 shortlisted labs and both were declined as score terms, so coverage stays 0.57. P7b ran on 5 Dec (section 25): all 40 finalists hand-read; the rubric separates nobody, 8 finalists cannot be matched to a person at their institution, and the two highest-pitch labs are closed to this applicant in writing. P7g ran the same day (section 26): the eligibility question was asked of all 370, and only 105 labs publish a page a script can reach - the rules recover both hand-found refusals and almost no openings. Remaining: a second backtest formation date, real re-rating events for O2, duplicate-DOI collapse. The earlier status line for 23 Nov follows.
 
 Status (23 Nov 2026): P1 done (91,158 candidates after the v2 nanomedicine topics); P2 scoring done, citation guard recalibrated, P2d integrity checks complete over the whole pool (sections 16-27, `DATA_AUDIT.md`); P7 people-signal pilot on 35 target labs. Section 15 (career tracks) added 19 Nov. Round 5 of the audit (21 Nov) finished every OpenAlex pass: the current-lab recount over the whole screen (6,229 PIs), same-institution and co-corresponding over the whole pool, then `p2f`, `p2g` and `p2h`. Measured screen 5,393. Group size does not drive the score (Spearman -0.21 against the gap), journal capture does not occur in this slice, and the labelled-vs-control separation settled at 22.9% against 13.1% once both sides had data (sections 25-27, `DATA_AUDIT.md`). P9 then ran early, ahead of P4-P6, because summer-2027 internship programmes close in December-February: `src/p9_shortlist.py` gives 370 reachable, topic-matched candidates across two evidence tiers at 57% score coverage (section 17); P9b then settled access (section 18): only 25 of the 370 have a live programme route, every India-specific bilateral route for summer 2027 has closed, and the earliest live deadline is ETH on 16 December 2026. P9d then re-ranked the shortlist for project-first outreach (section 19), which is the chosen approach: a small working project sent to the lab rather than an email. P9e builds the screener page itself (section 20): web/pi_screener.html, 7,261 labs, local only. Builds on the University Value Index (`../university-value-index/`) and on the draft report `deep-research-report(1).md` (the "LFAI" draft).
 
@@ -814,3 +814,39 @@ applications get written. If P7b is ever rerun, read the Join us page first and 
 
 Remaining after this: a retry on iterm.cuhk.edu.hk, the LinkedIn pass if private mode is turned on, a second
 backtest formation date, real re-rating events for O2, and duplicate-DOI collapse.
+
+## 26. P7g, eligibility over the whole shortlist (added 5 December 2026)
+
+P7b's verdict on its own rubric was that the decisive page is "Join us". That question is a fact rather than a
+judgement, so it scales where the rubric does not, and this section asks it of all 370 shortlisted labs instead
+of 40. Two scripts: `p7g_eligibility_scan.py` (stages `orcid`, `wikidata`, `handread`, `fetch`, `classify`, each
+cached on D: so a rerun resumes) and `p7h_eligibility_report.py`, which writes the tracked
+`results/p7h_eligibility.txt`.
+
+**Where a lab's URL comes from, and why it is not a search engine.** A keyless search endpoint answers a script
+with a bot challenge. This project does not work around bot detection, and guessing institutional URL patterns
+would invent a source instead of finding one. So the URL comes from what the researcher asserted themselves:
+ORCID `researcher-urls` for 117 labs, Wikidata's official-website property for 12 more, nothing fetchable for
+the remaining 241. robots.txt per host, 1.5 s between requests, the project's generic User-Agent, and profile
+databases (Scholar, Scopus, ResearchGate, LinkedIn) recorded but never fetched.
+
+**The result.** 105 labs served a readable page, 28% of the shortlist. Of those, 2 refuse an external
+undergraduate in writing - the same two P7b found by hand, rediscovered word for word, at pitch ranks 1 and 3 of
+370 - 8 state a route, and 95 say nothing on the subject. Feeding P7b's own pages back through the same rules
+gives the only honest measure of what the rules are worth: on 22 labs with both a hand verdict and a readable
+page, refusals 2 of 2 with no false refusals, openings 2 of 9. **A refusal is a sentence; an opening is a
+programme, an address or a list of past interns.** So the pass is kept as a refusal filter and an index of
+pages to open, and the eye decides. Three rule defects and one tooling defect found along the way are in
+DATA_AUDIT section 35, including a shell heredoc that corrupted regex word boundaries and silently suppressed
+every open verdict.
+
+**What section 11 should say, on this evidence.** Due diligence has two halves that behave completely
+differently. The half that asks what a lab will take on is cheap, scalable, and changes which applications get
+written; the half that grades how a PI treats students is expensive, unreadable for most labs, and separates
+nobody. A future round runs the eligibility half over the whole shortlist first and reads by hand only the labs
+that survive it.
+
+**Data handling.** `interim/p7g_eligibility.csv` is keyed by `display_name` and stays on D: under the standing
+rule. The tracked report names labs only where they state their own intake in public words, with the sentence
+and the URL - a fact about a lab, not a judgement about a person - and describes rather than quotes the one
+sentence that turned out to be a trainee's testimonial.
